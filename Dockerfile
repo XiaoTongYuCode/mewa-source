@@ -5,7 +5,7 @@ FROM caddy:2-alpine AS proxy
 RUN setcap -r /usr/bin/caddy && mkdir -p /data /config && chown -R 1000:1000 /data /config
 USER 1000:1000
 
-FROM node:24-bookworm-slim AS build
+FROM node:25-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -19,12 +19,12 @@ COPY scripts/migrate-performance-storage.ts ./scripts/migrate-performance-storag
 COPY public ./public
 RUN npm run build
 
-FROM node:24-bookworm-slim AS dependencies
+FROM node:25-bookworm-slim AS dependencies
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:25-bookworm-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=8787 MEWA_FILE_STORE_BACKEND=postgres
 COPY --from=dependencies /app/node_modules ./node_modules
