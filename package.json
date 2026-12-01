@@ -36,7 +36,7 @@
     "alipay-sdk": "4.14.0",
     "antd": "^6.6.5",
     "express": "^5.1.0",
-    "immer": "11.2.9",
+    "immer": "11.2.13",
     "jose": "^6.2.12",
     "lucide-react": "^1.54.0",
     "mdast-util-from-markdown": "^2.1.0",
