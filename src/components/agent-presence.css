@@ -1,0 +1,15 @@
+.person-presence { display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; color: var(--muted, #8b8581); font-size: 11px; line-height: 18px; font-weight: 400; }
+.person-presence > i { width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: currentColor; }
+.person-presence > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.person-presence > small { flex-shrink: 0; font-size: 10px; color: var(--muted, #8b8581); }
+.person-presence.is-available { color: #66806c; }
+.person-presence.is-busy { color: var(--accent-solid, #0866df); }
+.person-presence.is-busy > i { animation: person-presence-pulse 1.8s ease-in-out infinite; }
+.person-presence.is-waiting { color: #9b783b; }
+.person-presence.is-attention { color: #ad6660; }
+.agent-detail-profile > .person-presence { margin-top: 6px; }
+.social-own-copy > .person-presence { margin-top: 5px; }
+.chat-header-title > .person-presence { display: flex; font-size: 11px; line-height: 16px; }
+@keyframes person-presence-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .person-presence.is-busy > i { animation: none; } }
+@media (prefers-color-scheme: dark) { .person-presence.is-available { color: #97b59e; } .person-presence.is-waiting { color: #c4a771; } .person-presence.is-attention { color: #df9b93; } }

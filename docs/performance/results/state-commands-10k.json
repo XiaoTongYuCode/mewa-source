@@ -1,0 +1,34 @@
+{
+  "benchmark": "10k message single-row command CPU",
+  "node": "v25.8.0",
+  "message_count": 10000,
+  "iterations": 20,
+  "snapshot_bytes": 9068081,
+  "delta_bytes": 800,
+  "previous": {
+    "clone": {
+      "p50_ms": 6.488916999999958,
+      "p95_ms": 11.995374999999996
+    },
+    "capture_and_diff": {
+      "p50_ms": 12.939000000000021,
+      "p95_ms": 19.574208
+    },
+    "total": {
+      "p50_ms": 19.86145799999997,
+      "p95_ms": 31.48037500000001
+    }
+  },
+  "copy_on_write": {
+    "capture_and_diff": {
+      "p50_ms": 4.266958999999929,
+      "p95_ms": 5.58137499999998
+    },
+    "total": {
+      "p50_ms": 5.358249999999998,
+      "p95_ms": 8.066374999999994
+    },
+    "unchanged_encoded_rows": 9999
+  },
+  "limitation": "Array shallow copy, validation and projection key enumeration remain linear; unchanged message bodies are not cloned or re-encoded. CPU-only, no PG or HTTP SLO."
+}

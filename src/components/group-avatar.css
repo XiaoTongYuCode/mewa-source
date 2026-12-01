@@ -1,0 +1,53 @@
+.group-avatar {
+  position: relative;
+  display: inline-block;
+  width: var(--group-avatar-size);
+  height: var(--group-avatar-size);
+  flex-shrink: 0;
+  vertical-align: middle;
+  border-radius: 30%;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+.group-avatar-member {
+  position: absolute;
+  display: grid;
+  /* Portrait photos must not enlarge the implicit row beyond the square cell. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 41%;
+  height: 41%;
+  border-radius: 50%;
+}
+
+/* Keep photo, name initial, and Bot silhouettes equal inside each cell. */
+.group-avatar .group-avatar-member > .avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  object-fit: cover;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+.group-avatar .group-avatar-member > .human-avatar-placeholder { display: grid; }
+
+.group-avatar[data-count="1"] .group-avatar-member { width: 80%; height: 80%; top: 10%; left: 10%; }
+.group-avatar[data-count="2"] .group-avatar-member { width: 56%; height: 56%; }
+.group-avatar[data-count="2"] .group-avatar-member:first-child { top: 7%; left: 7%; }
+.group-avatar[data-count="2"] .group-avatar-member:last-child { bottom: 7%; right: 7%; }
+.group-avatar[data-count="3"] .group-avatar-member:first-child { top: 6%; left: 29.5%; }
+.group-avatar[data-count="3"] .group-avatar-member:nth-child(2) { bottom: 6%; left: 6%; }
+.group-avatar[data-count="3"] .group-avatar-member:nth-child(3) { bottom: 6%; right: 6%; }
+.group-avatar[data-count="4"] .group-avatar-member:nth-child(1) { top: 6%; left: 6%; }
+.group-avatar[data-count="4"] .group-avatar-member:nth-child(2) { top: 6%; right: 6%; }
+.group-avatar[data-count="4"] .group-avatar-member:nth-child(3) { bottom: 6%; left: 6%; }
+.group-avatar[data-count="4"] .group-avatar-member:nth-child(4) { bottom: 6%; right: 6%; }
+.group-avatar-empty { position: absolute; inset: 22%; width: 56%; height: 56%; color: #92939b; stroke-width: 1.5; }

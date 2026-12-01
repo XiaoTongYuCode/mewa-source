@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+# Existing anonymous login-status reads needed to render the public homepage.
+# Responses remain noindex; cookies and API authorization are unchanged.
+Allow: /api/auth/session$
+Allow: /api/auth/google/status$
+Disallow: /api/
+Disallow: /ws
+Disallow: /chat
+Disallow: /friends
+Disallow: /agents
+Disallow: /profiles
+Disallow: /settings
+Disallow: /billing
+Disallow: /admin.html
+Disallow: /index.html
+Disallow: /?
+
+Sitemap: https://mewa.site/sitemap.xml

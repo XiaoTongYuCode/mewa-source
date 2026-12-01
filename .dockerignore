@@ -1,0 +1,31 @@
+# Build from an allowlist: credentials, user data, QA artifacts and Git never
+# enter the build context, even if an unrelated local file is added later.
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!index.html
+!admin.html
+!invitation-types.ts
+!account-identity.ts
+!src/
+!src/**
+!server/
+!server/**
+!api/
+!api/**
+!scripts/
+!scripts/build-state-worker.mjs
+!scripts/billing-grant.ts
+!scripts/migrate-performance-storage.ts
+!public/
+!public/**
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.test.ts
+**/*.test.tsx
+**/.DS_Store

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": { "main": false, "codex/billing-usage": false, "codex/alipay-commerce": false }
+  },
+  "fluid": true,
+  "regions": ["sin1"],
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "vite",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist",
+      "rewrites": [
+        { "source": "/admin.html", "destination": "/admin.html" },
+        { "source": "/", "destination": "/index.html" },
+        { "source": "/:path*", "destination": "/index.html" }
+      ]
+    },
+    "backend": {
+      "root": ".",
+      "framework": "express",
+      "entrypoint": "api/index.ts",
+      "buildCommand": "node scripts/build-state-worker.mjs",
+      "functions": {
+        "api/index.ts": { "maxDuration": 300, "includeFiles": "server/**", "excludeFiles": "server/**/*.test.ts" }
+      }
+    },
+    "maintenance": {
+      "root": ".",
+      "entrypoint": "api/cron.ts",
+      "buildCommand": "node scripts/build-state-worker.mjs",
+      "functions": {
+        "api/cron.ts": { "maxDuration": 300, "includeFiles": "server/**", "excludeFiles": "server/**/*.test.ts" }
+      }
+    }
+  },
+  "rewrites": [
+    { "source": "/api/cron", "destination": { "service": "maintenance" } },
+    { "source": "/api/:path*", "destination": { "service": "backend" } },
+    { "source": "/ws", "destination": { "service": "backend" } },
+    { "source": "/", "destination": { "service": "app" } },
+    { "source": "/:path*", "destination": { "service": "app" } }
+  ]
+}

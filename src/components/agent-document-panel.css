@@ -1,0 +1,24 @@
+.agent-document-panel { display: grid; gap: 12px; min-width: 0; }
+.agent-document-panel .agent-detail-section-heading { margin: 0; }
+.agent-document-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.agent-document-list button { width: 100%; display: flex; align-items: center; gap: 10px; border: 1px solid var(--border, #e6e6e6); border-radius: 10px; padding: 11px; text-align: left; color: inherit; background: var(--surface, #fff); cursor: pointer; }
+.agent-document-list button:hover, .agent-document-list button.is-selected { background: var(--surface-hover, #f5f5f5); border-color: var(--text-muted, #aaa); }
+.agent-document-list button > span { display: grid; gap: 4px; min-width: 0; }
+.agent-document-list strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.agent-document-list small, .agent-document-meta, .agent-document-chunk > small { color: var(--text-muted, #777); font-size: 11px; }
+.agent-document-reader { border: 1px solid var(--border, #e6e6e6); border-radius: 12px; padding: 12px; min-width: 0; }
+.agent-document-reader-title { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; }
+.agent-document-reader-title > strong { overflow-wrap: anywhere; }
+.agent-document-reader-title > button { flex-shrink: 0; }
+.agent-document-chunk { margin: 12px 0; }
+.agent-document-chunk pre { margin: 6px 0 0; font: inherit; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 340px; overflow: auto; background: var(--surface-hover, #f6f6f6); border-radius: 8px; padding: 10px; }
+.agent-document-pagination { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; }
+.agent-document-sheet { margin-top: 18px; display: grid; gap: 8px; }
+.agent-document-sheet form { display: flex; align-items: end; flex-wrap: wrap; gap: 8px; }
+.agent-document-sheet label { display: grid; gap: 6px; font-size: 11px; flex: 1; min-width: 90px; }
+.agent-document-sheet label > input { width: 100%; border: 1px solid var(--border, #ddd); border-radius: 7px; padding: 8px; background: var(--surface, #fff); color: inherit; font: inherit; }
+.agent-document-table { max-height: 360px; overflow: auto; }
+.agent-document-table table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: left; }
+.agent-document-table caption { text-align: left; padding: 8px 0; color: var(--text-muted, #777); }
+.agent-document-table th, .agent-document-table td { border-bottom: 1px solid var(--border, #e6e6e6); padding: 8px 6px; max-width: 240px; overflow-wrap: anywhere; vertical-align: top; }
+.agent-document-table code { white-space: pre-wrap; }

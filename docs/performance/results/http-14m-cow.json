@@ -1,0 +1,1129 @@
+{
+  "benchmark": "isolated HTTP fixed-arrival multi-user reads and human-only durable messages",
+  "node": "v25.8.0",
+  "coordinator": "async",
+  "evidence_mib": 14,
+  "artifact_bytes": 14680692,
+  "users": 4,
+  "requests_per_second": 20,
+  "concurrency": 16,
+  "duration_seconds_per_phase": 15,
+  "mix": "20% ideas, 20% goal overview, 20% status, 20% liveness, 20% human message POST",
+  "generator": "separate worker thread; fixed arrival rate; excess concurrency counted as admission failures",
+  "redis": "disabled",
+  "model_requests": 0,
+  "evidence_preserved": true,
+  "scope": "short local synthetic sample; not ECS SLO or steady-state/soak acceptance",
+  "phases": [
+    {
+      "phase": "normal",
+      "offered": 300,
+      "admitted": 300,
+      "admission_drops": 0,
+      "max_in_flight": 1,
+      "failures": 0,
+      "failure_rate_including_admission_drops": 0,
+      "acknowledged_messages": 60,
+      "elapsed_seconds_including_drain": 15.001,
+      "completed_requests_per_second": 19.998838012847965,
+      "requests": {
+        "ideas": {
+          "latency": {
+            "count": 60,
+            "p50_ms": 1.076,
+            "p95_ms": 3.923,
+            "p99_ms": 26.788,
+            "max_ms": 26.788
+          },
+          "scheduled_latency": {
+            "count": 60,
+            "p50_ms": 2.552,
+            "p95_ms": 5.654,
+            "p99_ms": 28.497,
+            "max_ms": 28.497
+          },
+          "failures": 0,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "work": {
+          "latency": {
+            "count": 60,
+            "p50_ms": 1.034,
+            "p95_ms": 3.657,
+            "p99_ms": 4.241,
+            "max_ms": 4.241
+          },
+          "scheduled_latency": {
+            "count": 60,
+            "p50_ms": 2.565,
+            "p95_ms": 5.706,
+            "p99_ms": 5.817,
+            "max_ms": 5.817
+          },
+          "failures": 0,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "status": {
+          "latency": {
+            "count": 60,
+            "p50_ms": 0.872,
+            "p95_ms": 3.325,
+            "p99_ms": 3.484,
+            "max_ms": 3.484
+          },
+          "scheduled_latency": {
+            "count": 60,
+            "p50_ms": 2.431,
+            "p95_ms": 3.929,
+            "p99_ms": 5.192,
+            "max_ms": 5.192
+          },
+          "failures": 0,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "message": {
+          "latency": {
+            "count": 60,
+            "p50_ms": 8.002,
+            "p95_ms": 15.909,
+            "p99_ms": 25.385,
+            "max_ms": 25.385
+          },
+          "scheduled_latency": {
+            "count": 60,
+            "p50_ms": 9.258,
+            "p95_ms": 17.118,
+            "p99_ms": 25.997,
+            "max_ms": 25.997
+          },
+          "failures": 0,
+          "statuses": {
+            "201": 60
+          }
+        },
+        "health": {
+          "latency": {
+            "count": 60,
+            "p50_ms": 0.473,
+            "p95_ms": 1.605,
+            "p99_ms": 3.711,
+            "max_ms": 3.711
+          },
+          "scheduled_latency": {
+            "count": 60,
+            "p50_ms": 1.543,
+            "p95_ms": 3.098,
+            "p99_ms": 4.91,
+            "max_ms": 4.91
+          },
+          "failures": 0,
+          "statuses": {
+            "200": 60
+          }
+        }
+      },
+      "pg_added_message_write_delay_ms": 0,
+      "committed_without_success_response": 0,
+      "event_loop": {
+        "p50_ms": 11.018239,
+        "p95_ms": 11.149311,
+        "p99_ms": 11.624447,
+        "max_ms": 15.384575,
+        "utilization": 0.041703155692736686
+      },
+      "memory_rss_bytes": 470482944,
+      "durable_messages": 60,
+      "server_metrics": {
+        "event": "mewa.performance",
+        "activeRequests": 0,
+        "timings": {
+          "coordinator_queue": {
+            "count": 1292,
+            "sumMs": 0.47603600000820734,
+            "maxMs": 0.02025000000048749,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              1292,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "coordinator_lease": {
+            "count": 1292,
+            "sumMs": 232.667375999996,
+            "maxMs": 5.412792000000991,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              1284,
+              7,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "state_refresh": {
+            "count": 1545,
+            "sumMs": 246.5428729999569,
+            "maxMs": 8.637166000000434,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              1540,
+              3,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "state_save": {
+            "count": 61,
+            "sumMs": 410.5622919999996,
+            "maxMs": 17.3415829999999,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              0,
+              19,
+              39,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "http": {
+            "count": 312,
+            "sumMs": 719.8563289999945,
+            "maxMs": 23.51020900000003,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              207,
+              45,
+              44,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "eventLoop": {
+          "p50Ms": 11.018239,
+          "p95Ms": 11.149311,
+          "p99Ms": 11.624447,
+          "maxMs": 19.546111,
+          "utilization": 0.043340130669071456
+        },
+        "operations": {
+          "ideas": {
+            "count": 64,
+            "sumMs": 71.37120899999582,
+            "maxMs": 7.223583999999391,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              48,
+              15,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors": 0
+          },
+          "work": {
+            "count": 64,
+            "sumMs": 59.67441300000405,
+            "maxMs": 2.8334169999998267,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              48,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors": 0
+          },
+          "agent_status": {
+            "count": 64,
+            "sumMs": 46.08070599999746,
+            "maxMs": 2.031875000000582,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              51,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors": 0
+          },
+          "messages": {
+            "count": 60,
+            "sumMs": 535.5723739999912,
+            "maxMs": 23.51020900000003,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              0,
+              1,
+              43,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors": 0
+          },
+          "health": {
+            "count": 60,
+            "sumMs": 7.157627000005959,
+            "maxMs": 0.4206670000003214,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              60,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors": 0
+          }
+        },
+        "memory": {
+          "rss": 470482944
+        },
+        "details": {
+          "redis": {
+            "enabled": false,
+            "calls": 185,
+            "successes": 0,
+            "failures": 0,
+            "timeouts": 0,
+            "bypasses": 185,
+            "connections": 0,
+            "inFlight": 0,
+            "totalDurationMs": 0,
+            "maxDurationMs": 0,
+            "durationBuckets": [
+              {
+                "leMs": 1,
+                "count": 0
+              },
+              {
+                "leMs": 5,
+                "count": 0
+              },
+              {
+                "leMs": 10,
+                "count": 0
+              },
+              {
+                "leMs": 25,
+                "count": 0
+              },
+              {
+                "leMs": 50,
+                "count": 0
+              },
+              {
+                "leMs": 100,
+                "count": 0
+              },
+              {
+                "leMs": 250,
+                "count": 0
+              },
+              {
+                "leMs": 500,
+                "count": 0
+              },
+              {
+                "leMs": 1000,
+                "count": 0
+              },
+              {
+                "leMs": 5000,
+                "count": 0
+              }
+            ],
+            "circuitOpen": false
+          },
+          "queryCache": {
+            "requests": 128,
+            "hits": 0,
+            "misses": 128,
+            "coalesced": 0,
+            "fills": 0,
+            "rejectedFills": 0,
+            "oversized": 0,
+            "maxValueBytes": 0,
+            "invalidations": 0,
+            "invalidationFailures": 0,
+            "activeLoads": 0,
+            "maxActiveLoads": 1,
+            "rejectedLoads": 0,
+            "revisionBehind": 0,
+            "cacheBypasses": 0,
+            "queuedLoads": 0,
+            "inFlightKeys": 0
+          },
+          "fanout": {
+            "published": 0,
+            "rejected": 57,
+            "received": 0,
+            "invalid": 0,
+            "expired": 0,
+            "reconnects": 0,
+            "failures": 0,
+            "connected": false,
+            "active": false
+          }
+        }
+      }
+    },
+    {
+      "phase": "delayed-100",
+      "offered": 300,
+      "admitted": 300,
+      "admission_drops": 0,
+      "max_in_flight": 2,
+      "failures": 0,
+      "failure_rate_including_admission_drops": 0,
+      "acknowledged_messages": 60,
+      "elapsed_seconds_including_drain": 15,
+      "completed_requests_per_second": 19.99972511577812,
+      "requests": {
+        "ideas": {
+          "latency": {
+            "count": 60,
+            "p50_ms": 2.271,
+            "p95_ms": 3.84,
+            "p99_ms": 10.922,
+            "max_ms": 10.922
+          },
+          "scheduled_latency": {
+            "count": 60,
+            "p50_ms": 3.26,
+            "p95_ms": 5.331,
+            "p99_ms": 14.137,
+            "max_ms": 14.137
+          },
+          "failures": 0,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "work": {
+          "latency": {
+            "count": 60,
+            "p50_ms": 1.607,
+            "p95_ms": 3.395,
+            "p99_ms": 4.102,
+            "max_ms": 4.102
+          },
+          "scheduled_latency": {
+            "count": 60,
+            "p50_ms": 2.687,
+            "p95_ms": 4.431,
+            "p99_ms": 5.077,
+            "max_ms": 5.077
+          },
+          "failures": 0,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "status": {
+          "latency": {
+            "count": 60,
+            "p50_ms": 1.308,
+            "p95_ms": 3.523,
+            "p99_ms": 3.63,
+            "max_ms": 3.63
+          },
+          "scheduled_latency": {
+            "count": 60,
+            "p50_ms": 2.529,
+            "p95_ms": 4.693,
+            "p99_ms": 5.576,
+            "max_ms": 5.576
+          },
+          "failures": 0,
+          "statuses": {
+            "200": 60
+          }
+        },
+        "message": {
+          "latency": {
+            "count": 60,
+            "p50_ms": 113.728,
+            "p95_ms": 116.861,
+            "p99_ms": 118.002,
+            "max_ms": 118.002
+          },
+          "scheduled_latency": {
+            "count": 60,
+            "p50_ms": 114.901,
+            "p95_ms": 118.23,
+            "p99_ms": 119.011,
+            "max_ms": 119.011
+          },
+          "failures": 0,
+          "statuses": {
+            "201": 60
+          }
+        },
+        "health": {
+          "latency": {
+            "count": 60,
+            "p50_ms": 0.744,
+            "p95_ms": 1.105,
+            "p99_ms": 1.582,
+            "max_ms": 1.582
+          },
+          "scheduled_latency": {
+            "count": 60,
+            "p50_ms": 1.885,
+            "p95_ms": 2.917,
+            "p99_ms": 3.332,
+            "max_ms": 3.332
+          },
+          "failures": 0,
+          "statuses": {
+            "200": 60
+          }
+        }
+      },
+      "pg_added_message_write_delay_ms": 100,
+      "committed_without_success_response": 0,
+      "event_loop": {
+        "p50_ms": 10.895359,
+        "p95_ms": 11.157503,
+        "p99_ms": 11.632639,
+        "max_ms": 13.205503,
+        "utilization": 0.04846870240902033
+      },
+      "memory_rss_bytes": 490881024,
+      "durable_messages": 60,
+      "server_metrics": {
+        "event": "mewa.performance",
+        "activeRequests": 0,
+        "timings": {
+          "coordinator_queue": {
+            "count": 2565,
+            "sumMs": 412.0651520001238,
+            "maxMs": 58.79566700000214,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              2555,
+              0,
+              3,
+              0,
+              1,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "coordinator_lease": {
+            "count": 2564,
+            "sumMs": 487.4342480000071,
+            "maxMs": 5.412792000000991,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              2555,
+              8,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "state_refresh": {
+            "count": 3058,
+            "sumMs": 510.0748629999673,
+            "maxMs": 8.637166000000434,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              3050,
+              6,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "state_save": {
+            "count": 121,
+            "sumMs": 6991.258502999991,
+            "maxMs": 111.91999999999825,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              0,
+              19,
+              39,
+              3,
+              0,
+              0,
+              60,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "http": {
+            "count": 612,
+            "sumMs": 7687.111776999944,
+            "maxMs": 116.50529200000165,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              361,
+              131,
+              44,
+              16,
+              0,
+              0,
+              60,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "eventLoop": {
+          "p50Ms": 10.895359,
+          "p95Ms": 11.157503,
+          "p99Ms": 11.632639,
+          "maxMs": 13.205503,
+          "utilization": 0.04858887306796201
+        },
+        "operations": {
+          "ideas": {
+            "count": 124,
+            "sumMs": 154.3749950000115,
+            "maxMs": 7.223583999999391,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              72,
+              51,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors": 0
+          },
+          "work": {
+            "count": 124,
+            "sumMs": 121.21132999999077,
+            "maxMs": 2.886207999999897,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              79,
+              45,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors": 0
+          },
+          "agent_status": {
+            "count": 124,
+            "sumMs": 104.07945699998936,
+            "maxMs": 2.349707999997918,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              90,
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors": 0
+          },
+          "messages": {
+            "count": 120,
+            "sumMs": 7292.288917999961,
+            "maxMs": 116.50529200000165,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              0,
+              1,
+              43,
+              16,
+              0,
+              0,
+              60,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors": 0
+          },
+          "health": {
+            "count": 120,
+            "sumMs": 15.15707699999075,
+            "maxMs": 0.4206670000003214,
+            "boundsMs": [
+              1,
+              5,
+              10,
+              25,
+              50,
+              100,
+              200,
+              500,
+              1000,
+              3000,
+              10000
+            ],
+            "buckets": [
+              120,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "errors": 0
+          }
+        },
+        "memory": {
+          "rss": 490881024
+        },
+        "details": {
+          "redis": {
+            "enabled": false,
+            "calls": 364,
+            "successes": 0,
+            "failures": 0,
+            "timeouts": 0,
+            "bypasses": 364,
+            "connections": 0,
+            "inFlight": 0,
+            "totalDurationMs": 0,
+            "maxDurationMs": 0,
+            "durationBuckets": [
+              {
+                "leMs": 1,
+                "count": 0
+              },
+              {
+                "leMs": 5,
+                "count": 0
+              },
+              {
+                "leMs": 10,
+                "count": 0
+              },
+              {
+                "leMs": 25,
+                "count": 0
+              },
+              {
+                "leMs": 50,
+                "count": 0
+              },
+              {
+                "leMs": 100,
+                "count": 0
+              },
+              {
+                "leMs": 250,
+                "count": 0
+              },
+              {
+                "leMs": 500,
+                "count": 0
+              },
+              {
+                "leMs": 1000,
+                "count": 0
+              },
+              {
+                "leMs": 5000,
+                "count": 0
+              }
+            ],
+            "circuitOpen": false
+          },
+          "queryCache": {
+            "requests": 248,
+            "hits": 0,
+            "misses": 248,
+            "coalesced": 0,
+            "fills": 0,
+            "rejectedFills": 0,
+            "oversized": 0,
+            "maxValueBytes": 0,
+            "invalidations": 0,
+            "invalidationFailures": 0,
+            "activeLoads": 0,
+            "maxActiveLoads": 1,
+            "rejectedLoads": 0,
+            "revisionBehind": 0,
+            "cacheBypasses": 0,
+            "queuedLoads": 0,
+            "inFlightKeys": 0
+          },
+          "fanout": {
+            "published": 0,
+            "rejected": 116,
+            "received": 0,
+            "invalid": 0,
+            "expired": 0,
+            "reconnects": 0,
+            "failures": 0,
+            "connected": false,
+            "active": false
+          }
+        }
+      }
+    }
+  ]
+}

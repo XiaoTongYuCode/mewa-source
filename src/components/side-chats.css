@@ -1,0 +1,8 @@
+/* Header controls float independently of the centered avatar and name card. */
+.thread-back.icon-button { position: absolute; top: 10px; left: 16px; z-index: 3; display: flex; pointer-events: auto; }
+.thread-back ~ .chat-header-title, .initiative-chat-back ~ .chat-header-title { top: 72px; }
+.thread-open-full { pointer-events: auto; display: flex; }
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  .thread-back.icon-button { top: 10px; left: 8px; }
+  .keyboard-tight .thread-back.icon-button { top: 0; left: 5px; }
+}

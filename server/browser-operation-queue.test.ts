@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomBytes, randomUUID } from "node:crypto";
+import { Pool } from "pg";
+import { createBrowserOperationQueue } from "./browser-operation-queue.js";
+import { createCredentialCipher } from "./credential-cipher.js";
+import type { PlatformModule } from "./agent-platform-types.js";
+import { createMewaServerWithPostgres } from "./postgres-app.js";
+
+const url = process.env.MEWA_TEST_DATABASE_URL;
+test("browser outbox releases the global coordinator while running, deduplicates and never replays uncertain writes", { skip: !url, timeout: 20_000 }, async t => {
+  const admin = new Pool({ connectionString: url });
+  const schema = `browser_queue_${randomUUID().replaceAll("-", "")}`;
+  await admin.query(`CREATE SCHEMA ${schema}`);
+  const connection = new URL(url!); connection.searchParams.set("options", `-c search_path=${schema}`);
+  const pool = new Pool({ connectionString: connection.href });
+  let finish!: () => void, started!: () => void, executions = 0;
+  const gate = new Promise<void>(resolve => { finish = resolve; });
+  const began = new Promise<void>(resolve => { started = resolve; });
+  const browser: PlatformModule = { initialize: async () => {}, definitions: () => [], capabilities: async () => [], register() {}, close: async () => {}, execute: async () => { executions++; started(); await gate; return { text: "real result" }; } };
+  const env = { MEWA_BROWSER_PROVIDER: "browserbase" }, cipher = createCredentialCipher(randomBytes(32).toString("base64"));
+  const firstQueue = createBrowserOperationQueue({ pool, cipher, env, browser });
+  const recoveredQueue = createBrowserOperationQueue({ pool, cipher, env, browser });
+  await firstQueue.initialize(); await recoveredQueue.initialize();
+  const first = await createMewaServerWithPostgres({ connectionString: connection.href, auth: false, provider: {} });
+  const second = await createMewaServerWithPostgres({ connectionString: connection.href, auth: false, provider: {} });
+  second.attachBackgroundRunner({ waitUntil() {}, run: async () => {} });
+  await new Promise<void>(resolve => second.httpServer.listen(0, "127.0.0.1", resolve));
+  const address = second.httpServer.address(); assert(address && typeof address !== "string");
+  t.after(async () => { finish(); await first.close(); await second.close(); await firstQueue.close(); await recoveredQueue.close(); await pool.end(); await admin.query(`DROP SCHEMA ${schema} CASCADE`); await admin.end(); });
+  const scope = { ownerId: "me", agentId: "corn", conversationId: "direct-corn", runId: "request-1", browserRequest: { sourceMessageId: "source", sourceVersion: "v1" } };
+  const submitted = await first.runExclusive(() => firstQueue.submit("browser_fill", { value: "private input" }, scope), false);
+  assert("operationId" in submitted);
+  const duplicate = await firstQueue.submit("browser_fill", { value: "private input" }, scope);
+  assert("operationId" in duplicate); assert.equal(duplicate.operationId, submitted.operationId);
+  assert(!(await pool.query("SELECT input_cipher FROM mewa_browser_operations")).rows[0].input_cipher.includes("private input"));
+  first.attachBackgroundRunner({ waitUntil() {}, run: async deadline => { await recoveredQueue.runPending(deadline, async () => true); } });
+  const running = first.runBackground(Date.now() + 10_000); await began;
+  assert.equal(await firstQueue.runPending(Date.now() + 5000, async () => true), 0, "another executor cannot replay the active claim");
+  const before = Date.now();
+  const response = await fetch(`http://127.0.0.1:${address.port}/api/messages`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ actorId: "me", conversationId: "direct-corn", requestId: "during-browser", text: "concurrent message survives" }), signal: AbortSignal.timeout(2000) });
+  assert.equal(response.status, 201); assert(Date.now() - before < 2000);
+  finish(); await running;
+  await first.readFresh(); assert(first.snapshot("me").messages.some(message => message.text === "concurrent message survives"));
+  const delivered = await recoveredQueue.deliveries(); assert.equal(delivered.length, 1); assert.equal(delivered[0].result?.text, "real result");
+  await recoveredQueue.delivered(delivered[0].id); assert.equal((await firstQueue.deliveries()).length, 0);
+  // The resident coordinator keeps a maintenance timer after the explicit
+  // background drain. The remaining cases drive the queue themselves with
+  // different authorizers; disable the earlier always-authorized executor.
+  first.attachBackgroundRunner({ waitUntil() {}, run: async () => {} });
+  const uncertain = await firstQueue.submit("browser_click", { ref: "once-only" }, { ...scope, runId: "request-2" });
+  assert("operationId" in uncertain);
+  await pool.query("UPDATE mewa_browser_operations SET status='running' WHERE id=$1", [uncertain.operationId]);
+  assert.equal(await recoveredQueue.runPending(Date.now() + 5000, async () => true), 1);
+  assert.equal(executions, 1, "crashed external writes must not be retried automatically");
+  assert.equal((await recoveredQueue.deliveries())[0].result?.code, "BROWSER_OPERATION_UNCERTAIN");
+  const revoked = await firstQueue.submit("browser_open", { url: "https://example.com" }, { ...scope, runId: "request-3" });
+  assert("operationId" in revoked);
+  await first.runBackground(Date.now() + 5000);
+  assert.equal(await recoveredQueue.runPending(Date.now() + 5000, async () => false), 1);
+  assert.equal(executions, 1);
+  assert.equal((await pool.query("SELECT result FROM mewa_browser_operations WHERE id=$1", [revoked.operationId])).rows[0].result.code, "BROWSER_REQUEST_REVOKED");
+});

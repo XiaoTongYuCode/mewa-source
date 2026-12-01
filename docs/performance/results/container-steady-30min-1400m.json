@@ -1,0 +1,1153 @@
+{
+  "benchmark": "Production API and worker in separate constrained Docker containers",
+  "image": "sha256:b1dbbba1a3ff5aa36ab19f234efd1b3f1e956df838a344d26cc59904df620202",
+  "duration_seconds": 1800,
+  "users": 16,
+  "requests_per_second": 20,
+  "evidence_mib": 1400,
+  "image_id": "sha256:b1dbbba1a3ff5aa36ab19f234efd1b3f1e956df838a344d26cc59904df620202",
+  "image_source_sha256": "eb2f9f4fbcd0666305a1261655a5f4dbc5615c1df6d4a4ea9b0d16283b7db677",
+  "node": "v24.22.1",
+  "postgres": "17.11",
+  "postgres_image": "postgres:17-alpine",
+  "redis_version": "Redis server v=8.10.3 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=747a5ed3aa01506f",
+  "redis_image": "redis:8-alpine",
+  "redis_image_id": "sha256:3e56fb2dd578827a6a711af0459ce130c8d4ea9ab640f752ffa542ec57e8d89d",
+  "application_limits": {
+    "memory_bytes_each": 536870912,
+    "cpus_each": 1
+  },
+  "infrastructure": {
+    "postgres_max_connections": 40,
+    "postgres_memory_bytes": 805306368,
+    "redis_memory_bytes": 134217728,
+    "redis_maxmemory_bytes": 67108864,
+    "network": "Dedicated --internal; no published ports; utility runs seed/load/verification and is excluded from application memory measurements"
+  },
+  "scope": "Local constrained test with paused tasks and human-only messages; no active WebSockets or external model/browser/payment work. No application credentials inherited.",
+  "http": {
+    "phase": "containers",
+    "offered": 36000,
+    "admitted": 36000,
+    "admission_drops": 0,
+    "max_in_flight": 5,
+    "failures": 0,
+    "failure_rate_including_admission_drops": 0,
+    "acknowledged_messages": 7200,
+    "elapsed_seconds_including_drain": 1800.001,
+    "completed_requests_per_second": 19.99998770937422,
+    "requests": {
+      "ideas": {
+        "latency": {
+          "count": 7200,
+          "p50_ms": 2.407,
+          "p95_ms": 7.585,
+          "p99_ms": 21.073,
+          "max_ms": 127.678
+        },
+        "scheduled_latency": {
+          "count": 7200,
+          "p50_ms": 3.887,
+          "p95_ms": 8.92,
+          "p99_ms": 22.306,
+          "max_ms": 129.958
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 7200
+        },
+        "error_codes": {}
+      },
+      "work": {
+        "latency": {
+          "count": 7200,
+          "p50_ms": 1.224,
+          "p95_ms": 3.476,
+          "p99_ms": 20.011,
+          "max_ms": 153.782
+        },
+        "scheduled_latency": {
+          "count": 7200,
+          "p50_ms": 2.699,
+          "p95_ms": 5.012,
+          "p99_ms": 21.373,
+          "max_ms": 156.045
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 7200
+        },
+        "error_codes": {}
+      },
+      "status": {
+        "latency": {
+          "count": 7200,
+          "p50_ms": 4.339,
+          "p95_ms": 9.934,
+          "p99_ms": 26.64,
+          "max_ms": 210.896
+        },
+        "scheduled_latency": {
+          "count": 7200,
+          "p50_ms": 5.704,
+          "p95_ms": 11.348,
+          "p99_ms": 27.713,
+          "max_ms": 211.235
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 7200
+        },
+        "error_codes": {}
+      },
+      "message": {
+        "latency": {
+          "count": 7200,
+          "p50_ms": 26.163,
+          "p95_ms": 59.028,
+          "p99_ms": 87.619,
+          "max_ms": 258.231
+        },
+        "scheduled_latency": {
+          "count": 7200,
+          "p50_ms": 27.5,
+          "p95_ms": 60.957,
+          "p99_ms": 88.456,
+          "max_ms": 266.4
+        },
+        "failures": 0,
+        "statuses": {
+          "201": 7200
+        },
+        "error_codes": {}
+      },
+      "health": {
+        "latency": {
+          "count": 7200,
+          "p50_ms": 0.419,
+          "p95_ms": 1.13,
+          "p99_ms": 19.749,
+          "max_ms": 140.58
+        },
+        "scheduled_latency": {
+          "count": 7200,
+          "p50_ms": 1.791,
+          "p95_ms": 3.479,
+          "p99_ms": 22.067,
+          "max_ms": 143.246
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 7200
+        },
+        "error_codes": {}
+      }
+    }
+  },
+  "durable_acknowledgements": 7200,
+  "body_integrity": {
+    "count": 700,
+    "bytes": 1468006400,
+    "sha256": "9536716796c69f7a063f589797b69a238d38145b42e421ac9fbb5d81876ed8cb",
+    "all_bodies_read_back": true
+  },
+  "model_usage_events": 0,
+  "metric_collection_idle_seconds": 0.122,
+  "metrics_note": "Full cumulative stage histograms retained. Event-loop metrics are separate 60-second windows. Docker memory differs from PID1 RSS; both recorded.",
+  "success": true,
+  "interrupted": false,
+  "cleanup": {
+    "all_resources_removed": true,
+    "application_exits": [
+      {
+        "name": "mewa-perf-5ffb7a62-api",
+        "exit_code": 0,
+        "oom_killed": false,
+        "error": ""
+      },
+      {
+        "name": "mewa-perf-5ffb7a62-worker",
+        "exit_code": 0,
+        "oom_killed": false,
+        "error": ""
+      }
+    ],
+    "containers": 5,
+    "dedicated_network_removed": true,
+    "database_volume_removed": true
+  },
+  "raw_report": "/tmp/mewa-performance-20261028/container-steady-30min-1400m.json",
+  "roles": {
+    "api": {
+      "samples": 361,
+      "rss_peak_bytes": 373108736,
+      "cgroup_current_peak_bytes": 352239616,
+      "cgroup_memory_peak_bytes": 384266240,
+      "oom": 0,
+      "oom_kill": 0,
+      "loop_windows": {
+        "count": 30,
+        "p99_window_min_ms": 15.097855,
+        "p99_window_median_ms": 25.739263,
+        "p99_window_p95_ms": 43.286527,
+        "p99_window_max_ms": 71.696383,
+        "p99_windows_at_least_20": 23,
+        "p99_windows_at_least_100": 0,
+        "max_delay_ms": 182.321151
+      },
+      "metric_coverage": {
+        "first": "2026-10-28T12:21:45.470202923Z",
+        "last": "2026-10-28T12:50:45.499780084Z",
+        "message_count": 7176
+      },
+      "stages": {
+        "coordinator_queue": {
+          "count": 7177,
+          "sumMs": 11.535641997289304,
+          "maxMs": 0.1772930000006454,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            7177,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_bucket": {
+            "gt_ms": 0,
+            "le_ms": 1
+          },
+          "p99_bucket": {
+            "gt_ms": 0,
+            "le_ms": 1
+          }
+        },
+        "coordinator_lease": {
+          "count": 7177,
+          "sumMs": 2560.3652990016776,
+          "maxMs": 63.23185000009835,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            6991,
+            184,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_bucket": {
+            "gt_ms": 0,
+            "le_ms": 1
+          },
+          "p99_bucket": {
+            "gt_ms": 1,
+            "le_ms": 5
+          }
+        },
+        "state_refresh": {
+          "count": 35931,
+          "sumMs": 9834.04750299827,
+          "maxMs": 106.32943399995565,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            35628,
+            262,
+            20,
+            8,
+            6,
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_bucket": {
+            "gt_ms": 0,
+            "le_ms": 1
+          },
+          "p99_bucket": {
+            "gt_ms": 0,
+            "le_ms": 1
+          }
+        },
+        "state_save": {
+          "count": 7177,
+          "sumMs": 124479.51233098724,
+          "maxMs": 189.0180480000563,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            0,
+            33,
+            1486,
+            4929,
+            496,
+            207,
+            26,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_bucket": {
+            "gt_ms": 25,
+            "le_ms": 50
+          },
+          "p99_bucket": {
+            "gt_ms": 50,
+            "le_ms": 100
+          }
+        },
+        "http": {
+          "count": 35991,
+          "sumMs": 259606.4331129953,
+          "maxMs": 256.5239929999225,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            11921,
+            14167,
+            2874,
+            3305,
+            3265,
+            407,
+            50,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_bucket": {
+            "gt_ms": 25,
+            "le_ms": 50
+          },
+          "p99_bucket": {
+            "gt_ms": 50,
+            "le_ms": 100
+          }
+        }
+      },
+      "loop_series": [
+        {
+          "at": "2026-10-28T12:21:45.470202923Z",
+          "p50Ms": 10.649599,
+          "p95Ms": 12.910591,
+          "p99Ms": 15.097855,
+          "maxMs": 70.189055,
+          "utilization": 0.049831612269425424
+        },
+        {
+          "at": "2026-10-28T12:22:45.470784784Z",
+          "p50Ms": 10.797055,
+          "p95Ms": 13.393919,
+          "p99Ms": 15.106047,
+          "maxMs": 84.475903,
+          "utilization": 0.0570751363976156
+        },
+        {
+          "at": "2026-10-28T12:23:45.471155519Z",
+          "p50Ms": 10.706943,
+          "p95Ms": 13.320191,
+          "p99Ms": 15.122431,
+          "maxMs": 72.482815,
+          "utilization": 0.07016223131230295
+        },
+        {
+          "at": "2026-10-28T12:24:45.471642501Z",
+          "p50Ms": 10.674175,
+          "p95Ms": 13.172735,
+          "p99Ms": 15.130623,
+          "maxMs": 64.454655,
+          "utilization": 0.06919894235175698
+        },
+        {
+          "at": "2026-10-28T12:25:45.475028832Z",
+          "p50Ms": 10.633215,
+          "p95Ms": 13.205503,
+          "p99Ms": 15.114239,
+          "maxMs": 32.636927,
+          "utilization": 0.06292865077515138
+        },
+        {
+          "at": "2026-10-28T12:26:45.475750566Z",
+          "p50Ms": 10.625023,
+          "p95Ms": 13.197311,
+          "p99Ms": 15.859711,
+          "maxMs": 36.962303,
+          "utilization": 0.06903115279392277
+        },
+        {
+          "at": "2026-10-28T12:27:45.477123218Z",
+          "p50Ms": 10.690559,
+          "p95Ms": 13.557759,
+          "p99Ms": 17.022975,
+          "maxMs": 77.791231,
+          "utilization": 0.07859227114558626
+        },
+        {
+          "at": "2026-10-28T12:28:45.479284342Z",
+          "p50Ms": 10.698751,
+          "p95Ms": 13.426687,
+          "p99Ms": 20.152319,
+          "maxMs": 38.633471,
+          "utilization": 0.08726507132163853
+        },
+        {
+          "at": "2026-10-28T12:29:45.479772357Z",
+          "p50Ms": 10.723327,
+          "p95Ms": 13.836287,
+          "p99Ms": 20.185087,
+          "maxMs": 76.808191,
+          "utilization": 0.09365301209897167
+        },
+        {
+          "at": "2026-10-28T12:30:45.481047962Z",
+          "p50Ms": 10.682367,
+          "p95Ms": 14.278655,
+          "p99Ms": 24.444927,
+          "maxMs": 71.041023,
+          "utilization": 0.10815473186591042
+        },
+        {
+          "at": "2026-10-28T12:31:45.481056162Z",
+          "p50Ms": 10.657791,
+          "p95Ms": 14.270463,
+          "p99Ms": 23.052287,
+          "maxMs": 124.780543,
+          "utilization": 0.10826137967568845
+        },
+        {
+          "at": "2026-10-28T12:32:45.481494953Z",
+          "p50Ms": 10.608639,
+          "p95Ms": 14.073855,
+          "p99Ms": 21.774335,
+          "maxMs": 61.571071,
+          "utilization": 0.10607579372678405
+        },
+        {
+          "at": "2026-10-28T12:33:45.482139463Z",
+          "p50Ms": 10.674175,
+          "p95Ms": 14.262271,
+          "p99Ms": 22.413311,
+          "maxMs": 74.973183,
+          "utilization": 0.10607776093393977
+        },
+        {
+          "at": "2026-10-28T12:34:45.483596116Z",
+          "p50Ms": 10.682367,
+          "p95Ms": 14.696447,
+          "p99Ms": 25.427967,
+          "maxMs": 73.596927,
+          "utilization": 0.11805753861005926
+        },
+        {
+          "at": "2026-10-28T12:35:45.483565261Z",
+          "p50Ms": 10.649599,
+          "p95Ms": 15.097855,
+          "p99Ms": 25.952255,
+          "maxMs": 89.391103,
+          "utilization": 0.12231583731310643
+        },
+        {
+          "at": "2026-10-28T12:36:45.483442255Z",
+          "p50Ms": 10.641407,
+          "p95Ms": 15.106047,
+          "p99Ms": 25.739263,
+          "maxMs": 78.577663,
+          "utilization": 0.12831559315954574
+        },
+        {
+          "at": "2026-10-28T12:37:45.490637304Z",
+          "p50Ms": 10.641407,
+          "p95Ms": 16.924671,
+          "p99Ms": 30.392319,
+          "maxMs": 122.617855,
+          "utilization": 0.15620339427359758
+        },
+        {
+          "at": "2026-10-28T12:38:45.490693166Z",
+          "p50Ms": 10.641407,
+          "p95Ms": 17.088511,
+          "p99Ms": 29.147135,
+          "maxMs": 112.590847,
+          "utilization": 0.1480488274377032
+        },
+        {
+          "at": "2026-10-28T12:39:45.490831853Z",
+          "p50Ms": 10.674175,
+          "p95Ms": 18.497535,
+          "p99Ms": 30.818303,
+          "maxMs": 90.177535,
+          "utilization": 0.15140614979409184
+        },
+        {
+          "at": "2026-10-28T12:40:45.491397800Z",
+          "p50Ms": 10.690559,
+          "p95Ms": 21.037055,
+          "p99Ms": 31.817727,
+          "maxMs": 67.633151,
+          "utilization": 0.16604013875351065
+        },
+        {
+          "at": "2026-10-28T12:41:45.491213602Z",
+          "p50Ms": 10.641407,
+          "p95Ms": 21.463039,
+          "p99Ms": 32.030719,
+          "maxMs": 127.795199,
+          "utilization": 0.16610080609810976
+        },
+        {
+          "at": "2026-10-28T12:42:45.492817925Z",
+          "p50Ms": 10.641407,
+          "p95Ms": 21.757951,
+          "p99Ms": 33.685503,
+          "maxMs": 83.296255,
+          "utilization": 0.16828816234854752
+        },
+        {
+          "at": "2026-10-28T12:43:45.493467548Z",
+          "p50Ms": 10.616831,
+          "p95Ms": 23.347199,
+          "p99Ms": 35.684351,
+          "maxMs": 117.309439,
+          "utilization": 0.18331686526168126
+        },
+        {
+          "at": "2026-10-28T12:44:45.493814550Z",
+          "p50Ms": 10.657791,
+          "p95Ms": 25.853951,
+          "p99Ms": 41.910271,
+          "maxMs": 125.304831,
+          "utilization": 0.21815129612944095
+        },
+        {
+          "at": "2026-10-28T12:45:45.495759075Z",
+          "p50Ms": 10.731519,
+          "p95Ms": 24.346623,
+          "p99Ms": 37.355519,
+          "maxMs": 146.145279,
+          "utilization": 0.19412483739418748
+        },
+        {
+          "at": "2026-10-28T12:46:45.496498992Z",
+          "p50Ms": 10.715135,
+          "p95Ms": 25.264127,
+          "p99Ms": 36.503551,
+          "maxMs": 73.269247,
+          "utilization": 0.1885445559625034
+        },
+        {
+          "at": "2026-10-28T12:47:45.497762231Z",
+          "p50Ms": 10.649599,
+          "p95Ms": 25.722879,
+          "p99Ms": 41.189375,
+          "maxMs": 124.059647,
+          "utilization": 0.20869978945975579
+        },
+        {
+          "at": "2026-10-28T12:48:45.498740706Z",
+          "p50Ms": 10.616831,
+          "p95Ms": 27.099135,
+          "p99Ms": 43.286527,
+          "maxMs": 128.319487,
+          "utilization": 0.21148168717855448
+        },
+        {
+          "at": "2026-10-28T12:49:45.499789745Z",
+          "p50Ms": 10.616831,
+          "p95Ms": 29.147135,
+          "p99Ms": 71.696383,
+          "maxMs": 182.321151,
+          "utilization": 0.24418309391687898
+        },
+        {
+          "at": "2026-10-28T12:50:45.499780084Z",
+          "p50Ms": 10.665983,
+          "p95Ms": 29.310975,
+          "p99Ms": 43.057151,
+          "maxMs": 135.004159,
+          "utilization": 0.23066472626128504
+        }
+      ],
+      "cpu_throttle": {
+        "role": "api",
+        "rss_bytes": 369819648,
+        "cgroup_memory_bytes": 346710016,
+        "cgroup_memory_peak_bytes": 384266240,
+        "oom": 0,
+        "oom_kill": 0,
+        "nr_periods": 18067,
+        "nr_throttled": 760,
+        "throttled_usec": 71009265
+      }
+    },
+    "worker": {
+      "samples": 361,
+      "rss_peak_bytes": 365842432,
+      "cgroup_current_peak_bytes": 337670144,
+      "cgroup_memory_peak_bytes": 353955840,
+      "oom": 0,
+      "oom_kill": 0,
+      "loop_windows": {
+        "count": 30,
+        "p99_window_min_ms": 17.940479,
+        "p99_window_median_ms": 66.650111,
+        "p99_window_p95_ms": 140.902399,
+        "p99_window_max_ms": 143.523839,
+        "p99_windows_at_least_20": 29,
+        "p99_windows_at_least_100": 9,
+        "max_delay_ms": 241.958911
+      },
+      "metric_coverage": {
+        "first": "2026-10-28T12:21:47.658662877Z",
+        "last": "2026-10-28T12:50:47.904823895Z"
+      },
+      "stages": {
+        "coordinator_queue": {
+          "count": 2,
+          "sumMs": 0.010707999999794993,
+          "maxMs": 0.009000000000014552,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_bucket": {
+            "gt_ms": 0,
+            "le_ms": 1
+          },
+          "p99_bucket": {
+            "gt_ms": 0,
+            "le_ms": 1
+          }
+        },
+        "coordinator_lease": {
+          "count": 2,
+          "sumMs": 1.440836999999874,
+          "maxMs": 0.7928349999997408,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_bucket": {
+            "gt_ms": 0,
+            "le_ms": 1
+          },
+          "p99_bucket": {
+            "gt_ms": 0,
+            "le_ms": 1
+          }
+        },
+        "state_refresh": {
+          "count": 10452,
+          "sumMs": 181471.66335100125,
+          "maxMs": 245.68396200006828,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            5679,
+            70,
+            4,
+            961,
+            2743,
+            968,
+            26,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_bucket": {
+            "gt_ms": 50,
+            "le_ms": 100
+          },
+          "p99_bucket": {
+            "gt_ms": 50,
+            "le_ms": 100
+          }
+        },
+        "state_save": {
+          "count": 1,
+          "sumMs": 35.98668799999996,
+          "maxMs": 35.98668799999996,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_bucket": {
+            "gt_ms": 25,
+            "le_ms": 50
+          },
+          "p99_bucket": {
+            "gt_ms": 25,
+            "le_ms": 50
+          }
+        },
+        "http": {
+          "count": 2,
+          "sumMs": 3.3983850000004168,
+          "maxMs": 1.9692140000001928,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95_bucket": {
+            "gt_ms": 1,
+            "le_ms": 5
+          },
+          "p99_bucket": {
+            "gt_ms": 1,
+            "le_ms": 5
+          }
+        }
+      },
+      "loop_series": [
+        {
+          "at": "2026-10-28T12:21:47.658662877Z",
+          "p50Ms": 10.772479,
+          "p95Ms": 14.016511,
+          "p99Ms": 17.940479,
+          "maxMs": 73.662463,
+          "utilization": 0.055823104946717834
+        },
+        {
+          "at": "2026-10-28T12:22:47.658827779Z",
+          "p50Ms": 10.936319,
+          "p95Ms": 14.319615,
+          "p99Ms": 20.316159,
+          "maxMs": 68.878335,
+          "utilization": 0.059624397583230904
+        },
+        {
+          "at": "2026-10-28T12:23:47.660833602Z",
+          "p50Ms": 10.944511,
+          "p95Ms": 14.901247,
+          "p99Ms": 23.773183,
+          "maxMs": 98.435071,
+          "utilization": 0.08202258706305075
+        },
+        {
+          "at": "2026-10-28T12:24:47.660095929Z",
+          "p50Ms": 10.903551,
+          "p95Ms": 15.073279,
+          "p99Ms": 25.935871,
+          "maxMs": 87.097343,
+          "utilization": 0.08524860468180845
+        },
+        {
+          "at": "2026-10-28T12:25:47.659599540Z",
+          "p50Ms": 10.903551,
+          "p95Ms": 15.106047,
+          "p99Ms": 27.918335,
+          "maxMs": 112.590847,
+          "utilization": 0.1021982581141224
+        },
+        {
+          "at": "2026-10-28T12:26:47.659958327Z",
+          "p50Ms": 10.838015,
+          "p95Ms": 15.097855,
+          "p99Ms": 30.375935,
+          "maxMs": 86.573055,
+          "utilization": 0.10540693167710212
+        },
+        {
+          "at": "2026-10-28T12:27:47.677426318Z",
+          "p50Ms": 10.895359,
+          "p95Ms": 14.852095,
+          "p99Ms": 33.947647,
+          "maxMs": 88.211455,
+          "utilization": 0.1039931275816108
+        },
+        {
+          "at": "2026-10-28T12:28:47.677817740Z",
+          "p50Ms": 10.944511,
+          "p95Ms": 15.106047,
+          "p99Ms": 38.633471,
+          "maxMs": 91.095039,
+          "utilization": 0.1334279390244365
+        },
+        {
+          "at": "2026-10-28T12:29:47.679013549Z",
+          "p50Ms": 10.936319,
+          "p95Ms": 15.335423,
+          "p99Ms": 42.958847,
+          "maxMs": 112.394239,
+          "utilization": 0.1668404212666183
+        },
+        {
+          "at": "2026-10-28T12:30:47.679313043Z",
+          "p50Ms": 10.928127,
+          "p95Ms": 15.163391,
+          "p99Ms": 50.528255,
+          "maxMs": 124.321791,
+          "utilization": 0.17152885771679582
+        },
+        {
+          "at": "2026-10-28T12:31:47.682259376Z",
+          "p50Ms": 10.846207,
+          "p95Ms": 15.097855,
+          "p99Ms": 43.220991,
+          "maxMs": 166.068223,
+          "utilization": 0.14073930776326524
+        },
+        {
+          "at": "2026-10-28T12:32:47.682791834Z",
+          "p50Ms": 10.870783,
+          "p95Ms": 15.097855,
+          "p99Ms": 58.130431,
+          "maxMs": 207.224831,
+          "utilization": 0.15812360192283867
+        },
+        {
+          "at": "2026-10-28T12:33:47.682370633Z",
+          "p50Ms": 10.952703,
+          "p95Ms": 15.106047,
+          "p99Ms": 57.868287,
+          "maxMs": 125.173759,
+          "utilization": 0.17016366111470752
+        },
+        {
+          "at": "2026-10-28T12:34:47.684710973Z",
+          "p50Ms": 10.928127,
+          "p95Ms": 15.106047,
+          "p99Ms": 54.099967,
+          "maxMs": 126.353407,
+          "utilization": 0.16067230715553793
+        },
+        {
+          "at": "2026-10-28T12:35:47.685402036Z",
+          "p50Ms": 10.903551,
+          "p95Ms": 15.097855,
+          "p99Ms": 66.650111,
+          "maxMs": 138.674175,
+          "utilization": 0.17974448731272186
+        },
+        {
+          "at": "2026-10-28T12:36:47.686193124Z",
+          "p50Ms": 10.870783,
+          "p95Ms": 15.048703,
+          "p99Ms": 78.118911,
+          "maxMs": 134.348799,
+          "utilization": 0.15663086443462504
+        },
+        {
+          "at": "2026-10-28T12:37:47.691161792Z",
+          "p50Ms": 10.854399,
+          "p95Ms": 15.163391,
+          "p99Ms": 103.415807,
+          "maxMs": 180.748287,
+          "utilization": 0.2506338430976329
+        },
+        {
+          "at": "2026-10-28T12:38:47.692026865Z",
+          "p50Ms": 10.862591,
+          "p95Ms": 15.114239,
+          "p99Ms": 87.359487,
+          "maxMs": 175.505407,
+          "utilization": 0.22383640482532588
+        },
+        {
+          "at": "2026-10-28T12:39:47.785768745Z",
+          "p50Ms": 10.944511,
+          "p95Ms": 15.106047,
+          "p99Ms": 87.818239,
+          "maxMs": 135.790591,
+          "utilization": 0.20265610077230933
+        },
+        {
+          "at": "2026-10-28T12:40:47.793363463Z",
+          "p50Ms": 10.960895,
+          "p95Ms": 15.114239,
+          "p99Ms": 110.297087,
+          "maxMs": 148.373503,
+          "utilization": 0.24356701485842766
+        },
+        {
+          "at": "2026-10-28T12:41:47.796086443Z",
+          "p50Ms": 10.919935,
+          "p95Ms": 15.106047,
+          "p99Ms": 98.828287,
+          "maxMs": 185.466879,
+          "utilization": 0.20716750150363297
+        },
+        {
+          "at": "2026-10-28T12:42:47.797308306Z",
+          "p50Ms": 10.854399,
+          "p95Ms": 15.106047,
+          "p99Ms": 97.189887,
+          "maxMs": 148.242431,
+          "utilization": 0.202338443082934
+        },
+        {
+          "at": "2026-10-28T12:43:47.797746684Z",
+          "p50Ms": 10.919935,
+          "p95Ms": 16.523263,
+          "p99Ms": 111.411199,
+          "maxMs": 194.510847,
+          "utilization": 0.2778685353594279
+        },
+        {
+          "at": "2026-10-28T12:44:47.798021936Z",
+          "p50Ms": 10.903551,
+          "p95Ms": 18.087935,
+          "p99Ms": 109.117439,
+          "maxMs": 190.578687,
+          "utilization": 0.2876093741300191
+        },
+        {
+          "at": "2026-10-28T12:45:47.898668286Z",
+          "p50Ms": 11.010047,
+          "p95Ms": 15.130623,
+          "p99Ms": 100.466687,
+          "maxMs": 176.422911,
+          "utilization": 0.259860900779721
+        },
+        {
+          "at": "2026-10-28T12:46:47.900564749Z",
+          "p50Ms": 10.903551,
+          "p95Ms": 15.106047,
+          "p99Ms": 95.682559,
+          "maxMs": 184.287231,
+          "utilization": 0.2418507868068673
+        },
+        {
+          "at": "2026-10-28T12:47:47.901298670Z",
+          "p50Ms": 10.911743,
+          "p95Ms": 15.163391,
+          "p99Ms": 123.076607,
+          "maxMs": 241.958911,
+          "utilization": 0.2906301313877621
+        },
+        {
+          "at": "2026-10-28T12:48:47.903425008Z",
+          "p50Ms": 10.936319,
+          "p95Ms": 18.776063,
+          "p99Ms": 140.902399,
+          "maxMs": 198.574079,
+          "utilization": 0.3503209225192221
+        },
+        {
+          "at": "2026-10-28T12:49:47.904484346Z",
+          "p50Ms": 10.846207,
+          "p95Ms": 15.147007,
+          "p99Ms": 121.569279,
+          "maxMs": 219.545599,
+          "utilization": 0.2832809865663136
+        },
+        {
+          "at": "2026-10-28T12:50:47.904823895Z",
+          "p50Ms": 10.977279,
+          "p95Ms": 20.381695,
+          "p99Ms": 143.523839,
+          "maxMs": 210.894847,
+          "utilization": 0.3676388309082353
+        }
+      ],
+      "cpu_throttle": {
+        "role": "worker",
+        "rss_bytes": 352911360,
+        "cgroup_memory_bytes": 319238144,
+        "cgroup_memory_peak_bytes": 353955840,
+        "oom": 0,
+        "oom_kill": 0,
+        "nr_periods": 14801,
+        "nr_throttled": 2510,
+        "throttled_usec": 237281154
+      }
+    }
+  },
+  "postgres_connections_peak_including_observer": 22,
+  "limitations": [
+    "Application --memory=512m did not set --memory-swap; swap was not sampled and containers had been removed before retrospective read. Total memory+swap budget is not established.",
+    "HTTP and exact-ID durability cover every arrival/ACK. Last runtime histogram precedes workload end; it covers 7,176 of 7,200 message requests plus startup traffic.",
+    "Event-loop metrics are 30 separate 60-second windows. The distribution of their P99 is not a whole-run P99.",
+    "Fixed image predates subsequent incremental metadata source edits. No WebSocket/model/browser/upload/payment load.",
+    "Uncapped process benchmark ran concurrently on shared host. No causality attribution for latency tails."
+  ],
+  "acceptance": {
+    "http_targets": true,
+    "zero_admission_drops": true,
+    "body_and_ack_integrity": true,
+    "cleanup": true,
+    "event_loop_under_20ms_in_every_window": false,
+    "strict_512m_total_memory": "unknown"
+  }
+}

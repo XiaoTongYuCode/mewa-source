@@ -1,0 +1,391 @@
+{
+  "recordedAt": "2026-10-28T14:18:38Z",
+  "command": "node --import tsx scripts/qa-reduced-motion-menu.ts",
+  "browser": "Chromium",
+  "localNodeVersion": "25.8.0",
+  "cpuThrottling": 8,
+  "before": {
+    "providerSourceRevision": "d98e88a03f30e7c68eede9e12ba0815000d6ef2f",
+    "sameFixture": true,
+    "passed": false,
+    "failure": "First-click delete menuitem remains hidden with ant-dropdown-menu-item-active",
+    "timeoutMs": 3000
+  },
+  "after": {
+    "passed": true,
+    "uiProviderSha256": "aed6252536e559aa6cd092f51b5c0afea6c397b6618be1a469943b4a9096b0c8",
+    "scriptSha256": "7c7ac7ebca467443245b59f9ae5d83e18af3f4620da3692584c7f65b0b9d4271",
+    "checks": [
+      "reduced-motion first click",
+      "keyboard open/activate/Escape and focus restore",
+      "select visible and usable",
+      "normal motion preserved",
+      "media preference change preserves mount and draft",
+      "one shared motion context"
+    ]
+  },
+  "dependency": {
+    "name": "@rc-component/motion",
+    "version": "1.3.3",
+    "changedResolvedVersion": false,
+    "lockEntries": 1
+  },
+  "scope": "Targeted real-component browser regression; full production rebuild and container validation deferred to CI",
+  "activePreferenceSwitch": {
+    "recordedAt": "2026-10-28T14:42:52Z",
+    "control": "Pause the real CSSAnimation at animationstart, change media preference, resume only if still paused",
+    "beforeCssRevision": "7b42b714616e02c2168d5747478807b60ee305bb",
+    "beforePassed": false,
+    "timeoutMs": 3000,
+    "beforeTrace": [
+      {
+        "stage": "mediachange",
+        "time": 1463.7999999970198,
+        "reduce": false,
+        "open": "false",
+        "active": "combobox",
+        "className": "ant-dropdown ant-dropdown-hidden css-oc1rc0 css-var-_r_0_ ant-dropdown-css-var companion-thread-menu ant-dropdown-placement-bottomRight",
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "animation": "none",
+        "height": 0
+      },
+      {
+        "stage": "animationstart",
+        "time": 1643.7000000029802,
+        "reduce": false,
+        "open": "true",
+        "active": "menuitem",
+        "className": "ant-dropdown ant-slide-up-enter ant-slide-up-enter-active ant-slide-up css-oc1rc0 css-var-_r_0_ ant-dropdown-css-var companion-thread-menu ant-dropdown-placement-bottomRight",
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "0.336725",
+        "animation": "0.2s cubic-bezier(0.23, 1, 0.32, 1) both css-oc1rc0-antSlideUpIn",
+        "height": 38.163177490234375
+      },
+      {
+        "stage": "after-mediachange",
+        "time": 1662.5999999940395,
+        "reduce": true,
+        "open": "true",
+        "active": "menuitem",
+        "className": "ant-dropdown ant-slide-up-enter ant-slide-up-enter-active ant-slide-up css-oc1rc0 css-var-_r_0_ ant-dropdown-css-var companion-thread-menu ant-dropdown-placement-bottomRight",
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "0",
+        "animation": "none",
+        "height": 0
+      },
+      {
+        "stage": "mediachange",
+        "time": 1662.7000000029802,
+        "reduce": true,
+        "open": "true",
+        "active": "menuitem",
+        "className": "ant-dropdown ant-slide-up-enter ant-slide-up-enter-active ant-slide-up css-oc1rc0 css-var-_r_0_ ant-dropdown-css-var companion-thread-menu ant-dropdown-placement-bottomRight",
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "0",
+        "animation": "none",
+        "height": 0
+      },
+      {
+        "stage": "animationcancel",
+        "time": 1672.2000000029802,
+        "reduce": true,
+        "open": "true",
+        "active": "menuitem",
+        "className": "ant-dropdown ant-slide-up-enter ant-slide-up-enter-active ant-slide-up css-oc1rc0 css-var-_r_0_ ant-dropdown-css-var companion-thread-menu ant-dropdown-placement-bottomRight",
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "0",
+        "animation": "none",
+        "height": 0
+      },
+      {
+        "stage": "failure",
+        "time": 4664.9000000059605,
+        "reduce": true,
+        "open": "true",
+        "active": "menuitem",
+        "className": "ant-dropdown ant-slide-up-enter ant-slide-up-enter-active ant-slide-up css-oc1rc0 css-var-_r_0_ ant-dropdown-css-var companion-thread-menu ant-dropdown-placement-bottomRight",
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "0",
+        "animation": "none",
+        "height": 0
+      }
+    ],
+    "beforeScreenshot": "reduced-motion-switch-before-20261028.png",
+    "after": {
+      "passed": true,
+      "cpuThrottling": 8,
+      "checks": [
+        "reduced-motion first click",
+        "keyboard open/activate/Escape and focus restore",
+        "select visible and usable",
+        "normal motion preserved",
+        "active animation finishes on preference change without remount or draft loss",
+        "one shared motion context"
+      ],
+      "settled": {
+        "stage": "settled",
+        "time": 1844.6000000089407,
+        "reduce": true,
+        "open": "true",
+        "active": "menuitem",
+        "className": "ant-dropdown css-oc1rc0 css-var-_r_0_ ant-dropdown-css-var companion-thread-menu ant-dropdown-placement-bottomRight",
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "animation": "1e-05s",
+        "height": 44
+      }
+    },
+    "stylesSha256": "fb06a551d48691a06a57883bf3ec6e0c55ddc1a7a05823434e820674a705a607",
+    "scriptSha256": "79f63f751b976354b4b41f0da58e0d29153af754dbe2286edb880b62bef7ac93",
+    "backendChanged": false,
+    "fullProductionBuild": "Pending separate CI; no local Docker rebuild"
+  },
+  "synchronousPositioning": {
+    "recordedAt": "2026-10-28T15:03:25Z",
+    "beforeCssRevision": "29e1a084ef7ea07df354321c24309177d15bdd20",
+    "beforeProbe": {
+      "initial": {
+        "x": -12800,
+        "y": -7200,
+        "width": 20,
+        "height": 20,
+        "top": -7200,
+        "right": -12780,
+        "bottom": -7180,
+        "left": -12800
+      },
+      "measured": {
+        "x": -12800,
+        "y": -7200,
+        "width": 20,
+        "height": 20,
+        "top": -7200,
+        "right": -12780,
+        "bottom": -7180,
+        "left": -12800
+      },
+      "transition": {
+        "property": "all",
+        "duration": "1e-05s"
+      },
+      "withoutTransition": {
+        "x": 0,
+        "y": 0,
+        "width": 20,
+        "height": 20,
+        "top": 0,
+        "right": 20,
+        "bottom": 20,
+        "left": 0
+      }
+    },
+    "beforeSelectGeometry": {
+      "stage": "select-visible",
+      "time": 1539.7999999970198,
+      "reduce": true,
+      "open": "false",
+      "active": "combobox",
+      "className": "ant-dropdown ant-dropdown-hidden css-oc1rc0 css-var-_r_0_ ant-dropdown-css-var companion-thread-menu ant-dropdown-placement-bottomRight",
+      "display": "none",
+      "visibility": "visible",
+      "opacity": "1",
+      "animation": "1e-05s",
+      "height": 0,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "select": {
+        "x": 0,
+        "y": 384,
+        "width": 70.265625,
+        "height": 32,
+        "position": "relative",
+        "left": "0px",
+        "top": "0px",
+        "offsetParent": "BODY"
+      },
+      "selectPopup": {
+        "x": 12800,
+        "y": 7620,
+        "width": 70.265625,
+        "height": 72,
+        "position": "absolute",
+        "left": "12800px",
+        "top": "7620px",
+        "offsetParent": "BODY"
+      },
+      "secondOption": {
+        "x": 12816,
+        "y": 7661,
+        "width": 38.265625,
+        "height": 22,
+        "position": "static",
+        "left": "auto",
+        "top": "auto",
+        "offsetParent": "DIV"
+      }
+    },
+    "finalTestWithOldCss": {
+      "passed": false,
+      "failure": "reduced-motion positioning must be synchronous: -12800 !== 0"
+    },
+    "after": {
+      "passed": true,
+      "cpuThrottling": 8,
+      "checks": [
+        "synchronous reduced-motion positioning",
+        "reduced-motion first click",
+        "keyboard open/activate/Escape and focus restore",
+        "select inside viewport and mouse selection commits",
+        "normal motion preserved",
+        "active animation finishes on preference change without remount or draft loss",
+        "one shared motion context"
+      ],
+      "alignment": {
+        "x": 0,
+        "y": 0,
+        "width": 20,
+        "height": 20,
+        "top": 0,
+        "right": 20,
+        "bottom": 20,
+        "left": 0
+      },
+      "selectGeometry": {
+        "stage": "select-visible",
+        "time": 1368.0999999940395,
+        "reduce": true,
+        "open": "false",
+        "active": "combobox",
+        "className": "ant-dropdown ant-dropdown-hidden css-oc1rc0 css-var-_r_0_ ant-dropdown-css-var companion-thread-menu ant-dropdown-placement-bottomRight",
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "animation": "1e-05s",
+        "height": 0,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "select": {
+          "x": 0,
+          "y": 384,
+          "width": 70.265625,
+          "height": 32,
+          "right": 70.265625,
+          "bottom": 416,
+          "position": "relative",
+          "left": "0px",
+          "top": "0px",
+          "transitionProperty": "none",
+          "transitionDuration": "0s",
+          "offsetParent": "BODY"
+        },
+        "selectPopup": {
+          "x": 0,
+          "y": 420,
+          "width": 70.265625,
+          "height": 72,
+          "right": 70.265625,
+          "bottom": 492,
+          "position": "absolute",
+          "left": "0px",
+          "top": "420px",
+          "transitionProperty": "none",
+          "transitionDuration": "0s",
+          "offsetParent": "BODY"
+        },
+        "selectScrollContainers": [],
+        "secondOption": {
+          "x": 16,
+          "y": 461,
+          "width": 38.265625,
+          "height": 22,
+          "right": 54.265625,
+          "bottom": 483,
+          "position": "static",
+          "left": "auto",
+          "top": "auto",
+          "transitionProperty": "none",
+          "transitionDuration": "0s",
+          "offsetParent": "DIV"
+        }
+      },
+      "settled": {
+        "stage": "settled",
+        "time": 1730.0999999940395,
+        "reduce": true,
+        "open": "true",
+        "active": "menuitem",
+        "className": "ant-dropdown css-oc1rc0 css-var-_r_0_ ant-dropdown-css-var companion-thread-menu ant-dropdown-placement-bottomRight",
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "animation": "1e-05s",
+        "height": 44,
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "select": {
+          "x": 0,
+          "y": 384,
+          "width": 90.890625,
+          "height": 32,
+          "right": 90.890625,
+          "bottom": 416,
+          "position": "relative",
+          "left": "0px",
+          "top": "0px",
+          "transitionProperty": "none",
+          "transitionDuration": "0s",
+          "offsetParent": "BODY"
+        },
+        "selectPopup": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "position": "absolute",
+          "left": "0px",
+          "top": "420px",
+          "transitionProperty": "none",
+          "transitionDuration": "0s"
+        },
+        "selectScrollContainers": [],
+        "secondOption": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "position": "static",
+          "left": "auto",
+          "top": "auto",
+          "transitionProperty": "none",
+          "transitionDuration": "0s"
+        }
+      }
+    },
+    "stylesSha256": "41b20e5b0121dcbd3af9e8ccfbad5989fb1bb0fecd24ab0ea7dadd4c4a5ba80d",
+    "scriptSha256": "23246605940ee362fe4bc93b71b5e75031648980488e4ef07e80ec469949c09b",
+    "productChange": "Restore original transition:none; retain animation 0.01ms/zero delay/single iteration",
+    "fixtureLayoutChanged": false,
+    "forcedClick": false,
+    "clickRetried": false,
+    "backendChanged": false,
+    "fullProductionBuild": "Pending separate CI; no local Docker rebuild"
+  }
+}

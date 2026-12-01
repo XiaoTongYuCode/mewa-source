@@ -1,0 +1,218 @@
+{
+  "benchmark": "isolated full-platform API and managed worker OS processes with streamed external tool evidence",
+  "node": "v24.22.1",
+  "postgres": "17.11",
+  "compiled_worker_sha256": "4da05e95de638a4ec31a37b5f92dd0d329ae5d761398bdfcfd7835bb2717dd2a",
+  "scope": "local short synthetic process-resource sample; not ECS capacity or 30-minute/two-hour acceptance",
+  "evidence_mib": 1400,
+  "fixture_body_chunk_bytes": 2097152,
+  "platform": "createAgentPlatform + createAsyncMewaServerWithPostgres + worker createManagedRunner, matching resident entry assembly; browser/code/web/payments and model I/O disabled",
+  "child_environment": "explicit PATH/temp/locale/timezone/pool-size whitelist plus generated test configuration; no inherited application credentials or provider settings",
+  "fixture_build_seconds": 41.676,
+  "users": 16,
+  "requests_per_second": 20,
+  "duration_seconds": 35,
+  "model_requests": 0,
+  "redis": "explicit loopback test namespace",
+  "body_integrity": {
+    "count": 700,
+    "bytes": 1468006400,
+    "sha256": "4aaf27ad708cc8bf0c377e4e8f291151d62413454e80a2640de648f576d49ac6",
+    "all_bodies_read_back": true
+  },
+  "postgres_connection_measurement": "per-process established TCP sockets to the explicit PG listener; backend-state matching may be unavailable through Docker NAT",
+  "durable_acknowledgements": 140,
+  "http": {
+    "phase": "processes",
+    "offered": 700,
+    "admitted": 700,
+    "admission_drops": 0,
+    "max_in_flight": 2,
+    "failures": 0,
+    "failure_rate_including_admission_drops": 0,
+    "acknowledged_messages": 140,
+    "elapsed_seconds_including_drain": 35.141,
+    "completed_requests_per_second": 19.919552492360264,
+    "requests": {
+      "ideas": {
+        "latency": {
+          "count": 140,
+          "p50_ms": 2.062,
+          "p95_ms": 3.83,
+          "p99_ms": 12.211,
+          "max_ms": 48.092
+        },
+        "scheduled_latency": {
+          "count": 140,
+          "p50_ms": 3.426,
+          "p95_ms": 4.844,
+          "p99_ms": 13.973,
+          "max_ms": 50.614
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 140
+        },
+        "error_codes": {}
+      },
+      "work": {
+        "latency": {
+          "count": 140,
+          "p50_ms": 1.914,
+          "p95_ms": 3.155,
+          "p99_ms": 5.155,
+          "max_ms": 20.293
+        },
+        "scheduled_latency": {
+          "count": 140,
+          "p50_ms": 3.166,
+          "p95_ms": 4.656,
+          "p99_ms": 8.453,
+          "max_ms": 22.595
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 140
+        },
+        "error_codes": {}
+      },
+      "status": {
+        "latency": {
+          "count": 140,
+          "p50_ms": 3.303,
+          "p95_ms": 4.89,
+          "p99_ms": 5.231,
+          "max_ms": 5.906
+        },
+        "scheduled_latency": {
+          "count": 140,
+          "p50_ms": 4.52,
+          "p95_ms": 6.061,
+          "p99_ms": 7.096,
+          "max_ms": 7.231
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 140
+        },
+        "error_codes": {}
+      },
+      "message": {
+        "latency": {
+          "count": 140,
+          "p50_ms": 15.666,
+          "p95_ms": 52.677,
+          "p99_ms": 153.196,
+          "max_ms": 290.472
+        },
+        "scheduled_latency": {
+          "count": 140,
+          "p50_ms": 16.914,
+          "p95_ms": 54.613,
+          "p99_ms": 155.085,
+          "max_ms": 291.297
+        },
+        "failures": 0,
+        "statuses": {
+          "201": 140
+        },
+        "error_codes": {}
+      },
+      "health": {
+        "latency": {
+          "count": 140,
+          "p50_ms": 0.462,
+          "p95_ms": 0.707,
+          "p99_ms": 1.425,
+          "max_ms": 1.722
+        },
+        "scheduled_latency": {
+          "count": 140,
+          "p50_ms": 1.633,
+          "p95_ms": 2.669,
+          "p99_ms": 2.912,
+          "max_ms": 3.384
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 140
+        },
+        "error_codes": {}
+      }
+    }
+  },
+  "processes": [
+    {
+      "role": "api",
+      "pid": 3120,
+      "node": "v24.22.1",
+      "platform": true,
+      "compiled_state_worker": true,
+      "samples": 37,
+      "rss_min_bytes": 174489600,
+      "rss_max_bytes": 394330112,
+      "rss_end_bytes": 296845312,
+      "pg_connections_max": 11,
+      "event_loop_window_p99_max_ms": 19.808255,
+      "timing_counts_before": {
+        "coordinator_queue": 1,
+        "coordinator_lease": 1,
+        "state_refresh": 49,
+        "state_save": 1,
+        "http": 48
+      },
+      "timing_counts_after": {
+        "coordinator_queue": 141,
+        "coordinator_lease": 141,
+        "state_refresh": 749,
+        "state_save": 141,
+        "http": 748
+      }
+    },
+    {
+      "role": "worker",
+      "pid": 3127,
+      "node": "v24.22.1",
+      "platform": true,
+      "compiled_state_worker": true,
+      "samples": 37,
+      "rss_min_bytes": 217546752,
+      "rss_max_bytes": 427245568,
+      "rss_end_bytes": 271581184,
+      "pg_connections_max": 10,
+      "event_loop_window_p99_max_ms": 24.821759,
+      "timing_counts_before": {
+        "coordinator_queue": 2,
+        "coordinator_lease": 2,
+        "state_refresh": 6,
+        "state_save": 1
+      },
+      "timing_counts_after": {
+        "coordinator_queue": 2,
+        "coordinator_lease": 2,
+        "state_refresh": 214,
+        "state_save": 1
+      }
+    }
+  ],
+  "cleanup": {
+    "children": [
+      {
+        "role": "api",
+        "pid": 3120,
+        "exit_code": 0,
+        "signal": null
+      },
+      {
+        "role": "worker",
+        "pid": 3127,
+        "exit_code": 0,
+        "signal": null
+      }
+    ],
+    "schema_removed": true,
+    "jobs_schema_removed": true
+  },
+  "raw_local_report": "/tmp/mewa-performance-20261028/process-100x.json",
+  "raw_sample_count": 74
+}

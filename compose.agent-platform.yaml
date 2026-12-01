@@ -1,0 +1,84 @@
+# docker compose --env-file .env.production -f compose.yaml -f compose.agent-platform.yaml up -d --build
+# Separate API and worker; one worker leader owns application execution.
+services:
+  mewa:
+    environment: &platform-environment
+      MEWA_DATABASE_URL: postgresql://mewa:${MEWA_POSTGRES_PASSWORD:?Set a URL-safe database password}@postgres:5432/mewa
+      MEWA_DOCLING_URL: http://docling:8080
+      MEWA_BROWSER_ENABLED: "true"
+      # The worker executes finite batches with short state commands.
+      MEWA_AGENT_EMBEDDED_WORKER: "false"
+    depends_on: &platform-dependencies
+      postgres:
+        condition: service_healthy
+      docling:
+        condition: service_healthy
+    networks:
+      backend: {}
+      documents: {}
+  mewa-worker:
+    environment:
+      <<: *platform-environment
+    depends_on:
+      <<: *platform-dependencies
+    networks:
+      backend: {}
+      documents: {}
+    mem_limit: 2g
+    pids_limit: 512
+    shm_size: 256m
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=512m
+    security_opt:
+      - seccomp=./deploy/chromium-seccomp.json
+
+  postgres:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: mewa
+      POSTGRES_USER: mewa
+      POSTGRES_PASSWORD: ${MEWA_POSTGRES_PASSWORD:?Set a URL-safe database password}
+    volumes:
+      - mewa_postgres:/var/lib/postgresql/data
+    networks: [backend]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U mewa -d mewa"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+
+  docling:
+    build:
+      context: ./services/docling
+    environment:
+      MEWA_DOCLING_API_KEY: ${MEWA_DOCLING_API_KEY:?Set a random Docling service key}
+      DOCLING_TIMEOUT_SECONDS: "180"
+    # Models are downloaded into the image during build; parsing needs no internet.
+    networks: [documents]
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=512m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 3g
+    cpus: 2
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+
+volumes:
+  mewa_postgres:
+
+networks:
+  documents:
+    internal: true

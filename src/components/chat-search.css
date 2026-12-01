@@ -1,0 +1,59 @@
+.modal-backdrop.chat-search-overlay {
+  z-index: 100;
+  align-items: flex-start;
+  padding: clamp(24px, 14dvh, 140px) 24px 24px;
+  background: rgb(238 240 244 / 72%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overscroll-behavior: contain;
+}
+.chat-search-overlay .modal {
+  display: flex;
+  flex-direction: column;
+  width: 620px;
+  max-height: 100%;
+  padding: 20px;
+  border-radius: 24px;
+  overflow: hidden;
+  color: var(--text-primary, #18191b);
+  background: var(--panel, #fff);
+  box-shadow: 0 12px 56px rgb(20 28 45 / 12%), 0 0 0 1px rgb(20 28 45 / 4%);
+}
+.chat-search-toolbar { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.chat-search-back { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; border-radius: 12px; white-space: nowrap; }
+.chat-search-back:hover { background: var(--surface); }
+.chat-search-field { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; height: 48px; padding: 0 12px; border-radius: 14px; color: var(--muted); background: var(--surface); }
+.chat-search-field:has(input:focus-visible) { box-shadow: 0 0 0 2px var(--blue); }
+.chat-search-field input { width: 100%; min-width: 0; padding: 0; border: 0; outline: none; color: var(--text-primary, #18191b); background: transparent; font-size: 16px; }
+.chat-search-field input:focus-visible { outline: none; }
+.chat-search-field input::placeholder { color: var(--muted); }
+.chat-search-field > svg { flex-shrink: 0; }
+.chat-search-field .icon-button { width: 28px; height: 28px; flex-shrink: 0; }
+.chat-search-caption { display: flex; justify-content: space-between; gap: 16px; padding: 22px 4px 12px; color: var(--muted); font-size: 12px; flex-shrink: 0; }
+.chat-search-caption > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-search-caption > span:last-child { flex-shrink: 0; }
+.chat-search-results { min-height: 0; max-height: 440px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 4px; margin: -4px; }
+.chat-search-results ul { list-style: none; margin: 0; padding: 0; }
+.chat-search-results li + li { border-top: 1px solid var(--line); }
+.chat-search-result { position: relative; display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 16px 34px 16px 12px; border-radius: 12px; text-align: left; }
+.chat-search-result:hover, .chat-search-result:focus-visible { background: var(--surface); }
+.chat-search-result-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+.chat-search-result-meta strong { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-search-result-meta time { flex-shrink: 0; color: var(--muted); font-size: 11px; }
+.chat-search-excerpt { font-size: 14px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-search-excerpt mark { color: var(--blue); background: var(--accent-soft, #e9f2ff); border-radius: 3px; }
+.chat-search-result-arrow { position: absolute; right: 10px; top: 17px; color: var(--muted); }
+.chat-search-more { display: block; width: 100%; min-height: 44px; margin-top: 8px; border-radius: 12px; color: var(--blue); background: var(--surface); }
+.chat-search-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 220px; padding: 24px 0; color: var(--muted); text-align: center; }
+.chat-search-empty p { margin: 6px 0 0; color: var(--text-primary, #18191b); font-size: 16px; font-weight: 500; }
+.chat-search-empty span { font-size: 13px; }
+@media (max-width: 700px) {
+  .modal-backdrop.chat-search-overlay { padding: max(24px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
+  .chat-search-overlay .modal { padding: 16px; border-radius: 20px; }
+  .chat-search-toolbar { gap: 8px; }
+  .chat-search-back { padding: 0 2px; gap: 4px; }
+  .chat-search-result { padding-left: 4px; }
+}
+@media (prefers-color-scheme: dark) {
+  .modal-backdrop.chat-search-overlay { background: rgb(16 17 20 / 76%); }
+}

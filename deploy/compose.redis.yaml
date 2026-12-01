@@ -1,0 +1,43 @@
+# Optional overlay: docker compose -f compose.yaml -f deploy/compose.redis.yaml ...
+# Generate deploy/redis-secrets files first; this does not reuse a host Redis.
+services:
+  mewa:
+    env_file:
+      - ./deploy/redis-secrets/runtime.env
+    networks:
+      redis-cache: {}
+  mewa-worker:
+    env_file:
+      - ./deploy/redis-secrets/runtime.env
+    networks:
+      redis-cache: {}
+  mewa-redis:
+    image: ${MEWA_REDIS_IMAGE:-redis:8-alpine}
+    user: redis
+    command: [redis-server, /usr/local/etc/redis/redis.conf, --bind, 0.0.0.0, --aclfile, /run/secrets/mewa-redis.acl, --dir, /tmp]
+    volumes:
+      - ./deploy/redis.conf:/usr/local/etc/redis/redis.conf:ro
+      - ./deploy/redis-secrets/users.acl:/run/secrets/mewa-redis.acl:ro
+    ports:
+      - "127.0.0.1:6381:6381"
+    networks: [redis-cache]
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 32
+    mem_limit: 128m
+    healthcheck:
+      # NOAUTH confirms the listener is running and anonymous access is disabled.
+      test: [CMD-SHELL, "redis-cli -h 127.0.0.1 -p 6381 ping 2>&1 | grep -q NOAUTH"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: "2"}
+networks:
+  redis-cache:
+    internal: true

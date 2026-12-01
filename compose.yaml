@@ -1,0 +1,110 @@
+name: mewa
+
+services:
+  mewa: &mewa-runtime
+    image: mewa:${MEWA_IMAGE_TAG:-local}
+    build:
+      context: .
+      target: runtime
+    command: [node, --import, tsx, server/api.ts]
+    # Required at runtime; never copied into either image.
+    env_file:
+      - ${MEWA_ENV_FILE:-.env.production}
+    environment: &mewa-environment
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8787"
+      MEWA_RUNTIME_ROLE: api
+      # Base deployment uses an existing PostgreSQL service; the full overlay
+      # replaces this value with its private postgres container URL.
+      MEWA_DATABASE_URL: ${MEWA_DATABASE_URL:-}
+      MEWA_FILE_STORE_BACKEND: postgres
+      MEWA_DEMO_MODE: "false"
+      MEWA_PUBLIC_URL: https://${MEWA_DOMAIN:?Set MEWA_DOMAIN in your deployment env file}
+      MEWA_TRUST_PROXY: ${MEWA_CADDY_IP:-172.30.24.2}
+    networks:
+      backend:
+        ipv4_address: ${MEWA_APP_IP:-172.30.24.3}
+    # Intentionally no host port. Only Caddy exposes the application.
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1
+    deploy:
+      replicas: 1
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  mewa-worker:
+    <<: *mewa-runtime
+    command: [node, --import, tsx, server/background-worker.ts]
+    environment:
+      <<: *mewa-environment
+      MEWA_RUNTIME_ROLE: worker
+      MEWA_WORKER_PORT: "8788"
+    networks:
+      backend: {}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8788/api/ready', {signal: AbortSignal.timeout(3000)}).then(r => { if (!r.ok) process.exit(1); return r.json(); }).then(v => { if (!v.ok) process.exit(1); }).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  caddy:
+    image: mewa-proxy:${MEWA_IMAGE_TAG:-local}
+    build:
+      context: .
+      target: proxy
+    environment:
+      MEWA_DOMAIN: ${MEWA_DOMAIN:?Set MEWA_DOMAIN in your deployment env file}
+    ports:
+      - "80:8080"
+      - "443:8443"
+      - "443:8443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      backend:
+        ipv4_address: ${MEWA_CADDY_IP:-172.30.24.2}
+    depends_on:
+      mewa:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  backend:
+    driver: bridge
+    # Outbound access is required for SMTP, model requests and certificates.
+    # No other application should join this network.
+    ipam:
+      config:
+        - subnet: ${MEWA_SUBNET:-172.30.24.0/24}

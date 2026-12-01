@@ -1,0 +1,7 @@
+# Tested with Python 3.12. Keep direct dependencies pinned; rebuild deliberately for upgrades.
+docling==2.137.0
+fastapi==0.143.0
+uvicorn==0.54.0
+openpyxl==3.1.5
+pypdf==6.20.0
+defusedxml==0.7.1

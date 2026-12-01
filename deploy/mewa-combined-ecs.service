@@ -1,0 +1,36 @@
+[Unit]
+Description=Mewa asynchronous API and single background executor
+After=network-online.target postgresql-17.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mewa
+Group=mewa
+WorkingDirectory=/opt/mewa/current
+EnvironmentFile=/etc/mewa/mewa.env
+EnvironmentFile=-/etc/mewa/redis.env
+Environment=PATH=/opt/mewa/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HOME=/var/lib/mewa
+Environment=MEWA_RUNTIME_ROLE=combined
+Environment=MEWA_STATE_POOL_MAX=2
+Environment=MEWA_READ_POOL_MAX=2
+Environment=MEWA_FILE_POOL_MAX=2
+Environment=MEWA_PLATFORM_POOL_MAX=4
+ExecStart=/usr/bin/node --import tsx server/index.ts
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=40
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/mewa
+MemoryLimit=512M
+CPUQuota=100%
+TasksMax=128
+OOMScoreAdjust=400
+
+[Install]
+WantedBy=multi-user.target

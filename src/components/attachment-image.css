@@ -1,0 +1,41 @@
+.message-content .shared-image.image-unavailable,
+.details-shared-images .image-unavailable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 160px;
+  width: 260px;
+  max-width: 100%;
+  padding: 18px 14px;
+  border-radius: inherit;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  cursor: default;
+}
+.image-unavailable-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.image-unavailable button,
+.details-shared-images .image-unavailable button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  width: auto;
+  aspect-ratio: auto;
+  margin-top: 2px;
+  padding: 0 12px;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--blue);
+  cursor: pointer;
+}
+.details-shared-images .image-unavailable { width: 100%; border-radius: 12px; }

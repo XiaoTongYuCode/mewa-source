@@ -1,0 +1,200 @@
+/* The OS owns the theme. CSS media queries update live, including portals and
+   native form controls, without a saved preference or a JavaScript first paint. */
+:root { color-scheme: light dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #181819;
+    --panel: #1d1d1f;
+    --raised: #28282b;
+    --soft: #242426;
+    --hover: #343437;
+    --selected: #2d333d;
+    --text-primary: #ededee;
+    --text-secondary: #b8b8c0;
+    --text-muted: #a1a1ab;
+    --accent-soft: #243448;
+    --accent-solid: #2767ba;
+    --bubble-incoming: #1f1f20;
+    --bubble-outgoing: #82634a;
+    --paper: var(--raised);
+    --surface: var(--soft);
+    --muted: var(--text-muted);
+    --line: #353538;
+    --blue: #9bc3ff;
+    --tt-bg: var(--hover);
+    --tt-fg: var(--text-primary);
+    --shadow: 0 0 0 1px rgb(255 255 255 / 6%), 0 4px 20px rgb(0 0 0 / 24%);
+    color: var(--text-primary);
+    background: var(--canvas);
+  }
+
+  ::selection { background: #34577e; color: #fff; }
+  input, textarea { caret-color: var(--blue); }
+  input::placeholder, textarea::placeholder { color: var(--text-muted); }
+  img { outline-color: rgb(255 255 255 / 8%); }
+  .app-shell, .chat-main, .nav-rail { background: var(--canvas); }
+  .nav-rail { box-shadow: 1px 0 0 rgb(255 255 255 / 6%); }
+  .conversation-sidebar, .details-panel { background: var(--panel); }
+  .social-view { background: var(--canvas); }
+  .social-view, .details-panel { color: var(--text-primary); }
+  .details-panel { border-color: var(--line); }
+  .avatar, .social-person-avatar, .details-summary-avatar,
+  .details-member-avatar img { background: var(--soft); }
+  .self-avatar i { border-color: var(--canvas); }
+  .social-online, .details-member-avatar i { border-color: var(--panel); }
+
+  .rail-button, .icon-button { color: var(--text-secondary); }
+  .rail-button.active, .rail-button:hover:not(.active),
+  .icon-button:hover, .icon-button.selected {
+    background: var(--hover);
+    color: var(--text-primary);
+  }
+  .new-chat { background: var(--raised); box-shadow: var(--shadow); }
+  .search-field, .social-filters, .details-tabs, .profile-tabs {
+    background: var(--soft);
+    color: var(--text-secondary);
+  }
+  .search-field input, .social-search input, .composer textarea,
+  .form-field input, .soul-section textarea { color: var(--text-primary); }
+  .search-field input::placeholder, .social-search input::placeholder,
+  .composer textarea::placeholder { color: var(--text-muted); }
+  .list-filters button, .social-filters button, .details-tabs button,
+  .profile-tabs button { color: var(--text-secondary); }
+  .list-filters button.selected, .social-filters button.active,
+  .details-tabs button.active, .profile-tabs button.selected {
+    background: var(--hover);
+    color: var(--text-primary);
+    box-shadow: none;
+  }
+  .social-filters button:hover:not(.active) { background: var(--raised); color: var(--text-primary); }
+  .details-tabs button:hover:not(.active) { color: var(--text-primary); }
+  .conversation-item:hover, .details-member:hover,
+  .select-members label:hover, .select-members label.checked { background: var(--raised); }
+  .conversation-item.selected { background: var(--selected); }
+
+  .list-section-label, .conversation-name time, .conversation-excerpt,
+  .chat-date, .message-author, .message-delivered, .composer-note,
+  .mention-picker small, .mention-picker > button > svg:not(.avatar),
+  .reply-preview p, .file-attachment small, .list-empty, .chat-empty,
+  .loading-screen, .modal-description, .form-label span,
+  .select-members small, .empty-description, .profile-hero p,
+  .status-badge, .profile-owner, .privacy-note, .setting-row p,
+  .setting-footer, .message-menu time, .deleted-message,
+  .social-intro, .social-count, .social-friend-check,
+  .social-name-button svg, .social-person-bio,
+  .social-empty p, .details-summary-status, .details-summary > p,
+  .details-tabs button span, .details-member-name small,
+  .details-member-bio, .details-member-arrow, .details-section-label > span,
+  .details-shared-file small, .details-shared-empty,
+  .details-shared-empty p, .details-shared-empty span,
+  .read-receipt-person time, .read-receipt-time, .read-receipt-status, .read-receipt-empty,
+  .read-receipt-group-heading, .read-receipt-group.is-unread .read-receipt-name,
+  .read-receipt-group.is-unread .read-receipt-group-heading {
+    color: var(--text-muted);
+  }
+
+  .chat-header { background: none; }
+  .chat-header::before { background: linear-gradient(to bottom, var(--canvas), transparent); }
+  .chat-header-title { background: var(--raised); box-shadow: var(--shadow); }
+  .chat-header-title p { color: var(--text-muted); }
+  .chat-header-title p.is-replying { color: var(--blue); }
+  .chat-header-title p.is-replying i { background: var(--blue); }
+  .message-bubble { background: var(--bubble-incoming); color: var(--text-primary); }
+  .own .message-bubble { background: var(--bubble-outgoing); color: #fff; }
+  .message-piece > .image-bubble, .own .message-piece > .image-bubble { background: transparent; }
+  .mention-text, .message-bubble p a { color: var(--blue); }
+  .own .mention-text, .own .message-bubble p a { color: #e0edff; }
+  .message-bubble p code { background: rgb(255 255 255 / 8%); }
+  .quoted-message { color: var(--text-muted); }
+  .quoted-message:hover { color: var(--text-secondary); }
+  .own .file-attachment small, .own .link-preview-copy small,
+  .own .link-preview-arrow { color: #efe2d9; }
+  .bubble-actions, .own .bubble-actions { background: rgb(24 24 25 / 95%); }
+  .bubble-actions button { color: var(--text-secondary); }
+  .bubble-actions button:hover, .bubble-actions button[aria-expanded="true"] { background: var(--hover); }
+  .reactions > button, .reactions > button.reacted {
+    border-color: var(--canvas);
+    background: var(--raised);
+    color: var(--text-secondary);
+  }
+  .message-content .shared-image { box-shadow: 0 0 0 1px rgb(255 255 255 / 6%); }
+  .message-content .shared-image img { background: var(--bubble-incoming); }
+  .link-preview-icon { background: rgb(255 255 255 / 7%); color: var(--text-secondary); }
+  .link-preview-copy small, .link-preview-arrow { color: var(--text-muted); }
+  .own .link-preview-icon { color: #efe2d9; }
+  .message-piece > .link-preview:hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 15%); }
+
+  .composer-area { background: linear-gradient(transparent, var(--canvas) 14%); }
+  .composer, .composer:focus-within {
+    background: rgb(56 56 56 / 80%);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 3%), 0 2px 16px rgb(0 0 0 / 16%);
+  }
+  .composer-tools .icon-button { color: var(--text-primary); }
+  .send-button { background: var(--bubble-outgoing); color: #fff; }
+  .send-button:hover:not(:disabled) { background: #98775b; }
+  .send-button:disabled { background: #414143; color: #99999e; }
+  .reply-preview, .attachment-preview { background: var(--raised); color: var(--text-secondary); }
+  .jump-latest { background: var(--raised); color: var(--text-primary); }
+  .offline-banner { background: #3b3020; color: #f1ce96; }
+  .draft-storage-warning { color: #f1ce96; }
+
+  .popover, .reaction-picker, .modal, .read-receipt-panel {
+    background: var(--raised);
+    color: var(--text-primary);
+    box-shadow: var(--shadow);
+  }
+  .message-menu, .t-tt { box-shadow: var(--shadow); }
+  .header-menu > button:hover, .reaction-picker button:hover,
+  .composer-emoji button:hover, .mention-picker > button:hover,
+  .message-menu > button:hover, .composer-add-menu > button:hover,
+  .read-receipt-heading button:hover { background: var(--hover); }
+  .reaction-picker .more-emojis { background: var(--hover); color: var(--text-secondary); }
+  .mention-picker > button.selected { background: var(--selected); }
+  .message-menu .delete-action, .form-error { color: #ff9ca6; }
+  .modal-backdrop { background: rgb(0 0 0 / 56%); }
+  .form-field input, .soul-section textarea, .social-search {
+    background: var(--soft);
+    border-color: var(--line);
+  }
+  .social-search { color: var(--text-muted); }
+  .form-label, .profile-owner strong, .demo-note strong,
+  .details-member-name, .details-section-label,
+  .details-shared-file > span, .details-person-about > p:not(.details-section-label),
+  .read-receipt-heading button, .read-receipt-status.is-read { color: var(--text-secondary); }
+  .chat-empty h3, .social-name-button, .details-summary h3 { color: var(--text-primary); }
+  .identity-badge, .capability-tags span, .soul-content,
+  .demo-note, .member-confirm,
+  .social-kind, .social-capabilities span, .social-empty-icon,
+  .details-shared-file, .details-capability-list span,
+  .read-receipt-avatar { background: var(--soft); color: var(--text-secondary); }
+  .member-confirm p { color: var(--text-secondary); }
+  .button.secondary, .social-create-group { background: var(--raised); color: var(--text-primary); }
+  .button.secondary:hover, .social-create-group:hover, .details-shared-file:hover { background: var(--hover); }
+  .button.primary, .social-find-friends, .social-chat-button,
+  .social-empty button, .unread-count { background: var(--accent-solid); color: #fff; }
+  .button.primary:hover, .social-find-friends:hover, .social-chat-button:hover { background: #3276cb; }
+  .social-person { background: var(--panel); box-shadow: var(--shadow); }
+  .social-person:hover { box-shadow: 0 0 0 1px rgb(255 255 255 / 12%), 0 8px 24px rgb(0 0 0 / 24%); }
+  .social-kind.agent, .details-view-profile, .details-invite { background: var(--accent-soft); color: var(--blue); }
+  .details-view-profile:hover, .details-invite:hover { background: #2e425c; }
+  .social-name-button:hover, .social-name-button:hover svg, .details-shared-file:hover { color: var(--blue); }
+  .social-error { color: #ffb0b0; background: #41252b; }
+  .details-shared-images button { background: var(--soft); }
+  .social-view img, .details-panel img, .read-receipt-people img,
+  .read-receipt-avatar { outline-color: rgb(255 255 255 / 8%); }
+  .social-view button:focus-visible, .details-panel button:focus-visible,
+  .details-panel a:focus-visible { outline-color: var(--blue); }
+  .read-receipt-trigger:hover, .read-receipt-trigger[aria-expanded="true"] { color: var(--text-primary); }
+  .read-receipt-trigger:focus-visible { outline-color: var(--blue); }
+  .image-modal .image-download { background: var(--raised); color: var(--text-primary); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .rail-button:hover { background: var(--hover); color: var(--text-primary); }
+  }
+  @media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+    .nav-rail { background: var(--raised); box-shadow: var(--shadow); }
+    .keyboard-tight .chat-header { background: var(--canvas); }
+    .keyboard-tight .chat-header-title { background: none; box-shadow: none; }
+  }
+}

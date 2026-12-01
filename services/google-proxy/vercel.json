@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["sin1"],
+  "functions": {
+    "api/proxy.ts": { "maxDuration": 30, "memory": 1024 },
+    "api/openai.ts": { "maxDuration": 300, "memory": 1024, "supportsCancellation": true }
+  }
+}

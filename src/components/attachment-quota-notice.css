@@ -1,0 +1,34 @@
+.attachment-quota-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.attachment-quota-copy { min-width: 0; flex: 1; }
+.attachment-quota-copy strong { color: var(--text-primary, #1b1b1d); font-weight: 600; }
+.attachment-quota-copy p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.attachment-quota-copy .attachment-quota-error { color: var(--danger, #b54747); }
+.attachment-cleanup-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--text-primary, #1b1b1d);
+  cursor: pointer;
+}
+.attachment-cleanup-button:hover:not(:disabled) { background: var(--hover); }
+.attachment-cleanup-button:disabled { opacity: .55; cursor: wait; }
+.attachment-cleanup-button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }

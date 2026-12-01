@@ -1,0 +1,159 @@
+{
+  "capturedAt": "2026-10-19T10:53:00.693296+00:00",
+  "source": "Unchanged production App with offline fictional fixtures",
+  "theme": "light",
+  "reducedMotion": true,
+  "assets": [
+    {
+      "name": "product-preview.png",
+      "width": 2560,
+      "height": 1800,
+      "bytes": 225710,
+      "sha256": "056d68565e4cb813f53dc7c8584676ee91fb93ad71d32ac89de6dccf76df26eb",
+      "devicePixelRatio": 2
+    },
+    {
+      "name": "product-mobile.png",
+      "width": 780,
+      "height": 1840,
+      "bytes": 142719,
+      "sha256": "9172d4175f26c753aeb141a3fb4d7da95d14a85277a5b90e08f8dcbb961d73f7",
+      "devicePixelRatio": 2
+    },
+    {
+      "name": "product-social.png",
+      "width": 1800,
+      "height": 1800,
+      "bytes": 213904,
+      "sha256": "e6688b99cdb99282109a1530940675c6d9143783efb0769dd4652fe9574fe54c",
+      "devicePixelRatio": 2
+    },
+    {
+      "name": "mewa-social.png",
+      "width": 1200,
+      "height": 630,
+      "bytes": 224445,
+      "sha256": "4b95840d82b726edbe972241708773827e04a1aa908e5e3178a292321d98806a",
+      "devicePixelRatio": 1
+    }
+  ],
+  "sources": [
+    {
+      "path": "src/App.tsx",
+      "sha256": "4c550de0786564a4fb03ef54569b0affcc8621dbcab1dd128f5f3eac5f7b5c53"
+    },
+    {
+      "path": "src/styles.css",
+      "sha256": "55559dbdd9a617c9dccc0b18aeb22251d7f6e33f697dd3bd3c28042e4bc09145"
+    },
+    {
+      "path": "src/components/app-chrome.css",
+      "sha256": "789cff36fdaadee94e1dbefa1970c202ef34ef0c612b499848c8d2be4562b451"
+    },
+    {
+      "path": "src/theme.css",
+      "sha256": "fee6edfa6557c8a0b868f749be87c937b9ccf9f40b5fb6a36c74af0e2047d5f5"
+    },
+    {
+      "path": "src/components/Avatar.tsx",
+      "sha256": "461d384454b3152ffab628698fd41728102495db813026662aae8d94670dea74"
+    },
+    {
+      "path": "src/components/GroupAvatar.tsx",
+      "sha256": "699bf458d5c7a58afe0f2c83a4baee5a83aaac9c09d6e633e6002a63eddeafcc"
+    },
+    {
+      "path": "src/components/MessageContent.tsx",
+      "sha256": "226282436f02a51f198036acd87efa2c3ce961bb5ed660afd6abb70e265a1a75"
+    },
+    {
+      "path": "src/components/ReadReceipt.tsx",
+      "sha256": "4ef0734ff9394b3462847fe7c14a290b3a2677f7637d9cb0ef5853ed0f90d231"
+    },
+    {
+      "path": "src/components/ReactionBadge.tsx",
+      "sha256": "ca0b9c6b8637d1a5aac34ed5d3f2e0ec90752d8a3c6508f00aff9ccb7a84cc9e"
+    },
+    {
+      "path": "scripts/welcome-snapshot/main.tsx",
+      "sha256": "892d590b4c06dc85e3631a8dc63995fa43f3beb70e573b4b0f712fc3bfae4fb6"
+    },
+    {
+      "path": "scripts/welcome-snapshot/client.ts",
+      "sha256": "a856b7c326842a539ccc3232d8c515638c3b11025fd4f2d497490c97511ff08f"
+    },
+    {
+      "path": "scripts/welcome-snapshot/fixture.ts",
+      "sha256": "137032e12e8934c364ac59eb6f0720ff08aafaaddc28083dbe919f4cce269e30"
+    }
+  ],
+  "sourceCommit": "dccfa430157db42b49f25bd5e4278d77bc06e32a",
+  "conversation": "今晚不早睡",
+  "visualAssets": [
+    {
+      "path": "public/welcome/assets/footer-halftone.svg",
+      "sha256": "d027aa7a068ee925738065699241a2ab4f3b6da85459d1ea9a0042706516b5d3"
+    },
+    {
+      "path": "public/welcome/assets/divider-halftone.svg",
+      "sha256": "98cb73f66ef7d9045380c414f18d25c602785a58d178516758646fa35f0cbf43"
+    },
+    {
+      "path": "public/welcome/assets/halftone-wave.svg",
+      "sha256": "6477a930ca5332b1a6ee29b93868aa58d72f66bea4de833c08c6540f55660106"
+    }
+  ],
+  "socialUpdatedAt": "2026-10-19T11:03:29.484878+00:00",
+  "englishSnapshot": {
+    "capturedAt": "2026-10-20T01:39:44.747747+00:00",
+    "locale": "en",
+    "theme": "light",
+    "sourceCommit": "da4bd94864cd72c6f5303ba88c0538cb484f1ab3",
+    "conversation": "Not sleeping yet",
+    "source": "Production App with explicitly authored English fictional fixture records; no real user content translated",
+    "assets": [
+      {
+        "name": "product-preview-en.png",
+        "width": 2560,
+        "height": 1800,
+        "bytes": 230337,
+        "sha256": "5b23484f392b64ec9d7977021f1c74cace6fd3843a9da41b2253fbe67d374dd5",
+        "devicePixelRatio": 2
+      },
+      {
+        "name": "product-mobile-en.png",
+        "width": 780,
+        "height": 2080,
+        "bytes": 159802,
+        "sha256": "90ca7611cb0344a63b8b84a77b90b5e66f8883a820e2b47119998d66cb32bb1b",
+        "devicePixelRatio": 2
+      },
+      {
+        "name": "product-social-en.png",
+        "width": 1800,
+        "height": 1800,
+        "bytes": 223472,
+        "sha256": "d695766f2c854d8cbcec7c9c505499123ba8c0e71b85553ff37f286da9f14d89",
+        "devicePixelRatio": 2
+      },
+      {
+        "name": "mewa-social-en.png",
+        "width": 1200,
+        "height": 630,
+        "bytes": 225156,
+        "sha256": "945eb0e34b63d94950540610085c43e9f105d5b918b57584a229996243dbbf7c",
+        "devicePixelRatio": 1
+      }
+    ],
+    "fixtureSources": [
+      {
+        "path": "scripts/welcome-snapshot/main.tsx",
+        "sha256": "b6a41ac5b41c60be504edc67691889f4e337303ddc1e62203571da0c8ca04978"
+      },
+      {
+        "path": "scripts/welcome-snapshot/fixture.ts",
+        "sha256": "1e1b4035e12755eef1e3298f3bc730cf2df8fdab6d768bf1931890da47c53c59"
+      }
+    ]
+  }
+}

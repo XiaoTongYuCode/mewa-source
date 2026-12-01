@@ -1,0 +1,12 @@
+.bloub-avatar {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  overflow: visible;
+  isolation: isolate;
+  /* The SVG silhouette is the avatar; it needs no image crop or backing disc. */
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+}

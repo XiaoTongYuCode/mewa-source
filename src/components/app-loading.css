@@ -1,0 +1,30 @@
+.app-loading {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 48px 24px;
+  background: #fbfbfb;
+}
+.app-loading-logo {
+  width: 160px;
+  max-width: 100%;
+  animation: app-logo-breathe 1.8s ease-in-out infinite;
+}
+.app-loading-logo img { display: block; width: 100%; height: auto; outline: 0; }
+.app-loading-footer {
+  position: absolute;
+  bottom: 28px;
+  color: #75757f;
+  font-size: 12px;
+}
+@keyframes app-logo-breathe {
+  0%, 100% { opacity: .45; transform: scale(.97); }
+  50% { opacity: 1; transform: scale(1); }
+}
+@media (prefers-color-scheme: dark) {
+  .app-loading { background: #181819; }
+  .app-loading-footer { color: #a1a1ab; }
+}
+@media (max-width: 700px) { .app-loading-footer { bottom: 23px; } }
+@media (prefers-reduced-motion: reduce) { .app-loading-logo { animation: none; } }

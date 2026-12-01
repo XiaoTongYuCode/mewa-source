@@ -1,0 +1,121 @@
+{
+  "scope": "Controlled CPU comparison with identical explicit synchronous deep freezing. After this measurement, only the StateCommands Immer instance adopted autoFreeze:false; 39 PostgreSQL/immutability/failure tests passed.",
+  "control": {
+    "node": "v24.22.1",
+    "auto_freeze": true,
+    "explicit_deep_freeze": true,
+    "samples": [
+      {
+        "messages": 1000,
+        "iterations": 20,
+        "produce_patches_and_freeze": {
+          "p50_ms": 0.11599999999999966,
+          "p95_ms": 0.33287500000000136
+        },
+        "full_capture_diff": {
+          "p50_ms": 0.504249999999999,
+          "p95_ms": 0.8440840000000023
+        },
+        "selected_projection_diff": {
+          "p50_ms": 0.014583999999999264,
+          "p95_ms": 0.10870800000000003
+        },
+        "max_wire_bytes": 820
+      },
+      {
+        "messages": 10000,
+        "iterations": 20,
+        "produce_patches_and_freeze": {
+          "p50_ms": 0.6612089999999853,
+          "p95_ms": 0.7279579999999868
+        },
+        "full_capture_diff": {
+          "p50_ms": 4.618915999999999,
+          "p95_ms": 5.222458999999986
+        },
+        "selected_projection_diff": {
+          "p50_ms": 0.01291699999998741,
+          "p95_ms": 0.038791999999986615
+        },
+        "max_wire_bytes": 822
+      },
+      {
+        "messages": 100000,
+        "iterations": 20,
+        "produce_patches_and_freeze": {
+          "p50_ms": 7.53779099999997,
+          "p95_ms": 7.855207999999948
+        },
+        "full_capture_diff": {
+          "p50_ms": 62.12433299999998,
+          "p95_ms": 65.47016699999995
+        },
+        "selected_projection_diff": {
+          "p50_ms": 0.042167000000063126,
+          "p95_ms": 0.05670899999995527
+        },
+        "max_wire_bytes": 825
+      }
+    ],
+    "limits": "CPU-only exact oracle comparison. Alternates edit and append; initial capture excluded. Immer array copy/patch generation and freezing still scale with changed array length; changed operational/map collections reconcile as a unit. No PG/HTTP/resource SLO claim."
+  },
+  "experiment": {
+    "node": "v24.22.1",
+    "auto_freeze": false,
+    "explicit_deep_freeze": true,
+    "samples": [
+      {
+        "messages": 1000,
+        "iterations": 20,
+        "produce_patches_and_freeze": {
+          "p50_ms": 0.08991599999998812,
+          "p95_ms": 0.2830839999999881
+        },
+        "full_capture_diff": {
+          "p50_ms": 0.545833999999985,
+          "p95_ms": 0.8810829999999896
+        },
+        "selected_projection_diff": {
+          "p50_ms": 0.016291999999992868,
+          "p95_ms": 0.0972500000000025
+        },
+        "max_wire_bytes": 820
+      },
+      {
+        "messages": 10000,
+        "iterations": 20,
+        "produce_patches_and_freeze": {
+          "p50_ms": 0.42466699999999946,
+          "p95_ms": 0.7096249999999884
+        },
+        "full_capture_diff": {
+          "p50_ms": 4.433166999999997,
+          "p95_ms": 5.126166000000012
+        },
+        "selected_projection_diff": {
+          "p50_ms": 0.013292000000006965,
+          "p95_ms": 0.025207999999992126
+        },
+        "max_wire_bytes": 822
+      },
+      {
+        "messages": 100000,
+        "iterations": 20,
+        "produce_patches_and_freeze": {
+          "p50_ms": 5.073041000000103,
+          "p95_ms": 5.3341669999999795
+        },
+        "full_capture_diff": {
+          "p50_ms": 61.343166999999994,
+          "p95_ms": 69.95275000000004
+        },
+        "selected_projection_diff": {
+          "p50_ms": 0.0441249999998945,
+          "p95_ms": 0.06037500000002183
+        },
+        "max_wire_bytes": 825
+      }
+    ],
+    "limits": "CPU-only exact oracle comparison. Alternates edit and append; initial capture excluded. Immer array copy/patch generation and freezing still scale with changed array length; changed operational/map collections reconcile as a unit. No PG/HTTP/resource SLO claim."
+  }
+}

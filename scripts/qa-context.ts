@@ -1,0 +1,24 @@
+import { mkdtempSync,writeFileSync,rmSync } from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createMewaServer} from '../server/app.js';
+import {createSeed} from '../server/seed.js';
+import {createServer as createViteServer} from 'vite';
+import {fileURLToPath} from 'node:url';
+const projectPath=fileURLToPath(new URL('../',import.meta.url));
+// Disposable context evidence; never reads the user's database or connects apps.
+const directory=mkdtempSync(join(tmpdir(),'mewa-context-local-'));
+const dataFile=join(directory,'db.json');const db=createSeed();db.pendingAgentReplies={};
+const epoch=Date.now()-4*3600000;
+db.messages=Array.from({length:56},(_,i)=>({id:`local-history-${i}`,conversationId:'direct-corn',senderId:i%2?'corn':'me',text:`日常聊天${i}：天气和午餐。`,createdAt:new Date(epoch+i*1000).toISOString(),reactions:{}}));
+db.messages[2].text='QUARTZ 键盘调研预算为300元，比较A款和B款，只查公开资料，不购买。';
+db.messages[3].text='我会先核实价格和长期评价，再根据资料整理比较。';db.messages[3].replyToId=db.messages[2].id;
+db.messages[30].text='更正最终决定：QUARTZ预算改为450元，取消B款，只继续A款。只有价格和长期评价都核实才算完成，不购买。';
+const report='阶段报告：价格资料已确认，但完整长期评价还需要核实。\n'+'暂存参考资料与分析。'.repeat(5000)+'\n最终证据：A款长期评价尚缺，整体调研不能标记完成。';
+db.agentWork={items:[{id:'local-context-work',ownerId:'me',agentId:'corn',conversationId:'direct-corn',sourceKey:'chat:local-history-3',sourceMessageId:'local-history-2',title:'QUARTZ键盘资料核实',instruction:'继续A款的价格与长期评价研究，依据最终用户决定执行。',status:'waiting',revision:7,createdAt:new Date(epoch).toISOString(),updatedAt:new Date().toISOString(),step:2,attempts:0,reason:'价格已确认，长期评价待核实',lastOutcome:'尚未满足全部验收条件',lastTaskId:'local-report-task',taskHistory:[{taskId:'local-report-task',step:1,status:'completed',result:report}]}]};
+writeFileSync(dataFile,JSON.stringify(db));
+const server=createMewaServer({dataFile,auth:false,provider:{baseUrl:process.env.MEWA_AI_BASE_URL,apiKey:process.env.MEWA_AI_API_KEY,model:process.env.MEWA_AI_MODEL,outputMaxTokens:8192,maxToolSteps:12}});
+await new Promise<void>(resolve=>server.httpServer.listen(8796,'127.0.0.1',resolve));
+const vite=await createViteServer({root:projectPath,configFile:join(projectPath,'vite.config.ts'),server:{port:4176,host:'127.0.0.1',strictPort:true,proxy:{'/api':{target:'http://127.0.0.1:8796',changeOrigin:false},'/ws':{target:'ws://127.0.0.1:8796',ws:true}}}});await vite.listen();
+console.log(JSON.stringify({ready:true,web:'http://localhost:4176/?conversation=direct-corn',api:8796,fixture:'synthetic-only',history:56,resultCharacters:report.length}));
+let stopping=false;for(const sig of ['SIGINT','SIGTERM'])process.on(sig,async()=>{if(stopping)return;stopping=true;await vite.close();await server.close();rmSync(directory,{recursive:true,force:true});process.exit(0)});

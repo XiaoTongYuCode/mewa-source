@@ -1,0 +1,11 @@
+import type { AgentToolDefinition } from "./agent-tool-types.js";
+
+/** Compatibility tools, also used by the richer private workspace catalog. */
+export const LEGACY_WORKSPACE_TOOLS: AgentToolDefinition[] = [
+  { type: "function", function: { name: "update_memory", description: "Proactively maintain this owner's private long-term memory when they share stable facts, preferences or agreements, correct them, or ask to forget. No separate confirmation is needed. Replace the complete memory, preserving unrelated valid entries; read_identity first when needed. Never save credentials, secrets, speculation or transient task status. Available for the actual owner's request in the current shared chat; another group participant cannot authorize it.", parameters: { type: "object", properties: { content: { type: "string", maxLength: 12000 }, revision: { type: "integer" } }, required: ["content", "revision"], additionalProperties: false } } },
+  { type: "function", function: { name: "create_schedule", description: "Immediately create and activate an owner-requested reminder or scheduled text task. No approval is required. Return the actual nextRunAt and scheduleId after creation. Use an explicit IANA timezone and a future ISO timestamp with offset for once; HH:mm for daily; integer minutes >=1 for interval. Scheduled runs may use only the tools explicitly available at execution time; scheduling does not grant external write permission.", parameters: { type: "object", properties: { title: { type: "string", maxLength: 80 }, prompt: { type: "string", maxLength: 4000 }, schedule: { anyOf: [
+    { type: "object", properties: { kind: { type: "string", enum: ["once"] }, runAt: { type: "string" }, timezone: { type: "string" } }, required: ["kind", "runAt", "timezone"], additionalProperties: false },
+    { type: "object", properties: { kind: { type: "string", enum: ["daily"] }, time: { type: "string" }, timezone: { type: "string" } }, required: ["kind", "time", "timezone"], additionalProperties: false },
+    { type: "object", properties: { kind: { type: "string", enum: ["interval"] }, minutes: { type: "integer", minimum: 1, maximum: 10080 }, timezone: { type: "string" } }, required: ["kind", "minutes", "timezone"], additionalProperties: false },
+  ] } }, required: ["title", "prompt", "schedule"], additionalProperties: false } } },
+];

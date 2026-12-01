@@ -1,0 +1,22 @@
+.agent-browser-panel { min-width: 0; }
+.agent-browser-session { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.agent-browser-hint { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.75; }
+.agent-browser-address { margin: 0; color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-browser-preview { display: flex; justify-content: center; align-items: center; width: 100%; aspect-ratio: 8 / 5; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.agent-browser-preview img { display: block; width: 100%; height: auto; }
+.agent-browser-preview img.is-controllable { cursor: crosshair; }
+.agent-browser-preview p { color: var(--muted); font-size: 11px; }
+.agent-browser-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.agent-browser-actions a { text-decoration: none; }
+.agent-browser-consent { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-secondary); line-height: 1.6; }
+.agent-browser-consent input { width: 14px; height: 14px; accent-color: var(--blue); flex-shrink: 0; }
+.agent-browser-controls { display: flex; flex-direction: column; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.agent-browser-controls form { display: flex; flex-direction: column; gap: 6px; }
+.agent-browser-controls form > label { font-size: 11px; color: var(--muted); }
+.agent-browser-controls :is(input:not([type="checkbox"]), textarea) { box-sizing: border-box; min-width: 0; width: 100%; padding: 8px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--text-primary); font: inherit; font-size: 12px; }
+.agent-browser-controls textarea { resize: vertical; }
+.agent-browser-url-input { display: flex; align-items: center; gap: 6px; }
+.agent-browser-panel :is(input, textarea, button, a):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.agent-browser-panel button:disabled { cursor: not-allowed; opacity: .5; }
+
+.agent-browser-image-skeleton { width: 100%; height: 100%; border-radius: inherit; }

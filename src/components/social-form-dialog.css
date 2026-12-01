@@ -1,0 +1,70 @@
+/* Shared sizing for friend invitations and group forms, including mobile sheets. */
+.social-form-dialog .modal :is(.button, .icon-button) {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.social-form-dialog .modal .modal-heading .icon-button {
+  height: 32px;
+  min-height: 32px;
+  width: 32px;
+  min-width: 32px;
+  padding: 0;
+  margin: 0;
+}
+.social-form-dialog .modal :is(.form-field input, .invite-link-controls input) {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.social-form-dialog .friend-lookup { display: flex; align-items: center; gap: 8px; }
+.social-form-dialog .friend-lookup .search-field {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 10px;
+}
+.social-form-dialog .friend-lookup input { height: 32px; padding: 0; }
+.social-form-dialog .friend-lookup > .button { flex-shrink: 0; }
+.social-form-dialog .invite-member { padding-inline: 0; gap: 10px; }
+.social-form-dialog .invite-member .button { padding-inline: 10px; }
+
+/* Keep the form controls visible while only the candidate list scrolls. */
+.group-create-dialog > .modal { display: flex; flex-direction: column; overflow: hidden; max-height: calc(100dvh - 48px); }
+.group-create-dialog > .modal > :not(.group-member-picker) { flex-shrink: 0; }
+.group-create-dialog .form-field { gap: 16px; margin: 0 0 16px; }
+.group-member-picker { display: flex; flex-direction: column; min-height: 0; }
+.group-member-picker .form-label { flex-shrink: 0; margin: 0 0 16px; }
+.group-member-search { flex-shrink: 0; margin-bottom: 8px; }
+.select-members.group-member-list {
+  min-height: 40px;
+  max-height: 280px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.select-members.group-member-list label { min-height: 40px; height: 40px; gap: 8px; margin: 0; padding: 4px 8px; border-radius: 8px; }
+.select-members.group-member-list label > span:not(.avatar) { flex-direction: row; align-items: center; gap: 8px; }
+.select-members.group-member-list strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-members.group-member-list small { flex-shrink: 0; white-space: nowrap; }
+.select-members.group-member-list input[type="checkbox"] { width: 16px; height: 16px; margin: 0; }
+.select-members.group-member-list label:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: -2px; }
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  .group-create-dialog > .modal { max-height: calc(100dvh - 12px); }
+  .social-form-dialog .modal :is(.form-field input, .invite-link-controls input, .friend-lookup input) { font-size: 16px; }
+}
+/* Very short windows cannot fit every fixed field: keep all controls reachable. */
+@media (max-height: 360px) {
+  .group-create-dialog > .modal { display: block; overflow-y: auto; }
+  .group-create-dialog .group-member-list { max-height: 120px; }
+}

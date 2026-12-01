@@ -1,0 +1,19 @@
+.google-authorization-prompt { width: min(100%, 440px); min-width: 0; margin: 16px 0 8px; padding: 16px; border-radius: 20px; background: var(--paper); color: var(--text-primary, #1b1b1d); box-shadow: 0 0 0 1px var(--line), 0 2px 5px rgb(0 0 0 / 3%); }
+.google-authorization-heading { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.7; }
+.google-authorization-heading > svg { flex-shrink: 0; color: var(--blue); }
+.google-authorization-heading > strong { min-width: 0; font-weight: 500; }
+.google-authorization-reason { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.75; text-wrap: pretty; overflow-wrap: anywhere; }
+.google-authorization-disclosure { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+.google-authorization-disclosure p { margin: 0 0 8px; }
+.google-authorization-disclosure a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.google-authorization-disclosure a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+.google-authorization-error { margin: 8px 0; color: #b74752; font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
+.google-authorization-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.google-authorization-prompt button { min-height: 44px; max-width: 100%; padding: 10px 15px; border-radius: 14px; background: var(--surface); font-size: 12px; font-weight: 500; line-height: 1.6; transition: background-color 150ms, scale 150ms; }
+.google-authorization-prompt button.primary { background: var(--accent-solid, #0866df); color: #fff; }
+.google-authorization-prompt button:disabled { opacity: .5; cursor: not-allowed; }
+.google-authorization-prompt button:not(:disabled):active { scale: .96; }
+.google-authorization-prompt button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .google-authorization-prompt button:not(:disabled):hover { background: var(--hover, #e6e8ec); } .google-authorization-prompt button.primary:not(:disabled):hover { background: #175db8; } }
+@media (prefers-color-scheme: dark) { .google-authorization-error { color: #ff9ca6; } }
+@media (prefers-reduced-motion: reduce) { .google-authorization-prompt button { transition: none; } .google-authorization-prompt button:not(:disabled):active { scale: 1; } }

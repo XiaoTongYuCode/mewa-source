@@ -1,0 +1,57 @@
+.artifact-card { display: block; width: min(300px, 100%); border-radius: 16px; padding: 5px; text-align: left; background: var(--raised, #eeeeef); overflow: hidden; color: var(--text-primary, #27292c); }
+.artifact-card:hover { background: var(--hover, #e6e7e9); }
+.artifact-card:focus-visible { outline: 2px solid var(--blue, #0561c9); outline-offset: 3px; }
+.artifact-card-page { height: 170px; overflow: hidden; padding: 16px; border-radius: 11px; background: var(--panel, #fff); pointer-events: none; }
+.artifact-card-page .artifact-markdown { font-size: 7px; line-height: 1.5; }
+.artifact-card-page .artifact-markdown h1 { font-size: 12px; margin: 0 0 10px; }
+.artifact-card-page .artifact-markdown h2 { font-size: 10px; margin: 12px 0 5px; }
+.artifact-card-page .artifact-markdown h3 { font-size: 8px; }
+.artifact-card-caption { display: flex; gap: 10px; padding: 10px; align-items: center; }
+.artifact-card-caption span { min-width: 0; }
+.artifact-card-caption strong { display: block; font-size: 12px; line-height: 1.4; }
+.artifact-card-caption small { display: block; font-size: 11px; color: var(--text-muted, #666b73); margin-top: 3px; }
+.artifact-panel-frame { position: fixed; inset: 0 0 0 auto; width: var(--artifact-width, 50vw); z-index: 180; translate: 100% 0; pointer-events: none; transition: translate var(--panel-close-dur) var(--panel-ease), width var(--panel-close-dur) var(--panel-ease); }
+.artifact-panel-frame[data-open="true"] { translate: 0 0; pointer-events: auto; transition-duration: var(--panel-open-dur); }
+.artifact-panel { --panel-translate-y: 0px; width: 100%; height: 100%; background: var(--canvas, #fff); color: var(--text-primary, #202124); border-left: 1px solid var(--line, #ededee); display: flex; flex-direction: column; }
+.artifact-panel > header { display: flex; gap: 12px; align-items: center; min-height: 56px; padding: 0 18px; border-bottom: 1px solid var(--line, #eeeeef); font-size: 13px; }
+.artifact-panel > header > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.artifact-toolbar { display: flex; gap: 4px; }
+.artifact-toolbar button { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: var(--text-secondary, #777b81); }
+.artifact-toolbar button:hover, .artifact-toolbar button[aria-pressed=true] { background: var(--hover, #f1f2f3); color: var(--text-primary, #252629); }
+.artifact-toolbar button:focus-visible { outline: 2px solid var(--blue, #0561c9); outline-offset: 2px; }
+.artifact-scroll { flex: 1; overflow: auto; overscroll-behavior: contain; }
+.artifact-scroll article { max-width: 760px; padding: 64px 48px 100px; margin: 0 auto; }
+.artifact-markdown { font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; }
+.artifact-markdown h1 { font-size: 26px; line-height: 1.35; margin: 0 0 24px; font-weight: 650; text-wrap: initial; }
+.artifact-markdown h2 { font-size: 21px; line-height: 1.45; margin: 32px 0 16px; text-wrap: initial; }
+.artifact-markdown h3 { font-size: 17px; margin: 24px 0 12px; }
+.artifact-markdown p { margin: 0 0 12px; text-wrap: initial; }
+.artifact-markdown li { margin-bottom: 6px; }
+.artifact-markdown a { color: var(--blue, #065eca); text-decoration: underline; }
+.artifact-markdown code { font-family: ui-monospace, monospace; background: var(--soft, #f4f4f5); padding: 1px 3px; font-size: .9em; }
+.artifact-markdown pre, .artifact-source { font: 13px/1.65 ui-monospace, monospace; background: var(--soft, #f6f6f7); padding: 16px; border-radius: 8px; overflow: auto; white-space: pre; margin: 16px 0; }
+.artifact-markdown pre code { padding: 0; background: transparent; }
+.artifact-table { overflow-x: auto; margin: 16px 0 24px; }
+.artifact-table table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.artifact-table th, .artifact-table td { border-bottom: 1px solid var(--line, #e8e8ea); padding: 9px 12px; text-align: left; vertical-align: top; min-width: 90px; }
+.artifact-state { margin: 70px 30px; color: var(--text-muted, #666b73); text-align: center; }
+.artifact-state button { margin-top: 12px; color: var(--blue, #0862cc); }
+.artifact-resizer { position: absolute; top: 0; bottom: 0; left: -4px; width: 8px; cursor: col-resize; touch-action: none; }
+.artifact-resizer:focus-visible { background: var(--blue, #c4daf2); outline: 0; }
+@media(min-width: 901px) {
+  body.artifact-present .app-shell { min-width: 0; transition: width var(--panel-close-dur) var(--panel-ease), grid-template-columns var(--panel-close-dur) var(--panel-ease); }
+  body.artifact-present .app-shell:not(.social-open) { grid-template-columns: var(--nav-width) var(--inbox-width) minmax(0, 1fr) 0px; }
+  body.artifact-open .app-shell { width: calc(100% - var(--artifact-width)); transition-duration: var(--panel-open-dur); }
+  body.artifact-open .app-shell:not(.social-open) { grid-template-columns: var(--nav-width) 0px minmax(0, 1fr) 0px; }
+  body.artifact-open :is(.conversation-sidebar, .details-panel, .agent-details-panel) { visibility: hidden; pointer-events: none; }
+  body.artifact-open .app-shell.social-open.has-agent-details { grid-template-columns: var(--nav-width) minmax(0, 1fr) 0px; }
+}
+@media(min-width: 1101px) { body.artifact-present:not(.artifact-open) .app-shell.has-details { grid-template-columns: var(--nav-width) var(--inbox-width) minmax(0, 1fr) 292px; } }
+@media(min-width: 1051px) { body.artifact-present:not(.artifact-open) .app-shell.has-agent-details:not(.social-open) { grid-template-columns: var(--nav-width) var(--inbox-width) minmax(0, 1fr) 360px; } }
+body.artifact-resizing :is(.app-shell, .artifact-panel-frame) { transition: none; }
+@media(max-width: 900px) { .artifact-panel-frame { width: 100%; } .artifact-scroll article { padding: 32px 24px 60px; } .artifact-expand, .artifact-resizer { display: none !important; } .artifact-markdown h1 { font-size: 23px; } }
+@media (prefers-reduced-motion: reduce) { .artifact-panel-frame, body.artifact-present .app-shell { transition: none !important; } }
+.artifact-card-page .artifact-table { margin: 8px 0; }
+.artifact-card-page .artifact-table table { font-size: 7px; }
+.artifact-card-page .artifact-table th, .artifact-card-page .artifact-table td { padding: 4px; min-width: 0; }
+.artifact-card-page pre, .artifact-card-page .artifact-source { font-size: 7px; line-height: 1.5; padding: 8px; }

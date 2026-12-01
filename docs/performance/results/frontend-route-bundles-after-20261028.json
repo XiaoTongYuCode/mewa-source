@@ -1,0 +1,833 @@
+{
+  "measuredAt": "2026-10-28T13:29:52.920Z",
+  "production": true,
+  "gzipLevel": 6,
+  "main": {
+    "file": "assets/app-CQSZPWqY.js",
+    "bytes": 426480,
+    "gzipBytes": 131687
+  },
+  "initial": {
+    "javascript": {
+      "bytes": 880708,
+      "gzipBytes": 287354,
+      "requests": 3
+    },
+    "css": {
+      "bytes": 166077,
+      "gzipBytes": 32191,
+      "requests": 2
+    },
+    "allStatic": {
+      "bytes": 1056746,
+      "gzipBytes": 324533,
+      "requests": 8
+    },
+    "files": [
+      {
+        "file": "analytics.js",
+        "bytes": 2946,
+        "gzipBytes": 1280,
+        "transferBytes": 1580
+      },
+      {
+        "file": "assets/OfficialAvatar-C0Zg-bo1.css",
+        "bytes": 4442,
+        "gzipBytes": 1333,
+        "transferBytes": 1633
+      },
+      {
+        "file": "assets/app-CQSZPWqY.js",
+        "bytes": 426480,
+        "gzipBytes": 131687,
+        "transferBytes": 131987
+      },
+      {
+        "file": "assets/OfficialAvatar-buVm4m-8.js",
+        "bytes": 331426,
+        "gzipBytes": 109457,
+        "transferBytes": 109757
+      },
+      {
+        "file": "assets/useZIndex-DpqcEZWz.js",
+        "bytes": 122802,
+        "gzipBytes": 46210,
+        "transferBytes": 46510
+      },
+      {
+        "file": "assets/app-42yEJHtX.css",
+        "bytes": 161635,
+        "gzipBytes": 30858,
+        "transferBytes": 31158
+      },
+      {
+        "file": "brand/logo.svg",
+        "bytes": 5659,
+        "gzipBytes": 2906,
+        "transferBytes": 3206
+      },
+      {
+        "file": "brand/icon.svg",
+        "bytes": 1356,
+        "gzipBytes": 802,
+        "transferBytes": 1102
+      }
+    ],
+    "apiRequests": [
+      "/api/auth/session",
+      "/api/bootstrap?actorId=alice&history=window-v1&conversationId=alice-room",
+      "/api/agent-platform/google/authorization-requests?conversationId=alice-room&actorId=alice&agentId=alice-agent",
+      "/api/agent-platform/status?actorId=alice",
+      "/api/agents/alice-agent/status?actorId=alice"
+    ]
+  },
+  "checks": {
+    "upgradeRoute": true,
+    "currentAccount": "bob",
+    "deferredAccountSwitch": true,
+    "hiddenPagesNotRequested": true,
+    "ideasAndGoals": true,
+    "socialAndAgentDetails": true,
+    "accountSettings": true,
+    "sideChatMenu": true,
+    "failedChunkRecovery": true,
+    "overlappingSessionSwitch": true
+  },
+  "chunks": [
+    {
+      "file": "assets/admin-BgS15XAd.js",
+      "entry": true,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js",
+        "assets/chevron-left-D3Q8QoPv.js",
+        "assets/arrow-up-right-CfxA4x-w.js",
+        "assets/chevron-right-Dhf78VsB.js",
+        "assets/credit-card-r6Krw9lJ.js",
+        "assets/loading-placeholders-BfYgyzkG.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 100596,
+      "gzipBytes": 27278,
+      "largestModules": [
+        {
+          "id": "src/admin/main.tsx",
+          "bytes": 41333
+        },
+        {
+          "id": "src/admin/users.tsx",
+          "bytes": 36104
+        },
+        {
+          "id": "src/admin/commerce.tsx",
+          "bytes": 29527
+        },
+        {
+          "id": "src/admin/official-messages.tsx",
+          "bytes": 25758
+        },
+        {
+          "id": "src/admin/commerce-usage.tsx",
+          "bytes": 14690
+        },
+        {
+          "id": "src/admin/reset.tsx",
+          "bytes": 13517
+        },
+        {
+          "id": "src/admin/activity.tsx",
+          "bytes": 7815
+        },
+        {
+          "id": "src/admin/chart.tsx",
+          "bytes": 5635
+        },
+        {
+          "id": "src/admin/modal.tsx",
+          "bytes": 3684
+        },
+        {
+          "id": "src/admin/loading-placeholders.ts",
+          "bytes": 1723
+        }
+      ]
+    },
+    {
+      "file": "assets/app-CQSZPWqY.js",
+      "entry": true,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js",
+        "assets/useZIndex-DpqcEZWz.js"
+      ],
+      "dynamicImports": [
+        "assets/dropdown-D2Dp42JG.js",
+        "assets/BillingPage-BRJwQbQL.js",
+        "assets/InitiativePage-CpKGuYsn.js",
+        "assets/SocialViews-BL4ya8Gv.js",
+        "assets/AgentDetailsPanel--kEgAwTo.js",
+        "assets/AccountSettings-Z148k69D.js"
+      ],
+      "bytes": 426480,
+      "gzipBytes": 131687,
+      "largestModules": [
+        {
+          "id": "src/App.tsx",
+          "bytes": 153587
+        },
+        {
+          "id": "src/components/AuthGate.tsx",
+          "bytes": 44530
+        },
+        {
+          "id": "src/lib/client.ts",
+          "bytes": 14864
+        },
+        {
+          "id": "src/components/ArtifactPreview.tsx",
+          "bytes": 14764
+        },
+        {
+          "id": "src/lib/ui-state.ts",
+          "bytes": 13511
+        },
+        {
+          "id": "src/components/GoogleAuthorizationPrompt.tsx",
+          "bytes": 11953
+        },
+        {
+          "id": "src/components/CompanionSidebar.tsx",
+          "bytes": 10608
+        },
+        {
+          "id": "src/components/ReadReceipt.tsx",
+          "bytes": 10374
+        },
+        {
+          "id": "src/components/ChatSearch.tsx",
+          "bytes": 10213
+        },
+        {
+          "id": "src/components/DetailsPanel.tsx",
+          "bytes": 9826
+        }
+      ]
+    },
+    {
+      "file": "assets/AccountSettings-Z148k69D.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js",
+        "assets/chevron-right-Dhf78VsB.js",
+        "assets/credit-card-r6Krw9lJ.js",
+        "assets/FilledSelect-BFeJLbEX.js",
+        "assets/app-CQSZPWqY.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 1427,
+      "gzipBytes": 767,
+      "largestModules": [
+        {
+          "id": "src/components/AccountSettings.tsx",
+          "bytes": 1340
+        },
+        {
+          "id": "src/components/LanguageSetting.tsx",
+          "bytes": 1006
+        }
+      ]
+    },
+    {
+      "file": "assets/AgentDetailsPanel--kEgAwTo.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js",
+        "assets/UserPlus.es-CY4vzyw2.js",
+        "assets/FilledSelect-BFeJLbEX.js",
+        "assets/app-CQSZPWqY.js",
+        "assets/loading-placeholders-BfYgyzkG.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 139193,
+      "gzipBytes": 38198,
+      "largestModules": [
+        {
+          "id": "src/components/AgentDetailsPanel.tsx",
+          "bytes": 52035
+        },
+        {
+          "id": "src/components/AgentPlatformPanel.tsx",
+          "bytes": 21311
+        },
+        {
+          "id": "src/components/AgentBrowserPanel.tsx",
+          "bytes": 16842
+        },
+        {
+          "id": "src/components/AgentDocumentPanel.tsx",
+          "bytes": 16356
+        },
+        {
+          "id": "src/components/AgentProactivityPanel.tsx",
+          "bytes": 13719
+        },
+        {
+          "id": "src/components/OpenShaderCanvas.tsx",
+          "bytes": 11726
+        },
+        {
+          "id": "src/components/AgentToolsWorkspace.tsx",
+          "bytes": 11597
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/Fingerprint.es.js",
+          "bytes": 8343
+        },
+        {
+          "id": "src/components/FransterShader.tsx",
+          "bytes": 6434
+        },
+        {
+          "id": "src/components/AvsrShader.tsx",
+          "bytes": 6423
+        }
+      ]
+    },
+    {
+      "file": "assets/BillingPage-BRJwQbQL.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js",
+        "assets/chevron-left-D3Q8QoPv.js",
+        "assets/arrow-up-right-CfxA4x-w.js",
+        "assets/chevron-right-Dhf78VsB.js",
+        "assets/credit-card-r6Krw9lJ.js",
+        "assets/FilledSelect-BFeJLbEX.js",
+        "assets/app-CQSZPWqY.js",
+        "assets/loading-placeholders-BfYgyzkG.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 34042,
+      "gzipBytes": 10515,
+      "largestModules": [
+        {
+          "id": "src/components/CommercePanel.tsx",
+          "bytes": 30261
+        },
+        {
+          "id": "src/components/BillingPage.tsx",
+          "bytes": 26884
+        },
+        {
+          "id": "src/components/SuccessCheck.tsx",
+          "bytes": 1831
+        },
+        {
+          "id": "src/lib/payment-window.ts",
+          "bytes": 1246
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/info.mjs",
+          "bytes": 376
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/clock-3.mjs",
+          "bytes": 320
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/chevron-down.mjs",
+          "bytes": 269
+        },
+        {
+          "id": "src/components/billing-page.css",
+          "bytes": 119
+        },
+        {
+          "id": "src/components/success-check.css",
+          "bytes": 0
+        },
+        {
+          "id": "src/components/commerce-panel.css",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "file": "assets/FilledSelect-BFeJLbEX.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js",
+        "assets/useZIndex-DpqcEZWz.js",
+        "assets/statusUtils-DSsFAcsW.js",
+        "assets/app-CQSZPWqY.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 73981,
+      "gzipBytes": 25381,
+      "largestModules": [
+        {
+          "id": "node_modules/@rc-component/virtual-list/es/List.js",
+          "bytes": 12898
+        },
+        {
+          "id": "node_modules/@rc-component/select/es/Select.js",
+          "bytes": 12424
+        },
+        {
+          "id": "node_modules/@rc-component/select/es/BaseSelect/index.js",
+          "bytes": 10877
+        },
+        {
+          "id": "node_modules/antd/es/select/style/select-input.js",
+          "bytes": 9534
+        },
+        {
+          "id": "node_modules/@rc-component/select/es/OptionList.js",
+          "bytes": 9361
+        },
+        {
+          "id": "node_modules/@rc-component/virtual-list/es/ScrollBar.js",
+          "bytes": 7132
+        },
+        {
+          "id": "node_modules/antd/es/select/index.js",
+          "bytes": 6871
+        },
+        {
+          "id": "node_modules/@rc-component/select/es/SelectInput/index.js",
+          "bytes": 5008
+        },
+        {
+          "id": "node_modules/@rc-component/select/es/SelectInput/Content/MultipleContent.js",
+          "bytes": 4613
+        },
+        {
+          "id": "node_modules/antd/es/select/style/dropdown.js",
+          "bytes": 4146
+        }
+      ]
+    },
+    {
+      "file": "assets/InitiativePage-CpKGuYsn.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js",
+        "assets/arrow-up-right-CfxA4x-w.js",
+        "assets/chevron-right-Dhf78VsB.js",
+        "assets/dropdown-D2Dp42JG.js",
+        "assets/app-CQSZPWqY.js",
+        "assets/loading-placeholders-BfYgyzkG.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 29372,
+      "gzipBytes": 10116,
+      "largestModules": [
+        {
+          "id": "src/components/InitiativePage.tsx",
+          "bytes": 43241
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs",
+          "bytes": 799
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/palette.mjs",
+          "bytes": 778
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/file-text.mjs",
+          "bytes": 596
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/briefcase-business.mjs",
+          "bytes": 560
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/ellipsis.mjs",
+          "bytes": 463
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/thumbs-down.mjs",
+          "bytes": 454
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/thumbs-up.mjs",
+          "bytes": 449
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/laptop.mjs",
+          "bytes": 446
+        },
+        {
+          "id": "src/lib/goal-presentation.ts",
+          "bytes": 409
+        }
+      ]
+    },
+    {
+      "file": "assets/OfficialAvatar-buVm4m-8.js",
+      "entry": false,
+      "imports": [],
+      "dynamicImports": [],
+      "bytes": 331426,
+      "gzipBytes": 109457,
+      "largestModules": [
+        {
+          "id": "node_modules/react-dom/cjs/react-dom-client.production.js",
+          "bytes": 529556
+        },
+        {
+          "id": "src/locales/en.ts",
+          "bytes": 75556
+        },
+        {
+          "id": "node_modules/react/cjs/react.production.js",
+          "bytes": 15999
+        },
+        {
+          "id": "node_modules/scheduler/cjs/scheduler.production.js",
+          "bytes": 9064
+        },
+        {
+          "id": "node_modules/react-dom/cjs/react-dom.production.js",
+          "bytes": 6270
+        },
+        {
+          "id": "src/lib/i18n.ts",
+          "bytes": 5218
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/WifiSlash.es.js",
+          "bytes": 5038
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+          "bytes": 2617
+        },
+        {
+          "id": "\u0000rolldown/runtime.js",
+          "bytes": 1426
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/Icon.mjs",
+          "bytes": 1363
+        }
+      ]
+    },
+    {
+      "file": "assets/SocialViews-BL4ya8Gv.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js",
+        "assets/UserPlus.es-CY4vzyw2.js",
+        "assets/app-CQSZPWqY.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 20865,
+      "gzipBytes": 7758,
+      "largestModules": [
+        {
+          "id": "src/components/SocialViews.tsx",
+          "bytes": 14293
+        },
+        {
+          "id": "src/components/BurningArt.tsx",
+          "bytes": 13017
+        },
+        {
+          "id": "src/components/CurrentPlanCard.tsx",
+          "bytes": 4757
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/SlidersHorizontal.es.js",
+          "bytes": 2841
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/SlidersHorizontal.es.js",
+          "bytes": 270
+        },
+        {
+          "id": "src/components/BurningArt.css",
+          "bytes": 0
+        },
+        {
+          "id": "src/components/CurrentPlanCard.css",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "file": "assets/UserPlus.es-CY4vzyw2.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 7237,
+      "gzipBytes": 2154,
+      "largestModules": [
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/Sparkle.es.js",
+          "bytes": 4919
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/UserPlus.es.js",
+          "bytes": 3258
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/Sparkle.es.js",
+          "bytes": 252
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/UserPlus.es.js",
+          "bytes": 248
+        }
+      ]
+    },
+    {
+      "file": "assets/arrow-up-right-CfxA4x-w.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 205,
+      "gzipBytes": 183,
+      "largestModules": [
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs",
+          "bytes": 317
+        }
+      ]
+    },
+    {
+      "file": "assets/chevron-left-D3Q8QoPv.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 305,
+      "gzipBytes": 227,
+      "largestModules": [
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/arrow-left.mjs",
+          "bytes": 314
+        },
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/chevron-left.mjs",
+          "bytes": 265
+        }
+      ]
+    },
+    {
+      "file": "assets/chevron-right-Dhf78VsB.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 168,
+      "gzipBytes": 167,
+      "largestModules": [
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/chevron-right.mjs",
+          "bytes": 267
+        }
+      ]
+    },
+    {
+      "file": "assets/credit-card-r6Krw9lJ.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 281,
+      "gzipBytes": 235,
+      "largestModules": [
+        {
+          "id": "node_modules/lucide-react/dist/esm/icons/credit-card.mjs",
+          "bytes": 453
+        }
+      ]
+    },
+    {
+      "file": "assets/dropdown-D2Dp42JG.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js",
+        "assets/useZIndex-DpqcEZWz.js",
+        "assets/statusUtils-DSsFAcsW.js",
+        "assets/app-CQSZPWqY.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 100734,
+      "gzipBytes": 29167,
+      "largestModules": [
+        {
+          "id": "node_modules/antd/es/menu/style/index.js",
+          "bytes": 15971
+        },
+        {
+          "id": "node_modules/antd/es/dropdown/style/index.js",
+          "bytes": 10564
+        },
+        {
+          "id": "node_modules/@rc-component/menu/es/Menu.js",
+          "bytes": 10021
+        },
+        {
+          "id": "node_modules/antd/es/button/style/variant.js",
+          "bytes": 9266
+        },
+        {
+          "id": "node_modules/antd/es/button/Button.js",
+          "bytes": 8127
+        },
+        {
+          "id": "node_modules/@rc-component/menu/es/SubMenu/index.js",
+          "bytes": 7497
+        },
+        {
+          "id": "node_modules/antd/es/tooltip/index.js",
+          "bytes": 6354
+        },
+        {
+          "id": "node_modules/antd/es/dropdown/dropdown.js",
+          "bytes": 6168
+        },
+        {
+          "id": "node_modules/@rc-component/menu/es/hooks/useAccessibility.js",
+          "bytes": 5891
+        },
+        {
+          "id": "node_modules/antd/es/menu/style/theme.js",
+          "bytes": 5329
+        }
+      ]
+    },
+    {
+      "file": "assets/loading-placeholders-BfYgyzkG.js",
+      "entry": false,
+      "imports": [],
+      "dynamicImports": [],
+      "bytes": 2756,
+      "gzipBytes": 1322,
+      "largestModules": [
+        {
+          "id": "src/components/loading-placeholders.ts",
+          "bytes": 3067
+        },
+        {
+          "id": "src/billing-types.ts",
+          "bytes": 670
+        }
+      ]
+    },
+    {
+      "file": "assets/statusUtils-DSsFAcsW.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js",
+        "assets/useZIndex-DpqcEZWz.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 56794,
+      "gzipBytes": 18787,
+      "largestModules": [
+        {
+          "id": "node_modules/@rc-component/form/es/hooks/useForm.js",
+          "bytes": 20674
+        },
+        {
+          "id": "node_modules/@rc-component/form/es/Field.js",
+          "bytes": 11227
+        },
+        {
+          "id": "node_modules/@rc-component/overflow/es/Overflow.js",
+          "bytes": 7906
+        },
+        {
+          "id": "node_modules/@rc-component/async-validator/es/index.js",
+          "bytes": 6713
+        },
+        {
+          "id": "node_modules/@rc-component/async-validator/es/util.js",
+          "bytes": 4547
+        },
+        {
+          "id": "node_modules/@rc-component/form/es/utils/validateUtil.js",
+          "bytes": 4518
+        },
+        {
+          "id": "node_modules/@rc-component/util/es/KeyCode.js",
+          "bytes": 3419
+        },
+        {
+          "id": "node_modules/@rc-component/form/es/List.js",
+          "bytes": 3214
+        },
+        {
+          "id": "node_modules/@rc-component/form/es/Form.js",
+          "bytes": 3186
+        },
+        {
+          "id": "node_modules/antd/es/space/Compact.js",
+          "bytes": 3159
+        }
+      ]
+    },
+    {
+      "file": "assets/useZIndex-DpqcEZWz.js",
+      "entry": false,
+      "imports": [
+        "assets/OfficialAvatar-buVm4m-8.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 122802,
+      "gzipBytes": 46210,
+      "largestModules": [
+        {
+          "id": "node_modules/@rc-component/trigger/es/hooks/useAlign.js",
+          "bytes": 15414
+        },
+        {
+          "id": "node_modules/@rc-component/trigger/es/index.js",
+          "bytes": 12124
+        },
+        {
+          "id": "node_modules/@ant-design/fast-color/es/FastColor.js",
+          "bytes": 10368
+        },
+        {
+          "id": "node_modules/antd/es/config-provider/index.js",
+          "bytes": 8813
+        },
+        {
+          "id": "node_modules/@ant-design/cssinjs-utils/es/util/genStyleUtils.js",
+          "bytes": 7347
+        },
+        {
+          "id": "node_modules/@ant-design/cssinjs/es/hooks/useStyleRegister.js",
+          "bytes": 6738
+        },
+        {
+          "id": "node_modules/antd/es/theme/util/alias.js",
+          "bytes": 6425
+        },
+        {
+          "id": "node_modules/stylis/src/Prefixer.js",
+          "bytes": 5015
+        },
+        {
+          "id": "node_modules/@rc-component/motion/es/hooks/useStatus.js",
+          "bytes": 4989
+        },
+        {
+          "id": "node_modules/@ant-design/colors/es/presets.js",
+          "bytes": 4893
+        }
+      ]
+    }
+  ],
+  "measurementScope": "Local production Vite build, Chromium cold cache, synthetic authenticated accounts, loopback HTTP gzip level 6; excludes API/WebSocket and document body. Not an ECS latency or capacity measurement."
+}

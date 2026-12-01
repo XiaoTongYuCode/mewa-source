@@ -1,0 +1,45 @@
+.skeleton-region, .skeleton-content, .skeleton-ready { display: contents; }
+.skeleton-announcement {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.skeleton-content { pointer-events: none; user-select: none; }
+.skeleton-content *, .skeleton-content *::before, .skeleton-content *::after,
+.skeleton-value { color: transparent !important; text-shadow: none !important; }
+.skeleton-content :is(input, textarea)::placeholder { color: transparent !important; }
+/* These are the real text/control/media boxes, with their original font metrics,
+   padding, grid tracks and breakpoints. Never animate size, position or scale. */
+.skeleton-content :is(h1, h2, h3, h4, h5, p, dt, dd, small, strong, time, input, textarea, select, pre, img, svg, [data-skeleton-line]),
+.skeleton-content :is(button, a, summary, th, td):not(:has(h1, h2, h3, h4, p, strong, small, time, dt, dd)),
+.skeleton-content span:not(:has(*)):not(:empty),
+.skeleton-content .commerce-balance-meter i,
+.skeleton-content :is(.chart, .user-avatar, .agent-record-icon, .commerce-order-icon, .initiative-idea-icon, .commerce-balance-progress),
+.skeleton-value {
+  /* A background shorthand with !important would also freeze the animated position. */
+  background-color: var(--skeleton-base, #e9ebef) !important;
+  background-image: linear-gradient(100deg, var(--skeleton-base, #e9ebef) 20%, var(--skeleton-highlight, #f4f5f7) 45%, var(--skeleton-base, #e9ebef) 70%) !important;
+  background-size: 240% 100% !important;
+  border-color: transparent !important; box-shadow: none !important;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+.skeleton-content :is(h1, h2, h3, h4, h5, p, dt, dd, small, strong, time, input, textarea, select, pre, img, svg, [data-skeleton-line]),
+.skeleton-content :is(button, a, summary, th, td):not(:has(h1, h2, h3, h4, p, strong, small, time, dt, dd)),
+.skeleton-content span:not(:has(*)):not(:empty),
+.skeleton-value { border-radius: 5px; }
+.skeleton-content svg > * { visibility: hidden; }
+.skeleton-content img { object-position: -9999px 0; }
+.skeleton-content canvas { opacity: 0; }
+.skeleton-content :is(button, a, summary, th, td):not(:has(h1, h2, h3, h4, p, strong, small, time, dt, dd)) > * { visibility: hidden; }
+.skeleton-value-slot { display: inline-block; }
+.skeleton-value { border-radius: 4px; }
+@keyframes skeleton-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-color-scheme: dark) {
+  .skeleton-region, .skeleton-value { --skeleton-base: #2c2e33; --skeleton-highlight: #373940; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-content *, .skeleton-value { animation: none !important; }
+}
+
+.skeleton-content :is(.chart, .commerce-balance-progress) svg { visibility: hidden; }
+
+.skeleton-content .commerce-balance-progress { border-radius: 50%; }

@@ -1,0 +1,296 @@
+{
+  "benchmark": "isolated full-platform API and managed worker OS processes with streamed external tool evidence",
+  "node": "v24.22.1",
+  "postgres": "17.11",
+  "compiled_worker_sha256": "4da05e95de638a4ec31a37b5f92dd0d329ae5d761398bdfcfd7835bb2717dd2a",
+  "source_manifest": {
+    "path": "/tmp/mewa-performance-20261028/process-soak-2h-100x-final.json.source-manifest.json",
+    "sha256": "14527a7acf93a9e158187e69d29a2f704184f67af7feed2025dc939b89a1fcd8",
+    "unchanged_during_startup": true
+  },
+  "scope": "Completed 2-hour local uncapped full-platform synthetic test. HTTP failures and admission drops are counted without exclusions. Old snapshot; not latest source/image and not an ECS or strict 512 MiB capacity acceptance.",
+  "evidence_mib": 1400,
+  "fixture_body_chunk_bytes": 2097152,
+  "platform": "createAgentPlatform + createAsyncMewaServerWithPostgres + worker createManagedRunner, matching resident entry assembly; browser/code/web/payments and model I/O disabled",
+  "child_environment": "explicit PATH/temp/locale/timezone/pool-size whitelist plus generated test configuration; no inherited application credentials or provider settings",
+  "fixture_build_seconds": 35.805,
+  "users": 16,
+  "requests_per_second": 20,
+  "duration_seconds": 7200,
+  "model_requests": 0,
+  "redis": "explicit loopback test namespace",
+  "body_integrity": {
+    "count": 700,
+    "bytes": 1468006400,
+    "sha256": "ecbfdee03e0a9cf6435fe137f4c28a47fc9f5dc6e67f523427d582d10bcbab9d",
+    "all_bodies_read_back": true
+  },
+  "postgres_connection_measurement": "per-process established TCP sockets to the explicit PG listener; backend-state matching may be unavailable through Docker NAT",
+  "durable_acknowledgements": 28795,
+  "http": {
+    "phase": "processes",
+    "offered": 144000,
+    "admitted": 143957,
+    "admission_drops": 43,
+    "max_in_flight": 16,
+    "failures": 0,
+    "failure_rate_including_admission_drops": 0.0002986111111111111,
+    "acknowledged_messages": 28795,
+    "elapsed_seconds_including_drain": 7200.025,
+    "completed_requests_per_second": 19.993959144230974,
+    "requests": {
+      "ideas": {
+        "latency": {
+          "count": 28790,
+          "p50_ms": 4.483,
+          "p95_ms": 47.113,
+          "p99_ms": 132.147,
+          "max_ms": 1520.606
+        },
+        "scheduled_latency": {
+          "count": 28790,
+          "p50_ms": 5.734,
+          "p95_ms": 48.402,
+          "p99_ms": 134.275,
+          "max_ms": 1520.989
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 28790
+        },
+        "error_codes": {}
+      },
+      "work": {
+        "latency": {
+          "count": 28793,
+          "p50_ms": 1.612,
+          "p95_ms": 41.295,
+          "p99_ms": 151.398,
+          "max_ms": 1316.136
+        },
+        "scheduled_latency": {
+          "count": 28793,
+          "p50_ms": 3.094,
+          "p95_ms": 42.726,
+          "p99_ms": 152.687,
+          "max_ms": 1317.507
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 28793
+        },
+        "error_codes": {}
+      },
+      "status": {
+        "latency": {
+          "count": 28787,
+          "p50_ms": 8.857,
+          "p95_ms": 55.497,
+          "p99_ms": 132.756,
+          "max_ms": 1468.505
+        },
+        "scheduled_latency": {
+          "count": 28787,
+          "p50_ms": 10.131,
+          "p95_ms": 56.865,
+          "p99_ms": 134.609,
+          "max_ms": 1470.425
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 28787
+        },
+        "error_codes": {}
+      },
+      "message": {
+        "latency": {
+          "count": 28795,
+          "p50_ms": 61.747,
+          "p95_ms": 121.932,
+          "p99_ms": 248.2,
+          "max_ms": 3119.679
+        },
+        "scheduled_latency": {
+          "count": 28795,
+          "p50_ms": 62.937,
+          "p95_ms": 123.298,
+          "p99_ms": 249.496,
+          "max_ms": 3121.771
+        },
+        "failures": 0,
+        "statuses": {
+          "201": 28795
+        },
+        "error_codes": {}
+      },
+      "health": {
+        "latency": {
+          "count": 28792,
+          "p50_ms": 0.401,
+          "p95_ms": 32.736,
+          "p99_ms": 54.475,
+          "max_ms": 486.732
+        },
+        "scheduled_latency": {
+          "count": 28792,
+          "p50_ms": 1.891,
+          "p95_ms": 33.819,
+          "p99_ms": 55.807,
+          "max_ms": 488.264
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 28792
+        },
+        "error_codes": {}
+      }
+    }
+  },
+  "processes": [
+    {
+      "role": "api",
+      "pid": 10487,
+      "node": "v24.22.1",
+      "platform": true,
+      "compiled_state_worker": true,
+      "samples": 7190,
+      "rss_min_bytes": 218349568,
+      "rss_max_bytes": 1038860288,
+      "rss_end_bytes": 820789248,
+      "pg_connections_max": 11,
+      "event_loop_window_p99_max_ms": 454.033407,
+      "timing_counts_before": {
+        "coordinator_queue": 1,
+        "coordinator_lease": 1,
+        "state_refresh": 49,
+        "state_save": 1,
+        "http": 48
+      },
+      "timing_counts_after": {
+        "coordinator_queue": 28796,
+        "coordinator_lease": 28796,
+        "state_refresh": 143461,
+        "state_save": 28796,
+        "http": 144005
+      }
+    },
+    {
+      "role": "worker",
+      "pid": 10550,
+      "node": "v24.22.1",
+      "platform": true,
+      "compiled_state_worker": true,
+      "samples": 7190,
+      "rss_min_bytes": 231686144,
+      "rss_max_bytes": 1210089472,
+      "rss_end_bytes": 700628992,
+      "pg_connections_max": 10,
+      "event_loop_window_p99_max_ms": 898.629631,
+      "timing_counts_before": {
+        "coordinator_queue": 2,
+        "coordinator_lease": 2,
+        "state_refresh": 6,
+        "state_save": 1
+      },
+      "timing_counts_after": {
+        "coordinator_queue": 2,
+        "coordinator_lease": 2,
+        "state_refresh": 34117,
+        "state_save": 1
+      }
+    }
+  ],
+  "cleanup": {
+    "children": [
+      {
+        "role": "api",
+        "pid": 10487,
+        "exit_code": 0,
+        "signal": null
+      },
+      {
+        "role": "worker",
+        "pid": 10550,
+        "exit_code": 0,
+        "signal": null
+      }
+    ],
+    "schema_removed": true,
+    "jobs_schema_removed": true
+  },
+  "raw_report": "/tmp/mewa-performance-20261028/process-soak-2h-100x-final.json",
+  "sample_summary": {
+    "api": {
+      "sample_count": 7190,
+      "first": "2026-10-28T11:28:52.751Z",
+      "last": "2026-10-28T13:28:52.945Z",
+      "loop_window_p99": {
+        "min_ms": 0.000511,
+        "median_ms": 54.525951,
+        "p95_of_windows_ms": 103.350271,
+        "max_ms": 454.033407,
+        "windows_at_least_20": 6056,
+        "windows_at_least_100": 568
+      },
+      "loop_max_delay_ms": 454.033407,
+      "rss_slope_mib_per_minute_after_first_5_minutes": 4.95882722083713,
+      "timing_counts_at_30min": {
+        "coordinator_queue": 7202,
+        "coordinator_lease": 7202,
+        "state_refresh": 36055,
+        "state_save": 7202,
+        "http": 36054
+      },
+      "timing_counts_final": {
+        "coordinator_queue": 28796,
+        "coordinator_lease": 28796,
+        "state_refresh": 143461,
+        "state_save": 28796,
+        "http": 144005
+      }
+    },
+    "worker": {
+      "sample_count": 7190,
+      "first": "2026-10-28T11:28:52.785Z",
+      "last": "2026-10-28T13:28:52.971Z",
+      "loop_window_p99": {
+        "min_ms": 0.000511,
+        "median_ms": 107.675647,
+        "p95_of_windows_ms": 238.682111,
+        "max_ms": 898.629631,
+        "windows_at_least_20": 6745,
+        "windows_at_least_100": 3910
+      },
+      "loop_max_delay_ms": 898.629631,
+      "rss_slope_mib_per_minute_after_first_5_minutes": 1.3676893806008175,
+      "timing_counts_at_30min": {
+        "coordinator_queue": 2,
+        "coordinator_lease": 2,
+        "state_refresh": 10361,
+        "state_save": 1
+      },
+      "timing_counts_final": {
+        "coordinator_queue": 2,
+        "coordinator_lease": 2,
+        "state_refresh": 34117,
+        "state_save": 1
+      }
+    }
+  },
+  "acceptance": {
+    "exact_ack_id_durability": true,
+    "all_bodies_read_and_hashed": true,
+    "zero_admission_drops": false,
+    "zero_http_failures": true,
+    "all_performance_gates": false,
+    "cleanup": true
+  },
+  "limits": [
+    "Uncapped macOS Node heap; not the 512 MiB deployment budget.",
+    "Event-loop figures are per-sampling-window quantiles; quantiles of windows are not a whole-run P99.",
+    "Stage counters only; stage latency distributions were not retained.",
+    "Runtime predates workspace retry/member-removal/file-read revocation corrections and all subsequent patch projection/MVCC manifest changes.",
+    "Other local work occurred; failed arrivals are retained and causality of tails is not established.",
+    "RSS slopes describe this accumulating-history workload, not proof of a memory leak."
+  ]
+}

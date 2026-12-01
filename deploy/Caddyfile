@@ -1,0 +1,22 @@
+{
+	# Host 80/443 map to these unprivileged container ports.
+	http_port 8080
+	https_port 8443
+	admin off
+}
+
+{$MEWA_DOMAIN} {
+	encode zstd gzip
+	header -Server
+	request_body {
+		max_size 5MB
+	}
+	# Same origin for the page, API and /ws. Caddy handles WebSocket upgrades,
+	# preserves Host/Origin, and replaces untrusted incoming X-Forwarded-*.
+	reverse_proxy mewa:8787 {
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 30s
+		}
+	}
+}

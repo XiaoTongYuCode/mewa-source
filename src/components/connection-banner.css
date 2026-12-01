@@ -1,0 +1,31 @@
+.connection-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: 0;
+  padding: 10px 14px;
+  background: #fff4dd;
+  color: #997135;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+}
+.connection-banner > svg { flex: none; }
+.connection-banner > span { min-width: 0; overflow-wrap: anywhere; }
+.connection-banner button {
+  flex: none;
+  min-height: 28px;
+  padding: 3px 9px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.connection-banner button:disabled { opacity: .5; cursor: default; }
+.request-connection-banner { margin: 12px 0; }
+@media (prefers-color-scheme: dark) { .connection-banner { background: #3b3020; color: #f1ce96; } }

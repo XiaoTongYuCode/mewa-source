@@ -1,0 +1,34 @@
+:root {
+  --scrollbar-thumb: rgb(0 0 0 / 14%);
+  --scrollbar-thumb-hover: rgb(0 0 0 / 24%);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--scrollbar-thumb); }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --scrollbar-thumb: rgb(255 255 255 / 16%);
+    --scrollbar-thumb-hover: rgb(255 255 255 / 28%);
+  }
+}
+
+@media (forced-colors: active) {
+  * { scrollbar-color: auto; }
+  ::-webkit-scrollbar-thumb { background: CanvasText; }
+  ::-webkit-scrollbar-thumb:hover { background: Highlight; }
+}

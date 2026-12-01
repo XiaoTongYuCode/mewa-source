@@ -1,0 +1,40 @@
+{
+  "node": "v24.22.1",
+  "samples": [
+    {
+      "messages": 1000,
+      "iterations": 10,
+      "produce_patches_and_freeze": {
+        "p50_ms": 0.1366249999999951,
+        "p95_ms": 0.6862079999999935
+      },
+      "full_capture_diff": {
+        "p50_ms": 0.6096249999999941,
+        "p95_ms": 1.1075420000000094
+      },
+      "selected_projection_diff": {
+        "p50_ms": 0.01999999999999602,
+        "p95_ms": 0.1803329999999903
+      },
+      "max_wire_bytes": 818
+    },
+    {
+      "messages": 10000,
+      "iterations": 10,
+      "produce_patches_and_freeze": {
+        "p50_ms": 0.7742080000000016,
+        "p95_ms": 1.1240000000000236
+      },
+      "full_capture_diff": {
+        "p50_ms": 6.677167000000026,
+        "p95_ms": 7.727332999999987
+      },
+      "selected_projection_diff": {
+        "p50_ms": 0.04820900000001416,
+        "p95_ms": 0.05700000000000216
+      },
+      "max_wire_bytes": 819
+    }
+  ],
+  "limits": "CPU-only exact oracle comparison. Alternates edit and append; initial capture excluded. Immer array copy/patch generation and freezing still scale with changed array length; changed operational/map collections reconcile as a unit. No PG/HTTP/resource SLO claim."
+}

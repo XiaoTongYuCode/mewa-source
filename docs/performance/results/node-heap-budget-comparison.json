@@ -1,0 +1,20 @@
+{
+  "date_utc": "2026-10-28",
+  "purpose": "Read-only Node default heap comparison; no application or database was started",
+  "image": "mewa:performance-20261028",
+  "image_id": "sha256:7a85d01f32cc7b6044e33a78fc8beb15720b10b01d34c4bb730ba9916c10ad6b",
+  "container_limits": { "memory_bytes": 536870912, "cpus": 1 },
+  "container": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "constrained_memory_bytes": 536870912,
+    "heap_size_limit_bytes": 271581184
+  },
+  "uncapped_host": {
+    "node": "v24.22.1",
+    "platform": "darwin",
+    "constrained_memory_bytes": 0,
+    "heap_size_limit_bytes": 4496293888
+  },
+  "interpretation": "The 512 MiB Linux container defaults to a 259 MiB V8 heap limit, versus 4288 MiB for the uncapped macOS benchmark. Uncapped process RSS does not establish capacity under the deployment limit."
+}

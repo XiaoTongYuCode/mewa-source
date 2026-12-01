@@ -1,0 +1,18 @@
+services:
+  docling:
+    image: mewa-docling:20261013
+    container_name: mewa-docling
+    restart: unless-stopped
+    env_file: /etc/mewa/docling.env
+    ports:
+      - 127.0.0.1:8081:8080
+    mem_limit: 640m
+    memswap_limit: 1536m
+    mem_swappiness: 60
+    cpus: 0.75
+    pids_limit: 128
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=256m

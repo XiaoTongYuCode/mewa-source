@@ -1,0 +1,54 @@
+mewa.example.com {
+	encode zstd gzip
+	header -Server
+	# Keep timing/status/bytes without cookies, authorization or query parameters.
+	log {
+		format filter {
+			wrap json
+			fields {
+				request>headers delete
+				request>uri delete
+				request>remote_ip delete
+				request>remote_port delete
+				request>client_ip delete
+				resp_headers delete
+			}
+		}
+	}
+	request_body {
+		max_size 5MB
+	}
+	# Only public build assets bypass Node. The homepage chooses its content by
+	# session, and /api, /ws, SPA routes and private downloads stay with Mewa.
+	@hashedAssets {
+		method GET HEAD
+		path /assets/*
+	}
+	handle @hashedAssets {
+		# Deploy copies content-addressed assets here before switching current.
+		# Retain assets referenced by all retained releases for open browser tabs.
+		root * /opt/mewa/static
+		header Cache-Control "public, max-age=31536000, immutable"
+		header X-Content-Type-Options nosniff
+		file_server
+	}
+	@publicAssets {
+		method GET HEAD
+		path /avatars/* /brand/* /images/* /welcome/assets/* /favicon.svg /site-info.css /typing-loader.svg
+	}
+	handle @publicAssets {
+		root * /opt/mewa/current/dist
+		header Cache-Control "public, max-age=3600"
+		header X-Content-Type-Options nosniff
+		file_server
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8787 {
+			flush_interval -1
+			transport http {
+				dial_timeout 5s
+				response_header_timeout 30s
+			}
+		}
+	}
+}

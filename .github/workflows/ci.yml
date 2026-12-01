@@ -1,0 +1,230 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      performance_soak:
+        description: Run only the isolated Linux 2-hour performance soak
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  # Ordinary pushes must not cancel an explicitly requested two-hour run.
+  group: ci-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.performance_soak && 'performance-soak' || 'checks' }}
+  cancel-in-progress: ${{ !(github.event_name == 'workflow_dispatch' && inputs.performance_soak) }}
+
+jobs:
+  checks:
+    name: Test and build
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.performance_soak }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      redis:
+        image: redis:8-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: commerce-ci-only
+          POSTGRES_DB: commerce_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d commerce_test" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check:docs
+      - name: Install isolated ACL test runtime
+        run: |
+          sudo systemctl mask --runtime redis-server.service
+          sudo apt-get update -qq
+          sudo apt-get install -y redis-server
+      - name: Full unit and PostgreSQL / Redis integration suite
+        run: >-
+          node --import tsx --test --test-concurrency=4 server/*.test.ts src/lib/*.test.ts
+        env:
+          MEWA_TEST_DATABASE_URL: postgresql://postgres:commerce-ci-only@127.0.0.1:5432/commerce_test
+          MEWA_TEST_REDIS_URL: redis://127.0.0.1:6379
+          MEWA_TEST_REDIS_SERVER: /usr/bin/redis-server
+      - run: python3 -m unittest discover -s deploy -p 'test_*.py'
+      - run: node --test scripts/prepare-static-assets.test.mjs
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  browser-regressions:
+    name: Frontend browser regressions
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.performance_soak }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Each script owns a loopback fixture and the real React browser UI.
+      # Run sequentially, away from the PostgreSQL suite's CPU/connection load.
+      - name: Mobile onboarding scrolling and submission
+        timeout-minutes: 2
+        run: node --import tsx scripts/qa-auth-layout.ts
+      - name: Message credit-limit notices
+        timeout-minutes: 2
+        run: node --import tsx scripts/qa-message-billing-notice.ts
+      - name: Frontend acknowledgement and snapshot recovery
+        timeout-minutes: 2
+        run: node --import tsx scripts/qa-frontend-performance.ts
+      - name: Message history and list paging
+        timeout-minutes: 2
+        run: node --import tsx scripts/qa-message-history.ts
+      - name: Deferred routes and chunk recovery
+        timeout-minutes: 2
+        run: node --import tsx scripts/qa-route-bundles.ts --expect-deferred
+      - name: Reduced-motion menus and keyboard accessibility
+        timeout-minutes: 2
+        run: node --import tsx scripts/qa-reduced-motion-menu.ts
+
+  container:
+    name: Container smoke test
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.performance_soak }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --tag mewa:ci .
+      - run: bash scripts/smoke-container.sh mewa:ci
+      - run: docker build --target proxy --tag mewa-proxy:ci .
+      - name: Validate HTTPS proxy configuration
+        run: >-
+          docker run --rm --network none --cap-drop ALL
+          --security-opt no-new-privileges:true
+          --env MEWA_DOMAIN=mewa.example.test
+          --volume "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro"
+          mewa-proxy:ci caddy validate --config /etc/caddy/Caddyfile
+      - name: Validate Compose with placeholder configuration
+        env:
+          MEWA_ENV_FILE: deploy/production.env.example
+          MEWA_POSTGRES_PASSWORD: compose-validation-only
+          MEWA_DOCLING_API_KEY: compose-validation-only
+        run: |
+          docker compose --env-file deploy/production.env.example config --quiet
+          mkdir -m 700 deploy/redis-secrets
+          trap 'rm -rf deploy/redis-secrets' EXIT
+          python3 deploy/configure-mewa-redis.py --acl-file deploy/redis-secrets/users.acl --env-file deploy/redis-secrets/runtime.env --endpoint redis://mewa-redis:6381/0
+          docker compose --env-file deploy/production.env.example -f compose.yaml -f compose.agent-platform.yaml -f deploy/compose.redis.yaml config --quiet
+      - name: Validate host HTTPS proxy configuration
+        run: >-
+          docker run --rm --network none --cap-drop ALL
+          --security-opt no-new-privileges:true
+          --volume "$PWD/deploy/Caddyfile.host.example:/etc/caddy/Caddyfile:ro"
+          mewa-proxy:ci caddy validate --config /etc/caddy/Caddyfile
+
+  performance-soak:
+    name: Manual Linux 2-hour performance soak
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.performance_soak }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      MEWA_PERF_CONTAINER_TEST: "1"
+      MEWA_PERF_CONTAINER_IMAGE: mewa:ci-performance-soak
+      MEWA_PERF_DURATION_SECONDS: "7200"
+      MEWA_PERF_EVIDENCE_MIB: "1400"
+      MEWA_PERF_USERS: "16"
+      MEWA_PERF_REQUESTS_PER_SECOND: "20"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Record public runner and harness inventory
+        run: |
+          export MEWA_PERF_REPORT_PATH="$RUNNER_TEMP/mewa-soak/report.json"
+          printf '%s\n' "MEWA_PERF_REPORT_PATH=$MEWA_PERF_REPORT_PATH" >> "$GITHUB_ENV"
+          mkdir -p "$(dirname "$MEWA_PERF_REPORT_PATH")"
+          node --input-type=module <<'NODE'
+          import { cpus, totalmem, platform, release, arch } from 'node:os';
+          import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          import { createHash } from 'node:crypto';
+          import { dirname, join } from 'node:path';
+          const files = Object.fromEntries(['benchmark-ecs-containers.ts', 'benchmark-container-driver.ts', 'benchmark-ecs-fixture.ts', 'benchmark-ecs-load-worker.ts'].map(name => [name, createHash('sha256').update(readFileSync('scripts/' + name)).digest('hex')]));
+          const inventory = {
+            recordedAt: new Date().toISOString(), sourceCommit: process.env.GITHUB_SHA,
+            workflowRun: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT,
+            runner: { platform: platform(), kernel: release(), architecture: arch(), logicalCpus: cpus().length, cpuModel: cpus()[0]?.model, totalMemoryBytes: totalmem(), cgroupV2: existsSync('/sys/fs/cgroup/cgroup.controllers') },
+            cpuTopology: JSON.parse(execFileSync('lscpu', ['--json'], { encoding: 'utf8' })),
+            node: process.version, dockerServerVersion: execFileSync('docker', ['version', '--format', '{{.Server.Version}}'], { encoding: 'utf8' }).trim(),
+            harnessFiles: files, harnessSha256: createHash('sha256').update(JSON.stringify(files)).digest('hex'),
+            scope: 'Isolated synthetic workload. Each API/worker has a 512 MiB limit with swap disabled; this is not a total host memory budget or shared ECS capacity proof.'
+          };
+          writeFileSync(join(dirname(process.env.MEWA_PERF_REPORT_PATH), 'runtime-inventory.json'), JSON.stringify(inventory, null, 2) + '\n');
+          NODE
+      - run: npm ci
+        timeout-minutes: 5
+      - name: Build the exact requested revision and prepare infrastructure images
+        timeout-minutes: 15
+        run: |
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag "$MEWA_PERF_CONTAINER_IMAGE" .
+          test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$MEWA_PERF_CONTAINER_IMAGE")" = "$GITHUB_SHA"
+          docker pull postgres:17-alpine
+          docker pull redis:8-alpine
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          import { dirname, join } from 'node:path';
+          const path = join(dirname(process.env.MEWA_PERF_REPORT_PATH), 'runtime-inventory.json');
+          const inventory = JSON.parse(readFileSync(path, 'utf8'));
+          inventory.images = Object.fromEntries([process.env.MEWA_PERF_CONTAINER_IMAGE, 'postgres:17-alpine', 'redis:8-alpine'].map(name => {
+            const [image] = JSON.parse(execFileSync('docker', ['image', 'inspect', name], { encoding: 'utf8' }));
+            return [name, { id: image.Id, repositoryDigests: image.RepoDigests, architecture: image.Architecture, os: image.Os, revision: image.Config.Labels?.['org.opencontainers.image.revision'] }];
+          }));
+          writeFileSync(path, JSON.stringify(inventory, null, 2) + '\n');
+          NODE
+      - name: Run isolated synthetic workload and verify durable acknowledgements
+        # The harness owns its internal network/volume, creates private test
+        # credentials, checks graceful exits and verifies resource removal.
+        # Give its SIGTERM cleanup time before a hard deadline; no external
+        # models, browsers, payments or production environment are configured.
+        timeout-minutes: 128
+        run: timeout --signal=TERM --kill-after=90s 125m node --import tsx scripts/benchmark-ecs-containers.ts
+      - name: Upload only aggregate reports and sanitized application logs
+        if: ${{ always() }}
+        # Official v7.0.2 release: github.com/actions/upload-artifact/releases/tag/v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: performance-soak-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 14
+          include-hidden-files: false
+          path: |
+            ${{ runner.temp }}/mewa-soak/report.json
+            ${{ runner.temp }}/mewa-soak/report.json.api.log
+            ${{ runner.temp }}/mewa-soak/report.json.worker.log
+            ${{ runner.temp }}/mewa-soak/report.json.image-source-manifest.json
+            ${{ runner.temp }}/mewa-soak/runtime-inventory.json

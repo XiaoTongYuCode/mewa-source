@@ -1,0 +1,5 @@
+.website-icon { overflow: hidden; }
+.website-icon-image { display: block; width: 24px; height: 24px; object-fit: contain; border: 0; outline: none; box-shadow: none; }
+.website-icon-initial { font-size: 18px; font-weight: 600; line-height: 1; }
+
+.website-icon-placeholder { display: block; width: 24px; height: 24px; }

@@ -1,0 +1,98 @@
+{
+  "sourceCommit": "dfc7ee5d51753e5f4a6113ba30f4d37fad6862ad",
+  "workflowRun": 40712431372,
+  "jobId": 122900968174,
+  "jobConclusion": "success",
+  "scope": "Completed Linux frontend browser job. The overall run had independent backend test failures; this file does not claim whole-workflow success.",
+  "main": {
+    "file": "assets/app-CNgja8jv.js",
+    "bytes": 426443,
+    "gzipBytes": 132081
+  },
+  "initial": {
+    "javascript": {
+      "bytes": 880674,
+      "gzipBytes": 288368,
+      "requests": 3
+    },
+    "css": {
+      "bytes": 166154,
+      "gzipBytes": 32113,
+      "requests": 2
+    },
+    "allStatic": {
+      "bytes": 1056789,
+      "gzipBytes": 325336,
+      "requests": 8
+    },
+    "files": [
+      {
+        "file": "analytics.js",
+        "bytes": 2946,
+        "gzipBytes": 1276,
+        "transferBytes": 1576
+      },
+      {
+        "file": "assets/app-CNgja8jv.js",
+        "bytes": 426443,
+        "gzipBytes": 132081,
+        "transferBytes": 132381
+      },
+      {
+        "file": "assets/OfficialAvatar-buVm4m-8.js",
+        "bytes": 331426,
+        "gzipBytes": 109676,
+        "transferBytes": 109976
+      },
+      {
+        "file": "assets/OfficialAvatar-C0Zg-bo1.css",
+        "bytes": 4442,
+        "gzipBytes": 1330,
+        "transferBytes": 1630
+      },
+      {
+        "file": "assets/useZIndex-DOpkEji7.js",
+        "bytes": 122805,
+        "gzipBytes": 46611,
+        "transferBytes": 46911
+      },
+      {
+        "file": "assets/app-BK0HYaZz.css",
+        "bytes": 161712,
+        "gzipBytes": 30783,
+        "transferBytes": 31083
+      },
+      {
+        "file": "brand/logo.svg",
+        "bytes": 5659,
+        "gzipBytes": 2797,
+        "transferBytes": 3097
+      },
+      {
+        "file": "brand/icon.svg",
+        "bytes": 1356,
+        "gzipBytes": 782,
+        "transferBytes": 1082
+      }
+    ],
+    "apiRequests": [
+      "/api/auth/session",
+      "/api/bootstrap?actorId=alice&history=window-v1&conversationId=alice-room",
+      "/api/agent-platform/google/authorization-requests?conversationId=alice-room&actorId=alice&agentId=alice-agent",
+      "/api/agent-platform/status?actorId=alice",
+      "/api/agents/alice-agent/status?actorId=alice"
+    ]
+  },
+  "checks": {
+    "upgradeRoute": true,
+    "currentAccount": "bob",
+    "deferredAccountSwitch": true,
+    "hiddenPagesNotRequested": true,
+    "ideasAndGoals": true,
+    "socialAndAgentDetails": true,
+    "accountSettings": true,
+    "sideChatMenu": true,
+    "failedChunkRecovery": true,
+    "overlappingSessionSwitch": true
+  }
+}

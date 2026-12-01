@@ -1,0 +1,53 @@
+[Unit]
+Description=Dedicated Mewa disposable Redis cache in Docker
+Requires=docker.service
+After=docker.service network.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+# Only the root Docker CLI runs here; the container process runs as redis.
+User=root
+Group=root
+EnvironmentFile=/etc/mewa/redis/container.env
+RuntimeDirectory=mewa-redis-container
+RuntimeDirectoryMode=0700
+# Successful post-stop removes the CID; failed Docker cleanup retains it for retry.
+RuntimeDirectoryPreserve=yes
+UMask=0077
+# Online: official Redis 8 manifest digest. Offline: its verified config/image ID.
+# Record the official manifest -> config ID -> transferred archive hash chain.
+ExecStartPre=/usr/bin/python3 -c 'import os,re; assert re.fullmatch("(?:redis:8(?:-alpine)?@)?sha256:[0-9a-f]{64}", os.environ.get("MEWA_REDIS_IMAGE", "")), "Set a verified immutable Redis 8 digest or image ID in container.env"'
+ExecStartPre=/usr/bin/python3 -c 'import os,json,subprocess; image=json.loads(subprocess.check_output(["/usr/bin/docker","--host","unix:///var/run/docker.sock","image","inspect",os.environ["MEWA_REDIS_IMAGE"]],timeout=10))[0]; assert image["Architecture"] == "amd64" and image["Os"] == "linux", "This ECS unit requires the verified Linux amd64 image"'
+ExecStartPre=/usr/bin/test -r /etc/mewa/redis/redis.conf
+ExecStartPre=/usr/bin/test -r /etc/mewa/redis/users.acl
+ExecStartPre=/usr/bin/test -S /var/run/docker.sock
+# No pre-start rm: an existing container with this name must never be replaced.
+ExecStart=/usr/bin/docker --host unix:///var/run/docker.sock run --rm --pull never \
+  --name mewa-redis-cache --label io.mewa.service=mewa-redis-container \
+  --cidfile /run/mewa-redis-container/container.id \
+  --network host --user redis --read-only \
+  --memory 128m --memory-swap 128m --pids-limit 64 \
+  --cap-drop ALL --security-opt no-new-privileges:true \
+  --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777 \
+  --log-driver json-file --log-opt max-size=1m --log-opt max-file=2 \
+  --mount type=bind,src=/etc/mewa/redis/redis.conf,dst=/usr/local/etc/redis/redis.conf,readonly \
+  --mount type=bind,src=/etc/mewa/redis/users.acl,dst=/run/secrets/mewa-redis.acl,readonly \
+  ${MEWA_REDIS_IMAGE} redis-server /usr/local/etc/redis/redis.conf \
+  --bind 127.0.0.1 --port 6381 --aclfile /run/secrets/mewa-redis.acl --dir /tmp
+# The private full CID is written by this run; never stop a container by name.
+ExecStop=/usr/bin/python3 /usr/local/libexec/mewa-redis-container-cleanup.py stop /run/mewa-redis-container/container.id
+# v239 can skip ExecStop after a failed start or abnormal Docker CLI exit.
+ExecStopPost=/usr/bin/python3 /usr/local/libexec/mewa-redis-container-cleanup.py post-stop /run/mewa-redis-container/container.id
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=25
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target

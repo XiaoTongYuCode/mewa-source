@@ -1,0 +1,229 @@
+.reactions > .reaction-badge { overflow: visible; isolation: isolate; }
+.reactions > .reaction-badge { transition: opacity 150ms ease-out; }
+.reactions > .reaction-badge.is-sending { opacity: .5; }
+.reaction-badge .reaction-emoji {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+  transform-origin: 50% 65%;
+}
+.reaction-badge.is-animating { z-index: 3; }
+.reaction-badge.is-animating .reaction-emoji {
+  animation: var(--reaction-motion, reaction-pulse) 1000ms cubic-bezier(.22, .8, .3, 1) both;
+}
+.reaction-badge .reaction-animation { position: absolute; inset: 0; pointer-events: none; }
+.reaction-badge .reaction-glow {
+  position: absolute;
+  inset: -17px -13px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--reaction-tone) 30%, transparent), transparent 72%);
+  opacity: 0;
+  animation: reaction-glow 1100ms ease-out both;
+}
+.reaction-badge .reaction-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--particle-size);
+  height: var(--particle-size);
+  margin: calc(var(--particle-size) / -2);
+  background: var(--particle-color);
+  opacity: 0;
+  animation: reaction-scatter 850ms cubic-bezier(.16, .65, .3, 1) var(--particle-delay) both;
+}
+.reaction-badge .particle-dot { border-radius: 50%; }
+.reaction-badge .particle-heart { background: none; color: var(--particle-color); animation-name: reaction-float; }
+.reaction-badge .particle-heart::before { content: "♥"; display: block; font-size: var(--particle-size); line-height: 1; }
+.reaction-badge .particle-star {
+  clip-path: polygon(50% 0, 62% 35%, 100% 38%, 71% 62%, 81% 100%, 50% 78%, 19% 100%, 29% 62%, 0 38%, 38% 35%);
+  animation-name: reaction-star-rise;
+  animation-duration: 1100ms;
+}
+.reaction-badge .particle-spark {
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+  animation-name: reaction-twinkle;
+}
+.reaction-badge .particle-ray { width: 2px; margin-left: -1px; border-radius: 2px; }
+.reaction-badge .particle-confetti { width: 3px; margin-left: -1.5px; border-radius: 1px; }
+.reaction-badge .particle-ring { border: 1.5px solid var(--particle-color); border-radius: 50%; background: none; animation-name: reaction-ring; }
+.reaction-badge[data-effect="cry"] .reaction-particle { animation-name: reaction-teardrops; }
+.reaction-badge[data-effect="fire"] .reaction-particle { animation-name: reaction-float; }
+.reaction-badge[data-effect="think"] .reaction-particle { animation-name: reaction-twinkle; }
+.reaction-badge[data-effect="heart-eyes"] .reaction-particle,
+.reaction-badge[data-effect="affection"] .reaction-particle { animation-name: reaction-scatter; }
+
+/* Each emoji has its own gesture; particles stay out of layout and hit testing. */
+@keyframes reaction-heart {
+  0% { transform: scale(.6); }
+  25% { transform: translateY(-3px) scale(1.8) rotate(-9deg); }
+  45% { transform: translateY(-2px) scale(1.55) rotate(6deg); }
+  70% { transform: scale(1.15) rotate(-3deg); }
+  100% { transform: scale(1); }
+}
+@keyframes reaction-thumb {
+  0% { transform: translateY(3px) scale(.65) rotate(12deg); }
+  28% { transform: translateY(-6px) scale(1.6) rotate(-18deg); }
+  48% { transform: translateY(-2px) scale(1.35) rotate(8deg); }
+  68% { transform: scale(1.15) rotate(-5deg); }
+  100% { transform: none; }
+}
+@keyframes reaction-laugh {
+  0% { transform: scale(.7); }
+  22%, 48% { transform: translateY(-2px) scale(1.4) rotate(-12deg); }
+  35%, 60% { transform: scale(1.35) rotate(12deg); }
+  78% { transform: scale(1.12) rotate(-5deg); }
+  100% { transform: none; }
+}
+@keyframes reaction-surprise {
+  0% { transform: scale(.7, .6); }
+  25% { transform: translateY(-7px) scale(1.35, 1.65); }
+  45% { transform: translateY(1px) scale(1.45, 1.15); }
+  65% { transform: translateY(-2px) scale(1.15, 1.25); }
+  100% { transform: none; }
+}
+@keyframes reaction-cry {
+  0% { transform: scale(.75); }
+  25% { transform: scale(1.45) rotate(-9deg); }
+  45% { transform: translateY(2px) scale(1.35) rotate(8deg); }
+  65% { transform: translateY(1px) scale(1.2) rotate(-6deg); }
+  100% { transform: none; }
+}
+@keyframes reaction-pray {
+  0% { transform: scale(.7); }
+  28%, 45% { transform: translateY(-3px) scale(1.5); }
+  75% { transform: translateY(-1px) scale(1.15); }
+  100% { transform: none; }
+}
+@keyframes reaction-fire {
+  0% { transform: scale(.7); }
+  22%, 47% { transform: translateY(-3px) scale(1.25, 1.6) rotate(-4deg); }
+  34%, 62% { transform: scale(1.45, 1.25) rotate(5deg); }
+  80% { transform: scale(1.1, 1.25); }
+  100% { transform: none; }
+}
+@keyframes reaction-sparkle {
+  0% { transform: scale(.5) rotate(-25deg); }
+  30% { transform: scale(1.6) rotate(15deg); }
+  50% { transform: scale(1.15) rotate(-8deg); }
+  70% { transform: scale(1.35) rotate(5deg); }
+  100% { transform: none; }
+}
+@keyframes reaction-look {
+  0% { transform: scale(.85); }
+  23%, 36% { transform: translateX(-4px) scale(1.35); }
+  54%, 66% { transform: translateX(4px) scale(1.35); }
+  82% { transform: scale(1.1); }
+  100% { transform: none; }
+}
+@keyframes reaction-cheer {
+  0% { transform: translateY(3px) scale(.75); }
+  25% { transform: translateY(-7px) scale(1.5); }
+  45% { transform: translateY(1px) scale(1.2); }
+  65% { transform: translateY(-4px) scale(1.4); }
+  100% { transform: none; }
+}
+@keyframes reaction-affection {
+  0% { transform: scale(.75); }
+  30% { transform: scale(1.4) rotate(-12deg); }
+  58% { transform: scale(1.35) rotate(10deg); }
+  80% { transform: scale(1.15) rotate(-4deg); }
+  100% { transform: none; }
+}
+@keyframes reaction-party {
+  0% { transform: translateY(2px) scale(.5) rotate(-20deg); }
+  28% { transform: translateY(-5px) scale(1.65) rotate(14deg); }
+  50% { transform: scale(1.25) rotate(-10deg); }
+  75% { transform: scale(1.15) rotate(5deg); }
+  100% { transform: none; }
+}
+@keyframes reaction-gold-heart {
+  0% { transform: scale(.7); }
+  25% { transform: scale(1.5); }
+  42% { transform: scale(1.1); }
+  60% { transform: scale(1.45); }
+  100% { transform: none; }
+}
+@keyframes reaction-green-heart {
+  0% { transform: scale(.75); }
+  35% { transform: scale(1.45) rotate(-6deg); }
+  65% { transform: scale(1.2) rotate(4deg); }
+  100% { transform: none; }
+}
+@keyframes reaction-clap {
+  0% { transform: scale(.75); }
+  20%, 50% { transform: scale(1.5) rotate(-12deg); }
+  35%, 65% { transform: scale(1.2) rotate(10deg); }
+  80% { transform: scale(1.1); }
+  100% { transform: none; }
+}
+@keyframes reaction-think {
+  0% { transform: scale(.8); }
+  30%, 60% { transform: translateY(-2px) scale(1.4) rotate(-15deg); }
+  80% { transform: scale(1.15) rotate(3deg); }
+  100% { transform: none; }
+}
+@keyframes reaction-grin {
+  0% { transform: scale(.6); }
+  25% { transform: scale(1.6, 1.3); }
+  45% { transform: scale(1.2, 1.45); }
+  65% { transform: scale(1.25, 1.1); }
+  100% { transform: none; }
+}
+@keyframes reaction-heart-eyes {
+  0% { transform: scale(.7); }
+  30% { transform: translateY(-4px) scale(1.55); }
+  50% { transform: scale(1.25); }
+  70% { transform: translateY(-2px) scale(1.4); }
+  100% { transform: none; }
+}
+@keyframes reaction-pulse {
+  0% { transform: scale(.7); }
+  30% { transform: scale(1.4); }
+  65% { transform: scale(1.1); }
+  100% { transform: none; }
+}
+@keyframes reaction-glow {
+  0% { opacity: 0; transform: scale(.65); }
+  22%, 45% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+@keyframes reaction-scatter {
+  0% { opacity: 0; transform: translate(var(--particle-from-x), var(--particle-from-y)) scale(.3); }
+  28% { opacity: .95; transform: translate(calc(var(--particle-x) * .75), calc(var(--particle-y) * .75)) scale(1) rotate(var(--particle-rotate)); }
+  60% { opacity: .8; }
+  100% { opacity: 0; transform: translate(var(--particle-x), var(--particle-y)) scale(.8) rotate(var(--particle-rotate)); }
+}
+@keyframes reaction-float {
+  0% { opacity: 0; transform: translate(var(--particle-from-x), var(--particle-from-y)) scale(.3); }
+  18% { opacity: 1; }
+  65% { opacity: .9; }
+  100% { opacity: 0; transform: translate(var(--particle-x), var(--particle-y)) scale(1.05) rotate(var(--particle-rotate)); }
+}
+@keyframes reaction-star-rise {
+  0% { opacity: 0; transform: translate(0, var(--particle-from-y)) scale(.5) rotate(-12deg); }
+  20% { opacity: 1; transform: translate(0, -22px) scale(1) rotate(0); }
+  55% { opacity: .95; transform: translate(0, -34px) scale(.9) rotate(12deg); }
+  100% { opacity: 0; transform: translate(0, var(--particle-y)) scale(.65) rotate(var(--particle-rotate)); }
+}
+@keyframes reaction-teardrops {
+  0% { opacity: 0; transform: scale(.3); }
+  24% { opacity: .95; transform: translate(calc(var(--particle-x) * .8), calc(var(--particle-y) * .8)) scale(1); }
+  55% { opacity: .75; transform: translate(var(--particle-x), var(--particle-y)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--particle-x), calc(var(--particle-y) + 12px)) scale(.7); }
+}
+@keyframes reaction-twinkle {
+  0% { opacity: 0; transform: translate(var(--particle-from-x), var(--particle-from-y)) scale(.2); }
+  35% { opacity: 1; transform: translate(var(--particle-x), var(--particle-y)) scale(1) rotate(0); }
+  100% { opacity: 0; transform: translate(var(--particle-x), var(--particle-y)) scale(.3) rotate(var(--particle-rotate)); }
+}
+@keyframes reaction-ring {
+  0% { opacity: 0; transform: translate(var(--particle-x), var(--particle-y)) scale(.45); }
+  20% { opacity: .55; }
+  100% { opacity: 0; transform: translate(var(--particle-x), var(--particle-y)) scale(1.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reactions > .reaction-badge { transition: none; }
+  .reaction-badge .reaction-animation { display: none; }
+  .reaction-badge.is-animating .reaction-emoji { animation: none; }
+}

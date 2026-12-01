@@ -1,0 +1,345 @@
+{
+  "purpose": "Harness preflight only: old fixed runtime image, 1 MiB, 30 seconds, strict swap limit; not incremental-runtime acceptance",
+  "raw_report": "/tmp/mewa-performance-20261028/container-noswap-harness-smoke.json",
+  "image_id": "sha256:b1dbbba1a3ff5aa36ab19f234efd1b3f1e956df838a344d26cc59904df620202",
+  "image_source_sha256": "eb2f9f4fbcd0666305a1261655a5f4dbc5615c1df6d4a4ea9b0d16283b7db677",
+  "application_limits": {
+    "memory_bytes_each": 536870912,
+    "memory_and_swap_bytes_each": 536870912,
+    "swap_disabled": true,
+    "cpus_each": 1
+  },
+  "http": {
+    "phase": "containers",
+    "offered": 600,
+    "admitted": 600,
+    "admission_drops": 0,
+    "max_in_flight": 1,
+    "failures": 0,
+    "failure_rate_including_admission_drops": 0,
+    "acknowledged_messages": 120,
+    "elapsed_seconds_including_drain": 30.002,
+    "completed_requests_per_second": 19.998776483520874,
+    "requests": {
+      "ideas": {
+        "latency": {
+          "count": 120,
+          "p50_ms": 1.81,
+          "p95_ms": 3.25,
+          "p99_ms": 8.422,
+          "max_ms": 21.706
+        },
+        "scheduled_latency": {
+          "count": 120,
+          "p50_ms": 3.41,
+          "p95_ms": 5.249,
+          "p99_ms": 11.499,
+          "max_ms": 23.104
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 120
+        },
+        "error_codes": {}
+      },
+      "work": {
+        "latency": {
+          "count": 120,
+          "p50_ms": 1.53,
+          "p95_ms": 2.746,
+          "p99_ms": 3.5,
+          "max_ms": 4.816
+        },
+        "scheduled_latency": {
+          "count": 120,
+          "p50_ms": 3,
+          "p95_ms": 4.958,
+          "p99_ms": 5.666,
+          "max_ms": 5.684
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 120
+        },
+        "error_codes": {}
+      },
+      "status": {
+        "latency": {
+          "count": 120,
+          "p50_ms": 2.076,
+          "p95_ms": 4.339,
+          "p99_ms": 5.138,
+          "max_ms": 5.788
+        },
+        "scheduled_latency": {
+          "count": 120,
+          "p50_ms": 3.342,
+          "p95_ms": 5.831,
+          "p99_ms": 6.694,
+          "max_ms": 7.928
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 120
+        },
+        "error_codes": {}
+      },
+      "message": {
+        "latency": {
+          "count": 120,
+          "p50_ms": 8.101,
+          "p95_ms": 14.514,
+          "p99_ms": 24.483,
+          "max_ms": 34.874
+        },
+        "scheduled_latency": {
+          "count": 120,
+          "p50_ms": 9.608,
+          "p95_ms": 16.334,
+          "p99_ms": 26.863,
+          "max_ms": 36.52
+        },
+        "failures": 0,
+        "statuses": {
+          "201": 120
+        },
+        "error_codes": {}
+      },
+      "health": {
+        "latency": {
+          "count": 120,
+          "p50_ms": 0.621,
+          "p95_ms": 1.165,
+          "p99_ms": 2.353,
+          "max_ms": 5.794
+        },
+        "scheduled_latency": {
+          "count": 120,
+          "p50_ms": 1.811,
+          "p95_ms": 3.577,
+          "p99_ms": 5.379,
+          "max_ms": 8.605
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 120
+        },
+        "error_codes": {}
+      }
+    }
+  },
+  "durable_acknowledgements": 120,
+  "body_integrity": {
+    "count": 1,
+    "bytes": 1048576,
+    "sha256": "33e097823caaf14321e81d0b923aaa861b192181d97ac6fa3661268c0dbd54d6",
+    "all_bodies_read_back": true
+  },
+  "cleanup": {
+    "all_resources_removed": true,
+    "application_exits": [
+      {
+        "name": "mewa-perf-93a266a6-api",
+        "exit_code": 0,
+        "oom_killed": false,
+        "error": ""
+      },
+      {
+        "name": "mewa-perf-93a266a6-worker",
+        "exit_code": 0,
+        "oom_killed": false,
+        "error": ""
+      }
+    ],
+    "containers": 5,
+    "dedicated_network_removed": true,
+    "database_volume_removed": true
+  },
+  "swap_samples": [
+    {
+      "role": "api",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "worker",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "api",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "worker",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "api",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "worker",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "api",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "worker",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "api",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "worker",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "api",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "worker",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "api",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "worker",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "api",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    },
+    {
+      "role": "worker",
+      "current": 0,
+      "peak": 0,
+      "max": 0,
+      "events": {
+        "high": 0,
+        "max": 0,
+        "fail": 0
+      }
+    }
+  ],
+  "metric_coverage": {
+    "api": {
+      "at": "2026-10-28T13:18:07.333326433Z",
+      "message_count": 120
+    },
+    "worker": {
+      "at": "2026-10-28T13:18:09.885470511Z"
+    }
+  }
+}

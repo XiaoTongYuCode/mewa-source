@@ -1,0 +1,57 @@
+{
+  "node": "v24.22.1",
+  "samples": [
+    {
+      "messages": 1000,
+      "iterations": 10,
+      "produce_patches_and_freeze": {
+        "p50_ms": 0.15100000000000335,
+        "p95_ms": 0.6592920000000007
+      },
+      "full_capture_diff": {
+        "p50_ms": 0.6099159999999983,
+        "p95_ms": 0.9699999999999989
+      },
+      "selected_projection_diff": {
+        "p50_ms": 0.02404200000000145,
+        "p95_ms": 0.15054099999999693
+      },
+      "max_wire_bytes": 818
+    },
+    {
+      "messages": 10000,
+      "iterations": 10,
+      "produce_patches_and_freeze": {
+        "p50_ms": 0.7213330000000013,
+        "p95_ms": 1.087582999999995
+      },
+      "full_capture_diff": {
+        "p50_ms": 4.7201670000000036,
+        "p95_ms": 5.915834000000004
+      },
+      "selected_projection_diff": {
+        "p50_ms": 0.015165999999993574,
+        "p95_ms": 0.050749999999993634
+      },
+      "max_wire_bytes": 819
+    },
+    {
+      "messages": 100000,
+      "iterations": 10,
+      "produce_patches_and_freeze": {
+        "p50_ms": 7.657666999999947,
+        "p95_ms": 7.9319169999999986
+      },
+      "full_capture_diff": {
+        "p50_ms": 62.61770899999999,
+        "p95_ms": 65.14583300000004
+      },
+      "selected_projection_diff": {
+        "p50_ms": 0.04095800000004601,
+        "p95_ms": 0.04487499999993361
+      },
+      "max_wire_bytes": 822
+    }
+  ],
+  "limits": "CPU-only exact oracle comparison. Alternates edit and append; initial capture excluded. Immer array copy/patch generation and freezing still scale with changed array length; changed operational/map collections reconcile as a unit. No PG/HTTP/resource SLO claim."
+}

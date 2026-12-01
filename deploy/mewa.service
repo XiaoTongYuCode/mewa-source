@@ -1,0 +1,32 @@
+[Unit]
+Description=Mewa chat
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mewa
+Group=mewa
+WorkingDirectory=/opt/mewa
+EnvironmentFile=/etc/mewa/mewa.env
+EnvironmentFile=-/etc/mewa/redis.env
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=8787
+Environment=MEWA_FILE_STORE_BACKEND=postgres
+Environment=MEWA_DEMO_MODE=false
+Environment=MEWA_RUNTIME_ROLE=api
+Environment=MEWA_TRUST_PROXY=loopback
+ExecStart=/usr/bin/node --import tsx server/api.ts
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+KillSignal=SIGTERM
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,75 @@
+.t-page-slide {
+  position: relative;
+}
+.t-page-slide .t-page[data-page-id="1"] {
+  --t-page-from-x: calc(var(--page-slide-distance) * -1);
+}
+.t-page-slide .t-page[data-page-id="2"] {
+  --t-page-from-x: var(--page-slide-distance);
+}
+.t-page-slide .t-page {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(calc(var(--t-page-from-x, 0px) * var(--page-exit-enabled)));
+  filter: blur(calc(var(--page-blur) * var(--page-exit-enabled)));
+  transition:
+    opacity   var(--page-fade-dur)  var(--page-fade-ease),
+    transform var(--page-slide-dur) var(--page-slide-ease),
+    filter    var(--page-slide-dur) var(--page-slide-ease);
+  will-change: opacity, transform, filter;
+}
+.t-page-slide[data-page="1"] .t-page[data-page-id="1"],
+.t-page-slide[data-page="2"] .t-page[data-page-id="2"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+  filter: blur(0);
+  transition-delay: var(--page-stagger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-page-slide .t-page { transition: none !important; }
+}
+
+.sidebar-pages {
+  --page-slide-distance: 100%;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.sidebar-page { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.companion-menu-toolbar { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; padding: 0 2px; }
+.companion-menu-toolbar > .icon-button { width: var(--control-height); height: var(--control-height); color: var(--muted); }
+.companion-search.search-field { flex: 1; min-width: 0; gap: 6px; height: 40px; min-height: 40px; padding: 0 10px; margin: 0; }
+.companion-search input { width: 0; min-width: 0; font-size: 13px; }
+.companion-search input::-webkit-search-cancel-button { display: none; }
+.companion-chat-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 10px 12px; text-align: left; border-radius: 10px; }
+.companion-chat-row > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 22px; }
+.companion-chat-row:hover { background: var(--surface); }
+.companion-chat-row[aria-current="page"] { background: var(--surface); font-weight: 500; }
+.companion-chat-row:focus-visible { outline-offset: -2px; }
+.companion-main-chat { flex: none; }
+.companion-menu-heading { display: flex; align-items: center; justify-content: space-between; flex: none; padding: 8px 0 0 12px; }
+.companion-menu-heading h2 { color: var(--muted); font-size: 12px; line-height: 20px; font-weight: 500; }
+.companion-menu-heading .icon-button { width: var(--control-height); height: var(--control-height); color: var(--muted); }
+.companion-thread-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; padding-bottom: 16px; }
+.companion-menu-empty { padding: 14px 12px; color: var(--muted); font-size: 13px; line-height: 22px; }
+.companion-thread-row { position: relative; border-radius: 10px; }
+.companion-thread-row > .companion-chat-row { padding-right: 44px; }
+.companion-thread-row:hover, .companion-thread-row[data-menu-open="true"] { background: var(--surface); }
+.companion-thread-more.icon-button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: var(--control-height); height: var(--control-height); color: var(--muted); opacity: 0; transition: opacity var(--duration-quick) var(--ease-smooth-out); }
+.companion-thread-row:hover .companion-thread-more, .companion-thread-row:focus-within .companion-thread-more, .companion-thread-row[data-menu-open="true"] .companion-thread-more { opacity: 1; }
+.companion-thread-menu .ant-dropdown-menu { min-width: 160px; padding: 6px !important; border-radius: 14px !important; }
+.companion-thread-menu .ant-dropdown-menu-item { min-height: var(--control-height); gap: 8px; border-radius: 9px !important; }
+@media (hover: none), (pointer: coarse) { .companion-thread-more.icon-button { opacity: 1; width: var(--control-height); height: var(--control-height); } .companion-thread-row > .companion-chat-row { padding-right: 52px; min-height: 48px; } }
+@media (prefers-reduced-motion: reduce) { .companion-thread-more.icon-button { transition: none; } }
+
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  .companion-menu-toolbar > .icon-button, .companion-menu-heading .icon-button { width: var(--control-height); height: var(--control-height); }
+  .companion-search.search-field { height: 44px; }
+  .companion-search input { font-size: 16px; }
+  .companion-chat-row { min-height: 48px; }
+}

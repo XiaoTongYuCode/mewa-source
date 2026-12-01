@@ -1,0 +1,1492 @@
+{
+  "status": "user_cancelled",
+  "completed_two_hour_acceptance": false,
+  "run_id": 40706779770,
+  "job_id": 122880928645,
+  "head_sha": "7b42b714616e02c2168d5747478807b60ee305bb",
+  "artifact_id": 12829849523,
+  "artifact_zip_sha256": "47cbe2e8e5cb467ab56a2b8a468294a4e68351a12210c03da8673141d220d787",
+  "artifact_files": [
+    "report.json.api.log",
+    "report.json.image-source-manifest.json",
+    "report.json.worker.log",
+    "runtime-inventory.json"
+  ],
+  "report_json_present": false,
+  "durable_ack_verification": "not_reached",
+  "full_body_readback_verification": "not_reached",
+  "graceful_application_exit_verification": "no_final_receipt",
+  "owned_resource_cleanup_verification": "no_final_receipt",
+  "provenance": {
+    "verified_against_git_commit": "7b42b714616e02c2168d5747478807b60ee305bb",
+    "tracked_server_files_count": 118,
+    "image_files_count": 119,
+    "generated_file_hash": {
+      "postgres-state-worker.mjs": "afdfb823ff458e26492dd4f9d757c57facfeda645c6e38ca3cc4477a0cd9e9e3"
+    },
+    "harness_files_count": 4,
+    "source_sha256": "66db2370d3e748c678a74b339f579fac3c9daa4564b0ac8b22a1f4bbece333cf",
+    "harness_sha256": "1a53202547acde4850c2695b7b54dc29035d344d6ebbc6885e44b1ad8127f832",
+    "image_id": "sha256:0c36f5a22857d5704ddd95e26fdbb1b8b2599c3b13378c109949e9cbe923a7dc",
+    "image_node": "v24.22.1",
+    "inventory": {
+      "recordedAt": "2026-10-28T14:31:43.822Z",
+      "sourceCommit": "7b42b714616e02c2168d5747478807b60ee305bb",
+      "workflowRun": "40706779770",
+      "attempt": "1",
+      "runner": {
+        "platform": "linux",
+        "kernel": "7.0.0-1017-azure",
+        "architecture": "x64",
+        "logicalCpus": 2,
+        "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "totalMemoryBytes": 8315998208,
+        "cgroupV2": true
+      },
+      "cpuTopology": {
+        "lscpu": [
+          {
+            "field": "Architecture:",
+            "data": "x86_64"
+          },
+          {
+            "field": "CPU op-mode(s):",
+            "data": "32-bit, 64-bit"
+          },
+          {
+            "field": "Address sizes:",
+            "data": "48 bits physical, 57 bits virtual"
+          },
+          {
+            "field": "Byte Order:",
+            "data": "Little Endian"
+          },
+          {
+            "field": "CPU(s):",
+            "data": "2"
+          },
+          {
+            "field": "On-line CPU(s) list:",
+            "data": "0,1"
+          },
+          {
+            "field": "Vendor ID:",
+            "data": "GenuineIntel"
+          },
+          {
+            "field": "Model name:",
+            "data": "INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          {
+            "field": "CPU family:",
+            "data": "6"
+          },
+          {
+            "field": "Model:",
+            "data": "207"
+          },
+          {
+            "field": "Thread(s) per core:",
+            "data": "2"
+          },
+          {
+            "field": "Core(s) per socket:",
+            "data": "1"
+          },
+          {
+            "field": "Socket(s):",
+            "data": "1"
+          },
+          {
+            "field": "Stepping:",
+            "data": "2"
+          },
+          {
+            "field": "CPU(s) scaling MHz:",
+            "data": "135%"
+          },
+          {
+            "field": "CPU max MHz:",
+            "data": "2300.0000"
+          },
+          {
+            "field": "CPU min MHz:",
+            "data": "800.0000"
+          },
+          {
+            "field": "BogoMIPS:",
+            "data": "4600.00"
+          },
+          {
+            "field": "Flags:",
+            "data": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch tpr_shadow ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves vnmi avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm arch_capabilities"
+          },
+          {
+            "field": "Virtualization:",
+            "data": "VT-x"
+          },
+          {
+            "field": "Hypervisor vendor:",
+            "data": "Microsoft"
+          },
+          {
+            "field": "Virtualization type:",
+            "data": "full"
+          },
+          {
+            "field": "L1d cache:",
+            "data": "48 KiB (1 instance)"
+          },
+          {
+            "field": "L1i cache:",
+            "data": "32 KiB (1 instance)"
+          },
+          {
+            "field": "L2 cache:",
+            "data": "2 MiB (1 instance)"
+          },
+          {
+            "field": "L3 cache:",
+            "data": "260 MiB (1 instance)"
+          },
+          {
+            "field": "NUMA node(s):",
+            "data": "1"
+          },
+          {
+            "field": "NUMA node0 CPU(s):",
+            "data": "0,1"
+          },
+          {
+            "field": "Vulnerability Gather data sampling:",
+            "data": "Not affected"
+          },
+          {
+            "field": "Vulnerability Ghostwrite:",
+            "data": "Not affected"
+          },
+          {
+            "field": "Vulnerability Indirect target selection:",
+            "data": "Mitigation; Aligned branch/return thunks"
+          },
+          {
+            "field": "Vulnerability Itlb multihit:",
+            "data": "Not affected"
+          },
+          {
+            "field": "Vulnerability L1tf:",
+            "data": "Not affected"
+          },
+          {
+            "field": "Vulnerability Mds:",
+            "data": "Not affected"
+          },
+          {
+            "field": "Vulnerability Meltdown:",
+            "data": "Not affected"
+          },
+          {
+            "field": "Vulnerability Mmio stale data:",
+            "data": "Not affected"
+          },
+          {
+            "field": "Vulnerability Old microcode:",
+            "data": "Not affected"
+          },
+          {
+            "field": "Vulnerability Reg file data sampling:",
+            "data": "Not affected"
+          },
+          {
+            "field": "Vulnerability Retbleed:",
+            "data": "Vulnerable"
+          },
+          {
+            "field": "Vulnerability Spec rstack overflow:",
+            "data": "Not affected"
+          },
+          {
+            "field": "Vulnerability Spec store bypass:",
+            "data": "Vulnerable"
+          },
+          {
+            "field": "Vulnerability Spectre v1:",
+            "data": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization"
+          },
+          {
+            "field": "Vulnerability Spectre v2:",
+            "data": "Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Retpoline"
+          },
+          {
+            "field": "Vulnerability Srbds:",
+            "data": "Not affected"
+          },
+          {
+            "field": "Vulnerability Tsa:",
+            "data": "Not affected"
+          },
+          {
+            "field": "Vulnerability Tsx async abort:",
+            "data": "Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown"
+          },
+          {
+            "field": "Vulnerability Vmscape:",
+            "data": "Not affected"
+          }
+        ]
+      },
+      "node": "v24.21.0",
+      "dockerServerVersion": "29.4.2",
+      "harnessFiles": {
+        "benchmark-ecs-containers.ts": "c430d1a2e24babb75e4c2805f661195171b1ac1bcc679329f5ff2f5663aa304e",
+        "benchmark-container-driver.ts": "39c40f63c1776281404753f1d4b966858c160d0b6f500fb0f5cd5e75e594818a",
+        "benchmark-ecs-fixture.ts": "bb9c1cb1484d7a7975388461b7e336d5c4f4b46373b4e07186d79964bac4c297",
+        "benchmark-ecs-load-worker.ts": "976704854a70ad194c78f07226dc0f95bd29986fd92969926148fcf0e0a2723e"
+      },
+      "harnessSha256": "1a53202547acde4850c2695b7b54dc29035d344d6ebbc6885e44b1ad8127f832",
+      "scope": "Isolated synthetic workload. Each API/worker has a 512 MiB limit with swap disabled; this is not a total host memory budget or shared ECS capacity proof.",
+      "images": {
+        "mewa:ci-performance-soak": {
+          "id": "sha256:0c36f5a22857d5704ddd95e26fdbb1b8b2599c3b13378c109949e9cbe923a7dc",
+          "repositoryDigests": [
+            "mewa@sha256:0c36f5a22857d5704ddd95e26fdbb1b8b2599c3b13378c109949e9cbe923a7dc"
+          ],
+          "architecture": "amd64",
+          "os": "linux",
+          "revision": "7b42b714616e02c2168d5747478807b60ee305bb"
+        },
+        "postgres:17-alpine": {
+          "id": "sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b",
+          "repositoryDigests": [
+            "postgres@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b"
+          ],
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        "redis:8-alpine": {
+          "id": "sha256:47b08295737773de3b711fb86f13ae802f5074e96a9a2d29f5f80164ac08c046",
+          "repositoryDigests": [
+            "redis@sha256:47b08295737773de3b711fb86f13ae802f5074e96a9a2d29f5f80164ac08c046"
+          ],
+          "architecture": "amd64",
+          "os": "linux"
+        }
+      }
+    }
+  },
+  "progress_records": 166,
+  "last_progress": {
+    "event": "mewa.benchmark.progress",
+    "phase": "containers",
+    "elapsed_seconds": 4980,
+    "offered": 99601,
+    "admitted": 99601,
+    "admission_drops": 0,
+    "acknowledged_messages": 19920,
+    "requests": {
+      "ideas": {
+        "latency": {
+          "count": 19921,
+          "p50_ms": 7.398,
+          "p95_ms": 46.966,
+          "p99_ms": 108.61,
+          "max_ms": 373.256
+        },
+        "scheduled_latency": {
+          "count": 19921,
+          "p50_ms": 8.569,
+          "p95_ms": 48.017,
+          "p99_ms": 109.514,
+          "max_ms": 377.17
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 19921
+        },
+        "error_codes": {}
+      },
+      "work": {
+        "latency": {
+          "count": 19920,
+          "p50_ms": 2.294,
+          "p95_ms": 21.76,
+          "p99_ms": 97.238,
+          "max_ms": 358.285
+        },
+        "scheduled_latency": {
+          "count": 19920,
+          "p50_ms": 3.702,
+          "p95_ms": 23.508,
+          "p99_ms": 98.533,
+          "max_ms": 359.787
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 19920
+        },
+        "error_codes": {}
+      },
+      "status": {
+        "latency": {
+          "count": 19920,
+          "p50_ms": 18.714,
+          "p95_ms": 69.101,
+          "p99_ms": 141.902,
+          "max_ms": 444.425
+        },
+        "scheduled_latency": {
+          "count": 19920,
+          "p50_ms": 19.757,
+          "p95_ms": 70.522,
+          "p99_ms": 143.246,
+          "max_ms": 444.94
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 19920
+        },
+        "error_codes": {}
+      },
+      "message": {
+        "latency": {
+          "count": 19920,
+          "p50_ms": 26.987,
+          "p95_ms": 102.299,
+          "p99_ms": 213.208,
+          "max_ms": 1498.044
+        },
+        "scheduled_latency": {
+          "count": 19920,
+          "p50_ms": 27.94,
+          "p95_ms": 103.787,
+          "p99_ms": 215.054,
+          "max_ms": 1499.995
+        },
+        "failures": 0,
+        "statuses": {
+          "201": 19920
+        },
+        "error_codes": {}
+      },
+      "health": {
+        "latency": {
+          "count": 19920,
+          "p50_ms": 0.62,
+          "p95_ms": 14.243,
+          "p99_ms": 66.801,
+          "max_ms": 352.142
+        },
+        "scheduled_latency": {
+          "count": 19920,
+          "p50_ms": 1.914,
+          "p95_ms": 15.87,
+          "p99_ms": 67.856,
+          "max_ms": 354.834
+        },
+        "failures": 0,
+        "statuses": {
+          "200": 19920
+        },
+        "error_codes": {}
+      }
+    },
+    "latest_resources": {
+      "at": "2026-10-28T16:00:18.187Z",
+      "docker": [
+        {
+          "BlockIO": "98.3kB / 0B",
+          "CPUPerc": "55.92%",
+          "Container": "mewa-perf-e27ab325-api",
+          "ID": "07e80546fa9d",
+          "MemPerc": "67.25%",
+          "MemUsage": "344.3MiB / 512MiB",
+          "Name": "mewa-perf-e27ab325-api",
+          "NetIO": "440MB / 897MB",
+          "PIDs": "19"
+        },
+        {
+          "BlockIO": "57.3kB / 0B",
+          "CPUPerc": "49.41%",
+          "Container": "mewa-perf-e27ab325-worker",
+          "ID": "3e0f136b7afc",
+          "MemPerc": "61.41%",
+          "MemUsage": "314.4MiB / 512MiB",
+          "Name": "mewa-perf-e27ab325-worker",
+          "NetIO": "108MB / 153MB",
+          "PIDs": "19"
+        },
+        {
+          "BlockIO": "1.08GB / 7.5GB",
+          "CPUPerc": "6.33%",
+          "Container": "mewa-perf-e27ab325-pg",
+          "ID": "ab59a2cde672",
+          "MemPerc": "25.64%",
+          "MemUsage": "196.9MiB / 768MiB",
+          "Name": "mewa-perf-e27ab325-pg",
+          "NetIO": "1.89GB / 185MB",
+          "PIDs": "19"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.40%",
+          "Container": "mewa-perf-e27ab325-redis",
+          "ID": "7aa1e3e7b12d",
+          "MemPerc": "5.08%",
+          "MemUsage": "6.5MiB / 128MiB",
+          "Name": "mewa-perf-e27ab325-redis",
+          "NetIO": "183MB / 319MB",
+          "PIDs": "6"
+        }
+      ],
+      "processes": [
+        {
+          "role": "api",
+          "rss_bytes": 411967488,
+          "cgroup_memory_bytes": 366788608,
+          "cgroup_memory_peak_bytes": 401723392,
+          "swap_current_bytes": 0,
+          "swap_peak_bytes": 0,
+          "swap_max_bytes": 0,
+          "swap_events": {
+            "high": 0,
+            "max": 0,
+            "fail": 0
+          },
+          "oom": 0,
+          "oom_kill": 0,
+          "nr_periods": 49928,
+          "nr_throttled": 2881,
+          "throttled_usec": 151633603
+        },
+        {
+          "role": "worker",
+          "rss_bytes": 385884160,
+          "cgroup_memory_bytes": 343236608,
+          "cgroup_memory_peak_bytes": 350216192,
+          "swap_current_bytes": 0,
+          "swap_peak_bytes": 0,
+          "swap_max_bytes": 0,
+          "swap_events": {
+            "high": 0,
+            "max": 0,
+            "fail": 0
+          },
+          "oom": 0,
+          "oom_kill": 0,
+          "nr_periods": 41117,
+          "nr_throttled": 3586,
+          "throttled_usec": 180016431
+        }
+      ],
+      "postgres_connections": [
+        {
+          "application_name": "mewa-agent-worker",
+          "state": "idle",
+          "count": 2
+        },
+        {
+          "application_name": "mewa-background-leadership",
+          "state": "idle",
+          "count": 1
+        },
+        {
+          "application_name": "mewa-committed-reader",
+          "state": "idle",
+          "count": 2
+        },
+        {
+          "application_name": "mewa-platform",
+          "state": "idle",
+          "count": 5
+        },
+        {
+          "application_name": "mewa-state",
+          "state": "idle",
+          "count": 2
+        },
+        {
+          "application_name": "mewa-state-outbox",
+          "state": "idle",
+          "count": 1
+        },
+        {
+          "application_name": "psql",
+          "state": "active",
+          "count": 1
+        }
+      ]
+    },
+    "metric_windows": {
+      "api": 83,
+      "worker": 83
+    }
+  },
+  "postgres_connection_peak_in_progress_samples": 17,
+  "roles": {
+    "api": {
+      "metric_windows": 83,
+      "first_logged_at": "2026-10-28T14:38:06.583968604Z",
+      "last_logged_at": "2026-10-28T16:00:06.753230317Z",
+      "cumulative_event_loop": {
+        "startedAt": "2026-10-28T14:37:06.582Z",
+        "uptimeMs": 4980169.5664450005,
+        "count": 423743,
+        "p50Ms": 10.084351,
+        "p95Ms": 20.643839,
+        "p99Ms": 46.235647,
+        "maxMs": 402.915327
+      },
+      "last_operations": {
+        "readiness": {
+          "count": 166,
+          "sumMs": 2292.1875739993993,
+          "maxMs": 330.0794230001047,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            53,
+            78,
+            11,
+            5,
+            6,
+            8,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": 0,
+          "clientErrors": 0,
+          "rateLimited": 0,
+          "statusCodes": {
+            "200": 166
+          }
+        },
+        "health": {
+          "count": 19872,
+          "sumMs": 3889.8790209726712,
+          "maxMs": 30.11072100047022,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            19600,
+            248,
+            20,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": 0,
+          "clientErrors": 0,
+          "rateLimited": 0,
+          "statusCodes": {
+            "200": 19872
+          }
+        },
+        "ideas": {
+          "count": 19887,
+          "sumMs": 187768.64412398954,
+          "maxMs": 341.52033000066876,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            0,
+            5714,
+            9334,
+            3957,
+            599,
+            223,
+            51,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": 0,
+          "clientErrors": 0,
+          "rateLimited": 0,
+          "statusCodes": {
+            "200": 19887
+          }
+        },
+        "work": {
+          "count": 19886,
+          "sumMs": 62973.973197927575,
+          "maxMs": 320.19003799930215,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            0,
+            18546,
+            754,
+            328,
+            121,
+            99,
+            34,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": 0,
+          "clientErrors": 0,
+          "rateLimited": 0,
+          "statusCodes": {
+            "200": 19886
+          }
+        },
+        "agent_status": {
+          "count": 19887,
+          "sumMs": 451976.0384159736,
+          "maxMs": 427.8495680000633,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            0,
+            1683,
+            4021,
+            7713,
+            5040,
+            1157,
+            251,
+            22,
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": 0,
+          "clientErrors": 0,
+          "rateLimited": 0,
+          "statusCodes": {
+            "200": 19887
+          }
+        },
+        "messages": {
+          "count": 19870,
+          "sumMs": 682877.0299370285,
+          "maxMs": 1497.367087999999,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            0,
+            0,
+            1,
+            9428,
+            7807,
+            1787,
+            680,
+            163,
+            2,
+            2,
+            0,
+            0
+          ],
+          "errors": 0,
+          "clientErrors": 0,
+          "rateLimited": 0,
+          "statusCodes": {
+            "201": 19870
+          }
+        }
+      },
+      "last_stages": {
+        "coordinator_queue": {
+          "count": 19871,
+          "sumMs": 73.85544997752822,
+          "maxMs": 11.025239000096917,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            19869,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "coordinator_lease": {
+          "count": 19871,
+          "sumMs": 28926.27332001263,
+          "maxMs": 380.4831949993968,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            16051,
+            3093,
+            411,
+            185,
+            96,
+            32,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "state_refresh": {
+          "count": 99323,
+          "sumMs": 80677.58605606257,
+          "maxMs": 304.1859539998695,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            90185,
+            7822,
+            659,
+            372,
+            178,
+            89,
+            13,
+            5,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "state_save": {
+          "count": 19871,
+          "sumMs": 268539.6858670603,
+          "maxMs": 1491.8136600000435,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            0,
+            0,
+            9484,
+            8965,
+            909,
+            447,
+            56,
+            9,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "http": {
+          "count": 99568,
+          "sumMs": 1391777.7522698913,
+          "maxMs": 1497.367087999999,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            19653,
+            26269,
+            14141,
+            21434,
+            13574,
+            3274,
+            1019,
+            200,
+            2,
+            2,
+            0,
+            0
+          ]
+        }
+      },
+      "last_details": {
+        "redis": {
+          "enabled": true,
+          "calls": 50702,
+          "successes": 50680,
+          "failures": 3,
+          "timeouts": 2,
+          "bypasses": 19,
+          "connections": 3,
+          "inFlight": 0,
+          "totalDurationMs": 45419.731479984424,
+          "maxDurationMs": 160.2223639995791,
+          "durationBuckets": [
+            {
+              "leMs": 1,
+              "count": 45152
+            },
+            {
+              "leMs": 5,
+              "count": 49825
+            },
+            {
+              "leMs": 10,
+              "count": 50208
+            },
+            {
+              "leMs": 25,
+              "count": 50423
+            },
+            {
+              "leMs": 50,
+              "count": 50583
+            },
+            {
+              "leMs": 100,
+              "count": 50665
+            },
+            {
+              "leMs": 250,
+              "count": 50683
+            },
+            {
+              "leMs": 500,
+              "count": 50683
+            },
+            {
+              "leMs": 1000,
+              "count": 50683
+            },
+            {
+              "leMs": 5000,
+              "count": 50683
+            }
+          ],
+          "circuitOpen": false
+        },
+        "queryCache": {
+          "requests": 39773,
+          "hits": 29801,
+          "misses": 9972,
+          "coalesced": 0,
+          "fills": 9951,
+          "rejectedFills": 1,
+          "oversized": 0,
+          "maxValueBytes": 12161,
+          "invalidations": 0,
+          "invalidationFailures": 0,
+          "activeLoads": 0,
+          "maxActiveLoads": 3,
+          "rejectedLoads": 0,
+          "revisionBehind": 0,
+          "cacheBypasses": 0,
+          "queuedLoads": 0,
+          "inFlightKeys": 0
+        },
+        "fanout": {
+          "published": 0,
+          "rejected": 0,
+          "received": 12583,
+          "invalid": 0,
+          "expired": 0,
+          "reconnects": 1,
+          "failures": 0,
+          "connected": true,
+          "active": true
+        },
+        "pools": {
+          "state": {
+            "total": 2,
+            "idle": 2,
+            "waiting": 0
+          },
+          "platform": {
+            "total": 4,
+            "idle": 4,
+            "waiting": 0
+          },
+          "reader": {
+            "total": 1,
+            "idle": 1,
+            "waiting": 0
+          },
+          "files": {
+            "total": 0,
+            "idle": 0,
+            "waiting": 0
+          },
+          "leadership": {
+            "total": 0,
+            "idle": 0,
+            "waiting": 0
+          }
+        }
+      },
+      "rss_progress_sample_peak_bytes": 422363136,
+      "cgroup_memory_peak_bytes": 401723392,
+      "swap_current_max_bytes": 0,
+      "swap_peak_bytes": 0,
+      "swap_limit_max_bytes": 0,
+      "oom_max": 0,
+      "oom_kill_max": 0,
+      "last_resources": {
+        "role": "api",
+        "rss_bytes": 411967488,
+        "cgroup_memory_bytes": 366788608,
+        "cgroup_memory_peak_bytes": 401723392,
+        "swap_current_bytes": 0,
+        "swap_peak_bytes": 0,
+        "swap_max_bytes": 0,
+        "swap_events": {
+          "high": 0,
+          "max": 0,
+          "fail": 0
+        },
+        "oom": 0,
+        "oom_kill": 0,
+        "nr_periods": 49928,
+        "nr_throttled": 2881,
+        "throttled_usec": 151633603
+      }
+    },
+    "worker": {
+      "metric_windows": 83,
+      "first_logged_at": "2026-10-28T14:38:14.426711100Z",
+      "last_logged_at": "2026-10-28T16:00:14.975072712Z",
+      "cumulative_event_loop": {
+        "startedAt": "2026-10-28T14:37:14.425Z",
+        "uptimeMs": 4980549.242536,
+        "count": 426401,
+        "p50Ms": 10.084351,
+        "p95Ms": 11.263999,
+        "p99Ms": 60.555263,
+        "maxMs": 449.839103
+      },
+      "last_operations": {
+        "readiness": {
+          "count": 1,
+          "sumMs": 6.711594000000332,
+          "maxMs": 6.711594000000332,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": 0,
+          "clientErrors": 0,
+          "rateLimited": 0,
+          "statusCodes": {
+            "200": 1
+          }
+        },
+        "health": {
+          "count": 1,
+          "sumMs": 0.467768999999862,
+          "maxMs": 0.467768999999862,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": 0,
+          "clientErrors": 0,
+          "rateLimited": 0,
+          "statusCodes": {
+            "200": 1
+          }
+        }
+      },
+      "last_stages": {
+        "coordinator_queue": {
+          "count": 2,
+          "sumMs": 0.029711000000133936,
+          "maxMs": 0.023764999999912106,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "coordinator_lease": {
+          "count": 2,
+          "sumMs": 2.7434889999994994,
+          "maxMs": 1.5127089999996315,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "state_refresh": {
+          "count": 27828,
+          "sumMs": 72482.96764102136,
+          "maxMs": 91.6973120002076,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            13480,
+            9672,
+            4049,
+            557,
+            53,
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "state_save": {
+          "count": 1,
+          "sumMs": 207.81418099999973,
+          "maxMs": 207.81418099999973,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "http": {
+          "count": 2,
+          "sumMs": 7.179363000000194,
+          "maxMs": 6.711594000000332,
+          "boundsMs": [
+            1,
+            5,
+            10,
+            25,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            3000,
+            10000
+          ],
+          "buckets": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "last_details": {
+        "redis": {
+          "enabled": true,
+          "calls": 33486,
+          "successes": 33482,
+          "failures": 4,
+          "timeouts": 4,
+          "bypasses": 0,
+          "connections": 5,
+          "inFlight": 0,
+          "totalDurationMs": 22408.984646977995,
+          "maxDurationMs": 262.56109200045466,
+          "durationBuckets": [
+            {
+              "leMs": 1,
+              "count": 30321
+            },
+            {
+              "leMs": 5,
+              "count": 33156
+            },
+            {
+              "leMs": 10,
+              "count": 33339
+            },
+            {
+              "leMs": 25,
+              "count": 33418
+            },
+            {
+              "leMs": 50,
+              "count": 33452
+            },
+            {
+              "leMs": 100,
+              "count": 33476
+            },
+            {
+              "leMs": 250,
+              "count": 33484
+            },
+            {
+              "leMs": 500,
+              "count": 33486
+            },
+            {
+              "leMs": 1000,
+              "count": 33486
+            },
+            {
+              "leMs": 5000,
+              "count": 33486
+            }
+          ],
+          "circuitOpen": false
+        },
+        "queryCache": {
+          "requests": 0,
+          "hits": 0,
+          "misses": 0,
+          "coalesced": 0,
+          "fills": 0,
+          "rejectedFills": 0,
+          "oversized": 0,
+          "maxValueBytes": 0,
+          "invalidations": 0,
+          "invalidationFailures": 0,
+          "activeLoads": 0,
+          "maxActiveLoads": 0,
+          "rejectedLoads": 0,
+          "revisionBehind": 0,
+          "cacheBypasses": 0,
+          "queuedLoads": 0,
+          "inFlightKeys": 0
+        },
+        "fanout": {
+          "published": 12603,
+          "rejected": 0,
+          "received": 12603,
+          "invalid": 0,
+          "expired": 0,
+          "reconnects": 1,
+          "failures": 0,
+          "connected": true,
+          "active": true
+        },
+        "outbox": {
+          "published": 19905,
+          "retried": 4,
+          "failures": 0,
+          "pending": 0,
+          "oldestPendingMs": 0
+        },
+        "pools": {
+          "state": {
+            "total": 2,
+            "idle": 2,
+            "waiting": 0
+          },
+          "platform": {
+            "total": 1,
+            "idle": 1,
+            "waiting": 0
+          },
+          "reader": {
+            "total": 1,
+            "idle": 1,
+            "waiting": 0
+          },
+          "files": {
+            "total": 0,
+            "idle": 0,
+            "waiting": 0
+          },
+          "leadership": {
+            "total": 1,
+            "idle": 0,
+            "waiting": 0
+          }
+        }
+      },
+      "rss_progress_sample_peak_bytes": 385884160,
+      "cgroup_memory_peak_bytes": 350216192,
+      "swap_current_max_bytes": 0,
+      "swap_peak_bytes": 0,
+      "swap_limit_max_bytes": 0,
+      "oom_max": 0,
+      "oom_kill_max": 0,
+      "last_resources": {
+        "role": "worker",
+        "rss_bytes": 385884160,
+        "cgroup_memory_bytes": 343236608,
+        "cgroup_memory_peak_bytes": 350216192,
+        "swap_current_bytes": 0,
+        "swap_peak_bytes": 0,
+        "swap_max_bytes": 0,
+        "swap_events": {
+          "high": 0,
+          "max": 0,
+          "fail": 0
+        },
+        "oom": 0,
+        "oom_kill": 0,
+        "nr_periods": 41117,
+        "nr_throttled": 3586,
+        "throttled_usec": 180016431
+      }
+    }
+  },
+  "artifact_file_hashes": {
+    "runtime-inventory.json": "4b501f47308e5b95663da2499ddc3a1c575e7864096c2f6035f87fd5ce12179a",
+    "report.json.worker.log": "b9357477978ed2ed20e4dc440d5cee7412475faf13a51f09d58f2d2d44c63ea4",
+    "report.json.api.log": "0236c38afea788fe684a8e60ff0267bb924621689d906cd8ef961ea54a78ee45",
+    "report.json.image-source-manifest.json": "569e107aa958667242a5b8e915c8f114d9cd19b114037040cb3e5342041db47c"
+  },
+  "scope_note": "Interrupted synthetic internal-network workload; all tasks paused and human-only messages. No final HTTP drain, per-ID PG ACK verification, complete body SHA readback, graceful close or cleanup receipt. Worker inherited Dockerfile healthcheck port 8787; production compose overrides it to 8788. This does not validate shared ECS capacity.",
+  "last_progress_logged_at": "2026-10-28T16:00:19.2354074Z",
+  "cancellation_requested_at": "2026-10-28T16:00:16Z",
+  "load_step_cancelled_at": "2026-10-28T16:00:37.9636025Z",
+  "reason": "User explicitly requested stopping tests; this is not completed acceptance.",
+  "seed_observed": {
+    "count": 700,
+    "bytes": 1468006400,
+    "at": "2026-10-28T14:36:59.2826569Z",
+    "full_readback_verified": false
+  },
+  "resource_sampling_note": "Only the latest resource snapshot attached to each of 166 progress records survived; these are not the complete 5-second samples. Kernel memory.peak is cumulative."
+}

@@ -1,0 +1,18 @@
+{
+  "gpt-6.1-terra": {
+    "input": 6.67,
+    "cachedInput": 0.3335,
+    "output": 33.35,
+    "cacheWrite30m": 8.3375,
+    "cacheWrite12h": 16.675,
+    "version": "openai-standard-cny667-20261029"
+  },
+  "gpt-6-luna": {
+    "input": 0.667,
+    "cachedInput": 0.0667,
+    "output": 3.335,
+    "cacheWrite30m": 0.83375,
+    "cacheWrite12h": 1.6675,
+    "version": "openai-standard-cny667-20261029"
+  }
+}

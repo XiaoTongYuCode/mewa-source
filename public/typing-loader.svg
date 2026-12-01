@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="17" viewBox="30 35 64 17" role="img" aria-labelledby="title">
+  <title id="title">正在加载</title>
+  <style>
+    .dot { fill: #d0d0d2; animation: typing 1.08s cubic-bezier(.4,0,.2,1) infinite; }
+    .dot-1 { animation-delay: -.08s; }
+    .dot-2 { animation-delay: -.80s; }
+    .dot-3 { animation-delay: -.44s; }
+    @keyframes typing {
+      0%, 34%, 100% { fill: #d0d0d2; transform: translateY(0); }
+      7%, 21% { fill: #929296; transform: translateY(-1px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; }
+    }
+  </style>
+  <circle class="dot dot-1" cx="38" cy="44" r="8"/>
+  <circle class="dot dot-2" cx="62" cy="44" r="8"/>
+  <circle class="dot dot-3" cx="86" cy="44" r="8"/>
+</svg>

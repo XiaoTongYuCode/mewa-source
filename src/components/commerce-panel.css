@@ -1,0 +1,447 @@
+.commerce-panel {
+  font-size: 14px;
+  color: var(--text-primary, #20232b);
+}
+.commerce-panel button,
+.commerce-modal button,
+.commerce-modal a {
+  min-height: var(--control-height);
+}
+.commerce-primary,
+.commerce-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--control-height);
+  border-radius: 9px;
+  padding: 5px 14px;
+  font: inherit;
+  line-height: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: scale var(--press-dur) ease-out;
+}
+.commerce-primary {
+  background: var(--text-primary, #20232b);
+  color: var(--panel, #fff);
+  border: 1px solid transparent;
+}
+.commerce-secondary {
+  background: var(--panel, #fff);
+  color: var(--text-primary, #20232b);
+  border: 1px solid var(--line, #eaebed);
+}
+.commerce-primary:hover,
+.commerce-secondary:hover {
+  opacity: 0.85;
+}
+.commerce-primary:active:not(:disabled),
+.commerce-secondary:active:not(:disabled) {
+  scale: 0.97;
+}
+.commerce-primary:disabled,
+.commerce-secondary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.commerce-panel :is(button, a):focus-visible,
+.commerce-modal :is(button, a):focus-visible {
+  outline: 2px solid var(--blue, #0866df);
+  outline-offset: 3px;
+}
+/* The balance card shares its geometry with the loading state. */
+.commerce-balance-card {
+  padding: 28px 30px 0;
+  border-radius: 28px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--line, #eaebed) 55%, transparent), 0 3px 6px #00000003, 0 12px 32px #00000006;
+  background: var(--panel, #fff);
+  font-variant-numeric: tabular-nums;
+}
+.commerce-balance-heading, .commerce-plan-identity {
+  display: flex;
+  align-items: center;
+}
+.commerce-balance-heading { justify-content: space-between; gap: 16px; }
+.commerce-plan-identity { gap: 12px; min-width: 0; }
+.commerce-plan-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 14px;
+  background: var(--soft, #f4f5f6);
+}
+.commerce-plan-identity .commerce-plan-mark img { outline: none; }
+.commerce-plan-identity > strong { font-size: 20px; font-weight: 600; letter-spacing: -0.035em; }
+.commerce-plan-identity > strong > span { font-weight: 450; color: var(--text-secondary, #777b82); letter-spacing: -0.02em; }
+.commerce-balance-upgrade {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 0 0 8px;
+  background: transparent;
+  border: 0;
+  color: var(--text-secondary, #777b82);
+  white-space: nowrap;
+  border-radius: 8px;
+}
+.commerce-balance-upgrade:hover { color: var(--text-primary, #20232b); }
+.commerce-balance-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  padding: 38px 0 26px;
+}
+.commerce-balance-copy { min-width: 0; }
+.commerce-balance-copy > p { color: var(--text-secondary, #777b82); font-size: 13px; margin: 0 0 6px; }
+.commerce-balance-copy > strong { font-size: clamp(24px, 3vw, 32px); line-height: 1.25; letter-spacing: -0.035em; font-weight: 500; overflow-wrap: anywhere; }
+.commerce-balance-copy > .commerce-balance-cycle { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; font-size: 11px; line-height: 1.5; }
+.commerce-balance-cycle svg { flex-shrink: 0; }
+.commerce-balance-percentage { text-align: right; }
+.commerce-balance-percentage > strong { display: block; font-size: 68px; line-height: 1; letter-spacing: -0.055em; font-weight: 400; color: var(--text-secondary, #777b82); }
+.commerce-balance-percentage > strong > span { font-size: 28px; letter-spacing: -0.02em; margin-left: 3px; }
+.commerce-balance-percentage > span { display: block; margin-top: 8px; font-size: 12px; color: var(--text-secondary, #777b82); letter-spacing: 0.08em; }
+.commerce-balance-meter { display: grid; grid-template-columns: repeat(64, minmax(0, 1fr)); gap: 4px; height: 24px; }
+.commerce-balance-meter i { background: var(--soft, #f1f2f4); border-radius: 2px; }
+.commerce-balance-meter i[data-filled="true"] { background: color-mix(in srgb, var(--blue, #0866df) 48%, var(--panel, #fff)); }
+.commerce-credit-breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0; padding: 0; }
+.commerce-credit-breakdown dt { color: var(--text-secondary, #777b82); font-size: 12px; line-height: 1.5; }
+.commerce-credit-breakdown dd { font-size: 15px; font-weight: 450; margin: 5px 0 0; overflow-wrap: anywhere; }
+.commerce-balance-card > .commerce-balance-note { margin: 20px -30px 0; padding: 14px 30px; background: color-mix(in srgb, var(--soft, #f4f5f6) 50%, transparent); border-top: 1px solid color-mix(in srgb, var(--line, #eaebed) 55%, transparent); }
+.commerce-period,
+.commerce-footnote {
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 16px 0 0;
+  color: var(--text-secondary, #656b76);
+  text-wrap: pretty;
+}
+.commerce-balance-card > .commerce-period {
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.commerce-renewal-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-secondary, #656b76);
+  line-height: 1.7;
+  margin-top: 10px;
+}
+.commerce-renewal-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.commerce-plan-button {
+  width: 100%;
+  margin-top: 24px;
+}
+.commerce-free-caption {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-secondary, #656b76);
+  margin: 24px 0 0;
+  min-height: 44px;
+  display: grid;
+  place-content: center;
+}
+.commerce-empty {
+  text-align: center;
+  padding: 56px 20px;
+  color: var(--text-secondary, #656b76);
+}
+.commerce-empty h3 {
+  font-size: 15px;
+  color: var(--text-primary, #20232b);
+  font-weight: 500;
+  margin: 16px 0 6px;
+}
+.commerce-empty p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+.commerce-order-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line, #eaebed);
+  background: transparent;
+  text-align: left;
+  color: inherit;
+}
+.commerce-order-row:hover {
+  background: var(--soft, #f6f7f8);
+}
+.commerce-order-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--soft, #f4f5f6);
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  color: var(--text-secondary, #656b76);
+}
+.commerce-order-name {
+  flex: 1;
+  min-width: 0;
+}
+.commerce-order-name strong,
+.commerce-order-amount strong {
+  font-size: 14px;
+  font-weight: 500;
+  display: block;
+}
+.commerce-order-name small {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary, #656b76);
+  margin-top: 6px;
+}
+.commerce-order-amount {
+  text-align: right;
+}
+.commerce-order-amount .commerce-status {
+  margin-top: 6px;
+}
+.commerce-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-secondary, #656b76);
+  border-radius: 5px;
+  line-height: 1.5;
+}
+.commerce-status-paid {
+  color: #28745c;
+}
+.commerce-status-refunding,
+.commerce-status-pending {
+  color: #986112;
+}
+.commerce-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
+  font-size: 12px;
+  color: var(--text-secondary, #656b76);
+}
+.commerce-pagination > span:first-child {
+  margin-right: auto;
+}
+.commerce-modal {
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line, #eaebed);
+  border-radius: 16px;
+  color: var(--text-primary, #20232b);
+  background: var(--panel, #fff);
+  box-shadow: 0 24px 80px #10182833;
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.commerce-modal::backdrop {
+  background: #10182866;
+  backdrop-filter: blur(3px);
+}
+.commerce-modal-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line, #eaebed);
+}
+.commerce-modal-heading h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  text-wrap: balance;
+}
+.commerce-modal-heading .billing-icon-button {
+  margin-right: -10px;
+}
+.commerce-modal-body {
+  padding: 24px;
+}
+.commerce-checkout-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.commerce-checkout-product > div {
+  flex: 1;
+}
+.commerce-checkout-product h3 {
+  font-size: 18px;
+  margin: 0 0 5px;
+  font-weight: 600;
+}
+.commerce-checkout-product p {
+  font-size: 12px;
+  color: var(--text-secondary, #656b76);
+  margin: 0;
+}
+.commerce-checkout-product > strong {
+  font-size: 22px;
+  font-weight: 600;
+}
+.commerce-checkout-note {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--soft, #f6f7f8);
+  border-radius: 10px;
+}
+.commerce-checkout-note p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-secondary, #656b76);
+  margin: 0 0 8px;
+  text-wrap: pretty;
+}
+.commerce-checkout-note p:first-child {
+  color: var(--text-primary, #20232b);
+  font-weight: 500;
+}
+.commerce-checkout-note p:last-child {
+  margin-bottom: 0;
+}
+.commerce-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.commerce-order-total {
+  text-align: center;
+  margin: 0 0 24px;
+}
+.commerce-order-total .commerce-paid-check:not([hidden]) {
+  display: block;
+  margin: 0 auto 20px;
+}
+.commerce-order-total > strong {
+  display: block;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 10px 0 5px;
+  letter-spacing: -0.02em;
+}
+.commerce-order-total p {
+  font-size: 13px;
+  color: var(--text-secondary, #656b76);
+  margin: 0;
+}
+.commerce-order-details {
+  padding: 0;
+  margin: 0;
+  border-block: 1px solid var(--line, #eaebed);
+}
+.commerce-order-details > div {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 15px 0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.commerce-order-details dt {
+  color: var(--text-secondary, #656b76);
+  flex-shrink: 0;
+}
+.commerce-order-details dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.commerce-success {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  color: #28745c;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+.commerce-error {
+  color: #b34838;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 16px 0 0;
+}
+@media (max-width: 600px) {
+  .commerce-balance-card { padding: 22px 20px 0; border-radius: 24px; }
+  .commerce-balance-main { gap: 12px; padding: 30px 0 24px; }
+  .commerce-balance-percentage > strong { font-size: 52px; }
+  .commerce-balance-percentage > strong > span { font-size: 23px; }
+  .commerce-balance-meter { gap: 3px; height: 22px; }
+  .commerce-balance-card > .commerce-balance-note { margin-inline: -20px; padding-inline: 20px; }
+  .commerce-order-row {
+    gap: 10px;
+  }
+  .commerce-order-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+  .commerce-order-name strong,
+  .commerce-order-amount strong {
+    font-size: 13px;
+  }
+  .commerce-modal-body {
+    padding: 20px;
+  }
+  .commerce-modal-heading {
+    padding: 14px 20px;
+  }
+  .commerce-checkout-product {
+    gap: 10px;
+  }
+  .commerce-checkout-product > strong {
+    font-size: 20px;
+  }
+  .commerce-modal-actions > * {
+    flex: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .commerce-primary,
+  .commerce-secondary {
+    transition: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .commerce-balance-card { padding-inline: 16px; }
+  .commerce-plan-identity { gap: 8px; }
+  .commerce-plan-identity > strong { font-size: 18px; }
+  .commerce-balance-percentage > strong { font-size: 42px; }
+  .commerce-balance-copy > strong { font-size: 24px; }
+  .commerce-balance-cycle { max-width: 150px; }
+  .commerce-balance-meter { gap: 2px; }
+  .commerce-balance-card > .commerce-balance-note { margin-inline: -16px; padding-inline: 16px; }
+}

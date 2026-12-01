@@ -1,0 +1,19 @@
+.account-settings-dialog .modal { width: min(440px, calc(100vw - 32px)); padding: 24px; }
+.account-settings-dialog .modal-heading { margin-bottom: 22px; }
+.account-profile-summary { display: flex; align-items: center; gap: 14px; padding-bottom: 22px; }
+.account-profile-summary > .avatar { flex: 0 0 56px; }
+.account-profile-summary > div { min-width: 0; flex: 1; }
+.account-profile-summary h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.account-profile-summary p { margin: 5px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-muted, #757a83); overflow-wrap: anywhere; }
+.account-settings-dialog .setting-row { padding: 16px 0; min-height: 64px; }
+.account-settings-dialog .setting-row strong { font-size: 14px; }
+.account-settings-link { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 16px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text-primary, #202124); text-align: left; font-size: 14px; cursor: pointer; }
+.account-settings-link > span { flex: 1; }
+.account-settings-link > svg { color: var(--text-muted, #757a83); flex-shrink: 0; }
+.account-settings-link:hover { color: var(--blue); }
+.account-settings-dialog .account-logout { min-height: var(--control-height); margin-top: 24px; }
+.account-settings-trigger { border: 0; border-radius: 50%; background: transparent; transition: scale var(--press-dur) ease-out; }
+.account-settings-trigger:hover { background: var(--hover, #ededed); }
+.account-settings-trigger:active { scale: .97; }
+.account-settings-dialog .profile-field-help, .account-settings-dialog .profile-avatar-help { font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .account-settings-trigger { transition: none; } .account-settings-trigger:active { scale: 1; } }

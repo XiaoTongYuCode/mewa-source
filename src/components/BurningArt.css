@@ -1,0 +1,26 @@
+.burning-art {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.burning-art-fallback,
+.burning-art-stage,
+.burning-art-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.burning-art-fallback {
+  object-fit: cover;
+  object-position: center;
+  mask-image: radial-gradient(closest-side, #000 15%, rgb(0 0 0 / 50%) 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 15%, rgb(0 0 0 / 50%) 55%, transparent 100%);
+}
+.burning-art[data-renderer="webgl"] .burning-art-fallback { opacity: 0; }
+.burning-art:not([data-renderer="webgl"]) .burning-art-canvas { opacity: 0; }
+.burning-art[data-renderer="loading"] .burning-art-fallback,
+.burning-art[data-renderer="unavailable"] .burning-art-fallback { opacity: 0; }

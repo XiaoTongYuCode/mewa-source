@@ -1,0 +1,30 @@
+[Unit]
+Description=Dedicated Mewa disposable Redis cache and progress
+After=network.target
+
+[Service]
+Type=simple
+User=mewa-redis
+Group=mewa-redis
+ExecStart=/usr/bin/redis-server /etc/mewa/redis/redis.conf
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=10
+StateDirectory=mewa-redis
+StateDirectoryMode=0700
+RuntimeDirectory=mewa-redis
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=128M
+TasksMax=32
+LimitNOFILE=256
+
+[Install]
+WantedBy=multi-user.target
